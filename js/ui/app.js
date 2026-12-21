@@ -38,6 +38,14 @@
     if (current.keys && current.keys(e)) { e.preventDefault(); return; }
     if (e.key === 'Escape' && current.back) current.back(); else if (!current.bare && TABS[e.key - 1] && TABS[e.key - 1] !== name) go(TABS[e.key - 1]);
   }
+  // Telefonun geri tuşu (back-key.js): false dönerse gidecek yer kalmamıştır, ana menüdeyiz
+  function back() {
+    if (G.coach.busy() || G.screenLock.blocked() || !current) return true;
+    if (dialog() || current.back) { document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); return true; }
+    if (name === 'title') return false;
+    if (TABS.includes(name)) go(name === 'map' ? 'title' : 'map'); // ara sahne ve sonuç ekranında bekler
+    return true;
+  }
   function refresh() { const y = main().scrollTop; render(); main().scrollTop = y; }
 
   // Kodla çizilen çerçeve ve duvar dokusunu CSS'e değişken olarak verir
@@ -54,11 +62,11 @@
     const r = document.getElementById('rotate'); r.querySelector('b').textContent = T`Telefonunu yan çevir`; r.querySelector('span').textContent = T`Oyun yatay ekranda oynanıyor.`;
   }
   function start() {
-    labels(); skin(); S.init();
+    labels(); skin(); S.init(); G.backKey();
     addEventListener('keydown', onKey);
     let queued = 0;
     addEventListener('resize', () => { cancelAnimationFrame(queued); queued = requestAnimationFrame(resize); });
     go(G.lang.returning() ? 'settings' : G.ui.calm() ? 'title' : 'opening'); // azaltılmış hareket isteyen açılışı görmez
   }
-  G.app = { screens, go, refresh, start };
+  G.app = { screens, go, back, refresh, start };
 })();

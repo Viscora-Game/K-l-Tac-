@@ -1,7 +1,7 @@
 // İngilizce: menüler, düğmeler, pencereler. {0} koddaki sıradaki değerdir, {0|item|items} tekil/çoğul seçer.
 globalThis.G.lang.add({
   // Ortak
-  'Harita': 'Map', 'Ekip': 'Team', 'Mağaza': 'Shop', 'Ayarlar': 'Settings', 'Tamam': 'OK', 'Boşluk': 'Space', 'Kapat': 'Close', 'Geri': 'Back', 'Vazgeç': 'Cancel', 'Açık': 'On', 'Kapalı': 'Off', '%{0}': '{0}%',
+  'Harita': 'Map', 'Ekip': 'Team', 'Mağaza': 'Shop', 'Ayarlar': 'Settings', 'Tamam': 'OK', 'Boşluk': 'Space', 'Çıkmak için bir daha geri bas': 'Press back again to exit', 'Kapat': 'Close', 'Geri': 'Back', 'Vazgeç': 'Cancel', 'Açık': 'On', 'Kapalı': 'Off', '%{0}': '{0}%',
   'Can': 'Health', 'Saldırı': 'Attack', 'Savunma': 'Defense', 'Kritik': 'Crit', 'Güç': 'Power', 'Güç {0}': 'Power {0}', 'Seviye {0}': 'Level {0}', 'Sv {0}': 'Lv {0}', '{0}, sv {1}': '{0}, lv {1}', ' {0}, sv {1}': ' {0}, lv {1}', '{0} sn': '{0} s',
   'Altın': 'Gold', 'Elmas': 'Gems', 'altın': 'gold', 'elmas': 'gems', 'TP': 'XP', '{0} altın': '{0} gold', '{0} elmas': '{0} {0|gem|gems}', '{0} eşya': '{0} {0|item|items}', '{0} parça': '{0} {0|shard|shards}', '{0} sa': '{0} h', '{0} dk': '{0} min',
   'Telefonunu yan çevir': 'Turn your phone sideways', 'Oyun yatay ekranda oynanıyor.': 'The game is played in landscape.', 'Ana menü': 'Main menu',

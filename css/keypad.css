@@ -7,3 +7,5 @@
 .keypad-row .wide { flex-grow: 1.6; max-width: 110px; font-size: 1rem; } .keypad-row .space { flex-grow: 5; max-width: 340px; font-size: .95rem; } .keypad-row .on { border-image-source: var(--f-chosen); color: var(--gold); }
 @media (max-height: 460px) { .keypad-box { gap: 3px; padding: 4px 8px 6px; } .keypad-row button { min-height: 36px; font-size: 1rem; } .keypad-text { min-height: 32px; font-size: 1.05rem; } }
 input.typing { outline: 3px solid var(--gold); }
+/* Geri tuşu uyarısı (js/ui/back-key.js) */
+.exit-hint { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 60; padding: 8px 18px; background: var(--deep); box-shadow: 0 0 0 2px var(--line); color: var(--ink); pointer-events: none; }
