@@ -1,6 +1,6 @@
 # Google Play mağaza metni
 
-Görseller: `simge-512.png` (simge), `tanitim-1024x500.png` (öne çıkan görsel), `ekran/` (1920×1080 ekran görüntüleri).
+Görseller: `simge-512.png` (simge), `tanitim-1024x500.png` (öne çıkan görsel), `ekran/` Türkçe, `ekran-en/` İngilizce ekran görüntüleri (1920×1080).
 
 ## Türkçe (tr-TR)
 
@@ -12,7 +12,7 @@ Görseller: `simge-512.png` (simge), `tanitim-1024x500.png` (öne çıkan görse
 
 Taç yandı, krallık küle döndü. Bir avuç yolcu külün izini sürüyor. Aralarında sen de varsın.
 
-Crown of Ash (Kül Tacı), ekibin kendi kendine dövüştüğü ama savaşı senin kurduğun bir piksel RPG. Kimi öne, kimi arkaya koyacağın, büyük yeteneği ne zaman kullanacağın ve boss yeri işaretlediğinde kaçıp kaçmayacağın sana kalmış.
+Crown of Ash, ekibin kendi kendine dövüştüğü ama savaşı senin kurduğun bir piksel RPG. Kimi öne, kimi arkaya koyacağın, büyük yeteneği ne zaman kullanacağın ve boss yeri işaretlediğinde kaçıp kaçmayacağın sana kalmış.
 
 • 200 bölüm, 20 bölge: kül bozkırından batık şehre, ayna vadisinden kül tahtına
 • 20 dev boss: ejderha, dev, golem ve daha fazlası; her birinin kaçılacak ve kırılacak hamleleri var
@@ -50,3 +50,9 @@ Crown of Ash is a pixel RPG where your party fights on its own, but the battle i
 - **Veri güvenliği:** Oyunun kendisi veri toplamaz ve paylaşmaz. Kayıt cihazda kalır.
 - **İçerik derecelendirme:** Çizgi film tarzı fantastik şiddet var; gerçekçi kan, küfür, kumar, kullanıcılar arası iletişim yok.
 - **Gizlilik politikası adresi:** https://viscora-game.github.io/K-l-Tac-/gizlilik.html
+
+## Play Console durumu (21 Aralık 2026)
+
+- Uygulama açıldı (`com.crownofash.game`), mağaza girişi iki dilde taslak, paket 2 (1.0) dahili test taslağında.
+- **Google'ın uygulama imzalama SHA-256'sı** (kök sitedeki `assetlinks.json` için, mevcut kayıtlar silinmeden eklenecek):
+  `D1:1D:3C:2B:A7:4B:01:EF:26:8A:B8:4C:68:6D:4E:77:B8:91:AF:76:74:FD:CA:B8:AF:D0:7B:36:0A:02:13:96`
