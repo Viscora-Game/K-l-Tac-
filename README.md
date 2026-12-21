@@ -1,4 +1,4 @@
-# Kül Tacı
+# Crown of Ash
 
 Yandan görünümlü, yatay ekranda oynanan pixel-art idle RPG. Kurulum, derleme ve bağımlılık yok.
 

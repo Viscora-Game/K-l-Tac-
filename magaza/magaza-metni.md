@@ -4,7 +4,7 @@ Görseller: `simge-512.png` (simge), `tanitim-1024x500.png` (öne çıkan görse
 
 ## Türkçe (tr-TR)
 
-**Uygulama adı (en çok 30):** Kül Tacı: Piksel Idle RPG
+**Uygulama adı (en çok 30):** Crown of Ash: Piksel Idle RPG
 
 **Kısa açıklama (en çok 80):** Ekibini kur, karolara diz, 200 bölümlük piksel haritada kül olmuş tacı ara.
 
@@ -12,7 +12,7 @@ Görseller: `simge-512.png` (simge), `tanitim-1024x500.png` (öne çıkan görse
 
 Taç yandı, krallık küle döndü. Bir avuç yolcu külün izini sürüyor. Aralarında sen de varsın.
 
-Kül Tacı, ekibin kendi kendine dövüştüğü ama savaşı senin kurduğun bir piksel RPG. Kimi öne, kimi arkaya koyacağın, büyük yeteneği ne zaman kullanacağın ve boss yeri işaretlediğinde kaçıp kaçmayacağın sana kalmış.
+Crown of Ash (Kül Tacı), ekibin kendi kendine dövüştüğü ama savaşı senin kurduğun bir piksel RPG. Kimi öne, kimi arkaya koyacağın, büyük yeteneği ne zaman kullanacağın ve boss yeri işaretlediğinde kaçıp kaçmayacağın sana kalmış.
 
 • 200 bölüm, 20 bölge: kül bozkırından batık şehre, ayna vadisinden kül tahtına
 • 20 dev boss: ejderha, dev, golem ve daha fazlası; her birinin kaçılacak ve kırılacak hamleleri var

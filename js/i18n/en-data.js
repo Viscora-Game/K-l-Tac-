@@ -1,6 +1,6 @@
 // İngilizce: ırklar, sınıflar, yetenekler, eşyalar, mağaza, düşmanlar, boss hamleleri, bölge olayları.
 globalThis.G.lang.add({
-  'Kül Tacı': 'Crown of Ash',
+  'Crown of Ash': 'Crown of Ash', // oyunun adı iki dilde de aynı
   'İnsan': 'Human', 'Her yola uyum sağlar. Dengeli statlar.': 'Adapts to any road. Balanced stats.',
   'Elf': 'Elf', 'Keskin gözlü ve çevik. Saldırısı yüksek, bedeni narin.': 'Keen-eyed and quick. High attack, frail body.',
   'Cüce': 'Dwarf', 'Taş kadar inatçı. Savunması çok yüksek.': 'Stubborn as stone. Very high defense.',

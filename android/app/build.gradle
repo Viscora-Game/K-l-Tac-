@@ -1,4 +1,4 @@
-// Kül Tacı'nın Android paketi (TWA): oyunu sitedeki adresten tam ekran açar, güncellemeler siteden gelir.
+// Crown of Ash'in Android paketi (TWA): oyunu sitedeki adresten tam ekran açar, güncellemeler siteden gelir.
 apply plugin: 'com.android.application'
 
 def site = [host: 'viscora-game.github.io', path: '/K-l-Tac-/'] // oyunun yayınlandığı adres. Kayıtlar bu adrese bağlıdır: yayından sonra değiştirme
@@ -16,7 +16,7 @@ android {
     applicationId 'com.viscoragame.kultaci' // ilk yüklemeden sonra değiştirilemez
     minSdk 26
     targetSdk 36
-    versionCode 1       // mağazaya her yeni paket yüklemede artar
+    versionCode 2       // mağazaya her yeni paket yüklemede artar
     versionName '1.0'
     manifestPlaceholders = [host: site.host, path: site.path]
     resValue 'string', 'site', "https://${site.host}${site.path}"

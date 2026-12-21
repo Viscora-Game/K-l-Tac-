@@ -1,4 +1,4 @@
-// Kül Tacı: gerçek bir halka gibi çizilir. Arkada koyu iç yüz ve arka dişler, önde bant, taşlar ve öne bakan dişler.
+// Oyunun tacı: gerçek bir halka gibi çizilir. Arkada koyu iç yüz ve arka dişler, önde bant, taşlar ve öne bakan dişler.
 (function () {
   const G = globalThis.G, { oval, dot } = G.shapes, INK = '#170f1a';
   const GOLD = ['#4a2624', '#7a4326', '#ad6c2c', '#d99a3e', '#f6c862', '#ffe9a4']; // koyudan açığa

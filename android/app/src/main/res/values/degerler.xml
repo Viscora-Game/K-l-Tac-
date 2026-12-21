@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="ad">Kül Tacı</string>
+  <string name="ad">Crown of Ash</string>
   <color name="koyu">#17121F</color>
   <!-- Oyunun arka planı gelene kadar logosuz, koyu ekran -->
   <style name="Acilis" parent="@android:style/Theme.Material.NoActionBar.Fullscreen">

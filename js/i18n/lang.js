@@ -28,7 +28,7 @@
   const two = (n) => String(n).padStart(2, '0');
   G.lang = {
     NAMES, missing, words, detect, choice, set, returning, apply,
-    add: (table) => { for (const k in table) words.set(k, table[k]); if (web && now !== 'tr' && table['Kül Tacı']) document.title = table['Kül Tacı']; }, // sekme adı oyun açılırken Türkçe kalmasın
+    add: (table) => { for (const k in table) words.set(k, table[k]); },
     get now() { return now; }, use: (v) => { now = v; }, // use: yalnızca testler için
     num: (n) => n.toLocaleString(now), low: (t) => t.toLocaleLowerCase(now), up: (t) => t.toLocaleUpperCase(now),
     clock: (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${two(Math.floor(s / 3600))}:${two(Math.floor(s / 60) % 60)}:${two(s % 60)}`; },

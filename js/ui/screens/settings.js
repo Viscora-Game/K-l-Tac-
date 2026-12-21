@@ -16,7 +16,7 @@
     const wipe = () => h('button.danger', { 'data-k': 'wipe', onclick: () => { if (armed) { S.reset(); tab = 'game'; go('title'); } else { armed = true; paint(); } } }, armed ? T`Emin misin? Hepsi silinecek` : T`İlerlemeyi sil`);
 
     // Yedek: dosya seçilince önce içindeki ilerleme gösterilir, onaylanınca bu kaydın yerine geçer
-    const file = h('input', { type: 'file', accept: '.json,application/json', hidden: true, onchange: async () => { const f = file.files[0]; file.value = ''; if (!f) return; found = f.size < 3e6 ? G.backup.parse(await f.text()) : null; note = found ? '' : T`Bu dosya geçerli bir Kül Tacı yedeği değil.`; paint(); } });
+    const file = h('input', { type: 'file', accept: '.json,application/json', hidden: true, onchange: async () => { const f = file.files[0]; file.value = ''; if (!f) return; found = f.size < 3e6 ? G.backup.parse(await f.text()) : null; note = found ? '' : T`Bu dosya geçerli bir Crown of Ash yedeği değil.`; paint(); } });
     const loadRow = () => (found ? line(T`Bu yedek yüklensin mi?`, T`${found.chars.hero.name}, bölüm ${found.cleared}, ${found.order.length} karakter.` + (S.hasGame() ? ' ' + T`Buradaki ilerlemenin yerine geçer.` : ''), h('div.row', null, h('button', { 'data-k': 'b-no', onclick: () => { found = null; paint(); } }, T`Vazgeç`), h('button.primary', { 'data-k': 'b-yes', onclick: () => { S.restore(found); tab = 'game'; go('map'); } }, T`Yükle`)))
       : line(T`Yedekten yükle`, note || T`İndirdiğin yedek dosyasını seç.`, h('button', { 'data-k': 'b-pick', onclick: () => file.click() }, T`Dosya seç`)));
 

@@ -2,7 +2,7 @@
 // Aktörler: hero = oyuncunun karakteri, diğerleri D.recruits ya da D.enemies anahtarı. {hero} isimle değişir.
 (function () {
   const D = globalThis.G.data;
-  D.title = 'Kül Tacı'; // oyunun adı: logo, sekme başlığı ve menüler buradan okur
+  D.title = 'Crown of Ash'; // oyunun adı: logo, sekme başlığı ve menüler buradan okur
   const say = (who, text) => ({ do: 'say', who, text });
   const act = (kind, who, extra) => ({ do: kind, who, ...extra });
   const duel = (ally, foe) => ({ hero: { x: 0.16, on: true }, [ally]: { x: 0.33, on: true }, [foe]: { x: 0.76, flip: true, from: 'right', on: foe === 'crownSmith' } });
