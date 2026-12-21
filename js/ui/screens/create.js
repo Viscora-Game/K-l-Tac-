@@ -7,7 +7,7 @@
     let race = 'human', cls = 'warrior', name = '';
     const el = h('section.create');
     const card = (k, on, pick, look, d) => h('button.pick', { 'data-k': k, 'aria-pressed': String(on), onclick: pick, title: d.desc }, G.sprites.portrait(look, 48), h('b', null, d.name));
-    const start = () => { S.createHero(name.trim() || T`Yolcu`, race, cls); go('scene', { id: 'prologue', next: () => go('map') }); };
+    const start = () => { G.keypad.close(); S.createHero(name.trim() || T`Yolcu`, race, cls); go('scene', { id: 'prologue', next: () => go('map') }); };
 
     function preview() {
       const c = D.classes[cls], m = D.races[race].mult;
@@ -20,10 +20,10 @@
         h('p.dim', null, D.races[race].desc),
         h('h2', null, T`Sınıfını seç`), h('div.picks', null, D.races[race].classes.map((id) => card('c-' + id, cls === id, () => { cls = id; paint(); }, { race, cls: id, alt: true }, D.classes[id]))),
         h('p.dim', null, T`${D.classes[cls].desc} Yetenekler: ${D.classes[cls].skills.map((k) => D.skills[k].name).join(', ')}.`),
-        h('div.row.name-row', null, h('label', { for: 'hero-name' }, T`Adı`), h('input', { id: 'hero-name', maxlength: 14, value: name, placeholder: T`Yolcu`, autocomplete: 'off', oninput: (e) => { name = e.target.value; }, onkeydown: (e) => { if (e.key === 'Enter' && !e.isComposing && !e.repeat) start(); } }),
+        h('div.row.name-row', null, h('label', { for: 'hero-name' }, T`Adı`), G.keypad.attach(h('input', { id: 'hero-name', maxlength: 14, value: name, placeholder: T`Yolcu`, autocomplete: 'off', oninput: (e) => { name = e.target.value; }, onkeydown: (e) => { if (e.key === 'Enter' && !e.isComposing && !e.repeat) start(); } })),
           h('button.primary', { onclick: start }, T`Yola çık`), h('button', { onclick: () => go('title') }, T`Geri`))));
     }
     paint();
-    return { bare: true, el, back: () => go('title') };
+    return { bare: true, el, back: () => go('title'), destroy: G.keypad.close };
   };
 })();

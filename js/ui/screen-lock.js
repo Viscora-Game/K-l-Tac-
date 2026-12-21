@@ -2,6 +2,10 @@
 (function () {
   const G = globalThis.G;
   const upright = matchMedia('(orientation: portrait) and (max-width: 640px)'), touch = matchMedia('(pointer: coarse)');
+  // Play'den kurulan uygulama (TWA) zaten tam ekran ve yatay açılır; tarayıcının tam ekranını istemek orada Chrome uyarıları çıkarır
+  const APP = 'kul-taci.app', app = (() => {
+    try { if (document.referrer.startsWith('android-app://')) sessionStorage.setItem(APP, '1'); return sessionStorage.getItem(APP) === '1'; } catch (e) { return false; }
+  })() || matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches;
   async function fullscreen(on) {
     try {
       if (!on) { await document.exitFullscreen(); return; }
@@ -10,8 +14,8 @@
     } catch (e) { /* desteklenmiyorsa yan çevir ekranı devreye girer */ }
   }
   G.screenLock = {
-    fullscreen, isFull: () => !!document.fullscreenElement, canFull: () => !!document.fullscreenEnabled,
-    enterPlay: () => { if (touch.matches) fullscreen(true); }, // oyuna girişte bir kez, dokunuşla
+    fullscreen, isFull: () => !!document.fullscreenElement, canFull: () => !app && !!document.fullscreenEnabled, app: () => app,
+    enterPlay: () => { if (touch.matches && !app) fullscreen(true); }, // oyuna girişte bir kez, dokunuşla
     blocked: () => upright.matches,                            // dikey telefonda savaş bekler
   };
 })();
