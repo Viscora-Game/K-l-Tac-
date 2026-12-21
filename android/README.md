@@ -18,7 +18,7 @@ Oyunu `https://viscora-game.github.io/K-l-Tac-/` adresinden tam ekran açan kü�
 4. **Doğrulama:** Adres çubuğunun görünmemesi için `viscora-game.github.io` deposundaki `.well-known/assetlinks.json` listesine aşağıdaki kayıt eklenir (diğer oyunların kayıtları kalır). Parmak izleri: Play Console > Uygulama bütünlüğü sayfasındaki "uygulama imzalama anahtarı" ve kendi yükleme anahtarın.
    ```json
    { "relation": ["delegate_permission/common.handle_all_urls"],
-     "target": { "namespace": "android_app", "package_name": "com.viscoragame.kultaci", "sha256_cert_fingerprints": ["..."] } }
+     "target": { "namespace": "android_app", "package_name": "com.crownofash.game", "sha256_cert_fingerprints": ["..."] } }
    ```
 
 Sonraki paketlerde `app/build.gradle` içindeki `versionCode` artırılır. Paket adı ve site adresi yayından sonra değişmemeli: kayıtlar adrese bağlıdır.

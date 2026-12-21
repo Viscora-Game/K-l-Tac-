@@ -8,12 +8,12 @@ def keyFile = rootProject.file('keystore.properties'), keys = new Properties()
 if (keyFile.exists()) keyFile.withInputStream { keys.load(it) }
 
 android {
-  namespace 'com.viscoragame.kultaci'
+  namespace 'com.crownofash.game'
   compileSdk 36
   buildToolsVersion '36.1.0'
   buildFeatures { resValues true }
   defaultConfig {
-    applicationId 'com.viscoragame.kultaci' // ilk yüklemeden sonra değiştirilemez
+    applicationId 'com.crownofash.game' // ilk yüklemeden sonra değiştirilemez
     minSdk 26
     targetSdk 36
     versionCode 2       // mağazaya her yeni paket yüklemede artar
