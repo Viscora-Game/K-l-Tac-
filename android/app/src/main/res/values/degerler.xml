@@ -2,7 +2,6 @@
 <resources>
   <string name="ad">Kül Tacı</string>
   <color name="koyu">#17121F</color>
-  <color name="simge_arka">#241D31</color>
   <!-- Oyunun arka planı gelene kadar logosuz, koyu ekran -->
   <style name="Acilis" parent="@android:style/Theme.Material.NoActionBar.Fullscreen">
     <item name="android:windowBackground">@color/koyu</item>

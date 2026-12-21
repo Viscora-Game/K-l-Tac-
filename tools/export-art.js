@@ -47,13 +47,15 @@ themes.forEach((t) => scene(path.join(out, 'biyomlar', t + '.png'), 320, 180, 2,
   for (let y = 0; y < 4; y++) for (let x = 0; x < 8; x++) env.tile(r, x * 40, 92 + y * 22, 40, 22, t, x, y, x < 3 ? 'ally' : x > 4 ? 'enemy' : 'mid');
 }));
 scene(path.join(out, 'ana-menu.png'), 400, 200, 2, (r) => env.backdrop(r, 400, 200, 'title'));
-require('../js/art/cinema/crown');
-{ // oyunun simgeleri: ana menüdeki tacın aynısı (22, title.js ile aynı ölçü)
-  const c = globalThis.G.crownPaint(22), res = path.join(root, 'android', 'app', 'src', 'main', 'res');
-  const icon = (file, n, scale, bg) => scene(file, n, n, scale, (r) => { if (bg) r(0, 0, n, n, bg); c.px.forEach((v, i) => { if (v) r(((n - c.W) >> 1) + (i % c.W), ((n - c.H) >> 1) + Math.floor(i / c.W), 1, 1, v); }); });
-  icon(path.join(root, 'assets', 'simge.png'), 64, 3, '#241d31'); // sekme ve kısayol, 192
-  for (const dir of ['assets', 'magaza']) icon(path.join(root, dir, 'simge-512.png'), 64, 8, '#241d31');
-  icon(path.join(res, 'mipmap-xxxhdpi', 'simge_on.png'), 100, 5); // uyarlanır simge: taç güvenli alanda kalır
+require('../js/art/cinema/crown'); require('./icon-sky');
+{ // oyunun simgeleri: ana menünün gecesi önünde, menüdeki tacın aynısı (22, title.js ile aynı ölçü)
+  const { crownPaint, iconSky } = globalThis.G, c = crownPaint(22), res = path.join(root, 'android', 'app', 'src', 'main', 'res', 'mipmap-xxxhdpi');
+  const crown = (r, n) => c.px.forEach((v, i) => { if (v) r(((n - c.W) >> 1) + (i % c.W), ((n - c.H) >> 1) + Math.floor(i / c.W), 1, 1, v); });
+  const soft = (r, n, R) => (x, y, w, h, col) => { for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) { const u = Math.max(R - i - 0.5, i + 0.5 - n + R, 0), v = Math.max(R - j - 0.5, j + 0.5 - n + R, 0); if (u * u + v * v <= R * R) r(i, j, 1, 1, col); } }; // köşeleri yumuşatılmış kare
+  scene(path.join(root, 'assets', 'simge.png'), 64, 64, 3, (r) => { const s = soft(r, 64, 14); iconSky(s, 64); crown(s, 64); }); // sekme ve kısayol, 192
+  for (const dir of ['assets', 'magaza']) scene(path.join(root, dir, 'simge-512.png'), 64, 64, 8, (r) => { iconSky(r, 64); crown(r, 64); }); // tam kare: köşeyi mağaza ve telefon kendi yuvarlar
+  scene(path.join(res, 'simge_arka.png'), 100, 100, 5, (r) => iconSky(r, 100)); // Android uyarlanır simgenin iki katı
+  scene(path.join(res, 'simge_on.png'), 100, 100, 5, (r) => crown(r, 100));
 }
 const nodes = mapArt.nodes(data.stages.length);
 themes.forEach((t, i) => scene(path.join(out, 'harita', `${String(i + 1).padStart(2, '0')}-${t}.png`), mapArt.MAP.w, mapArt.MAP.h, 2, (r) => { mapArt.mapChunk(r, mapArt.MAP.w, mapArt.MAP.h, themes, i, nodes); mapArt.mapPath(r, mapArt.MAP.w, i, nodes, 0); }));
