@@ -53,6 +53,7 @@ Crown of Ash is a pixel RPG where your party fights on its own, but the battle i
 
 ## Play Console durumu (21 Aralık 2026)
 
-- Uygulama açıldı (`com.crownofash.game`), mağaza girişi iki dilde taslak, paket 2 (1.0) dahili test taslağında.
-- **Google'ın uygulama imzalama SHA-256'sı** (kök sitedeki `assetlinks.json` için, mevcut kayıtlar silinmeden eklenecek):
-  `D1:1D:3C:2B:A7:4B:01:EF:26:8A:B8:4C:68:6D:4E:77:B8:91:AF:76:74:FD:CA:B8:AF:D0:7B:36:0A:02:13:96`
+- Uygulama açıldı (`com.crownofash.game`). Mağaza girişi, uygulama beyanları ve içerik derecelendirmesi kayıtlı; incelemeye gönderilmedi.
+- Mağaza görselleri "yapay zekayla oluşturulmuş" diye etiketli. Yeni görsel yüklenirse o da etiketlenmeli.
+- Paket 2 (1.0) dahili test taslağında; test kullanıcıları seçilmedi.
+- Kök sitedeki `assetlinks.json` kaydında dört parmak izi var: Play'in klasik, kuantum sonrası ve önceki imzalama anahtarları ile yükleme anahtarı. Play'in sayfadaki hazır parçası yalnız önceki anahtarı veriyor, tek başına kullanılmamalı.
