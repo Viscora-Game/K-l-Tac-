@@ -44,6 +44,7 @@ Crown of Ash is a pixel RPG where your party fights on its own, but the battle i
 
 ## Play Console formları
 
+- **Geliştirici:** Viscora Games - Hamza Eren KARKIN. **İletişim e-postası:** viscoragames@gmail.com
 - **Tür:** Oyun > Rol yapma. **Fiyat:** Ücretsiz.
 - **Reklam:** Yok. **Uygulama içi satın alma:** Yok. (Oyundaki elmas yalnız oynayarak kazanılır.)
 - **Veri güvenliği:** Oyunun kendisi veri toplamaz ve paylaşmaz. Kayıt cihazda kalır.
