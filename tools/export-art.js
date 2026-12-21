@@ -47,13 +47,13 @@ themes.forEach((t) => scene(path.join(out, 'biyomlar', t + '.png'), 320, 180, 2,
   for (let y = 0; y < 4; y++) for (let x = 0; x < 8; x++) env.tile(r, x * 40, 92 + y * 22, 40, 22, t, x, y, x < 3 ? 'ally' : x > 4 ? 'enemy' : 'mid');
 }));
 scene(path.join(out, 'ana-menu.png'), 400, 200, 2, (r) => env.backdrop(r, 400, 200, 'title'));
-require('../js/art/cinema/crown'); { // oyunun simgesi: sekme ve ana ekran kısayolu
-  const c = globalThis.G.crownPaint(18), n = 48, ox = (n - c.W) >> 1, oy = (n - c.H) >> 1; scene(path.join(root, 'assets', 'simge.png'), n, n, 4, (r) => { r(0, 0, n, n, '#241d31'); c.px.forEach((v, i) => { if (v) r(ox + (i % c.W), oy + Math.floor(i / c.W), 1, 1, v); }); });
-}
-{ // mağaza ve Android simgeleri: node tools/export-art.js ile yenilenir
-  const res = path.join(root, 'android', 'app', 'src', 'main', 'res'), put = (r, c, n) => c.px.forEach((v, i) => { if (v) r(((n - c.W) >> 1) + (i % c.W), ((n - c.H) >> 1) + Math.floor(i / c.W), 1, 1, v); }), paint = globalThis.G.crownPaint;
-  scene(path.join(root, 'assets', 'simge-512.png'), 64, 64, 8, (r) => { r(0, 0, 64, 64, '#241d31'); put(r, paint(24), 64); });
-  scene(path.join(res, 'mipmap-xxxhdpi', 'simge_on.png'), 108, 108, 4, (r) => put(r, paint(27), 108)); // uyarlanır simge: taç güvenli alanda kalır
+require('../js/art/cinema/crown');
+{ // oyunun simgeleri: ana menüdeki tacın aynısı (22, title.js ile aynı ölçü)
+  const c = globalThis.G.crownPaint(22), res = path.join(root, 'android', 'app', 'src', 'main', 'res');
+  const icon = (file, n, scale, bg) => scene(file, n, n, scale, (r) => { if (bg) r(0, 0, n, n, bg); c.px.forEach((v, i) => { if (v) r(((n - c.W) >> 1) + (i % c.W), ((n - c.H) >> 1) + Math.floor(i / c.W), 1, 1, v); }); });
+  icon(path.join(root, 'assets', 'simge.png'), 64, 3, '#241d31'); // sekme ve kısayol, 192
+  for (const dir of ['assets', 'magaza']) icon(path.join(root, dir, 'simge-512.png'), 64, 8, '#241d31');
+  icon(path.join(res, 'mipmap-xxxhdpi', 'simge_on.png'), 100, 5); // uyarlanır simge: taç güvenli alanda kalır
 }
 const nodes = mapArt.nodes(data.stages.length);
 themes.forEach((t, i) => scene(path.join(out, 'harita', `${String(i + 1).padStart(2, '0')}-${t}.png`), mapArt.MAP.w, mapArt.MAP.h, 2, (r) => { mapArt.mapChunk(r, mapArt.MAP.w, mapArt.MAP.h, themes, i, nodes); mapArt.mapPath(r, mapArt.MAP.w, i, nodes, 0); }));
