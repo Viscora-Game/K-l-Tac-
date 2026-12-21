@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17121f">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Kül Tacı</title>
+  <link rel="icon" href="assets/simge.png">
+  <link rel="apple-touch-icon" href="assets/simge.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/hud.css">
+  <link rel="stylesheet" href="css/title.css">
+  <link rel="stylesheet" href="css/map.css">
+  <link rel="stylesheet" href="css/prep.css">
+  <link rel="stylesheet" href="css/fight.css">
+  <link rel="stylesheet" href="css/ults.css">
+  <link rel="stylesheet" href="css/camp.css">
+  <link rel="stylesheet" href="css/result.css">
+  <link rel="stylesheet" href="css/stats.css">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/chest.css">
+  <link rel="stylesheet" href="css/coach.css">
+  <link rel="stylesheet" href="css/roster.css">
+  <link rel="stylesheet" href="css/scene.css">
+  <link rel="stylesheet" href="css/cinema.css">
+  <link rel="stylesheet" href="css/narrow.css">
+</head>
+<body>
+  <div id="app">
+    <nav id="nav" aria-label="Ana menü"></nav>
+    <header id="top"></header>
+    <main id="main"></main>
+  </div>
+  <noscript>Kül Tacı için tarayıcında JavaScript açık olmalı. This game needs JavaScript.</noscript>
+  <div id="rotate" role="status"><i></i><b></b><span></span></div>
+
+  <!-- Sıra önemlidir. tools/ ve tests/ de dosya listesini buradan okur. -->
+  <!-- Dil: motor ve sözlükler. apply.js veri dosyalarından sonra gelir -->
+  <script src="js/i18n/lang.js"></script>
+  <script src="js/i18n/en-ui.js"></script>
+  <script src="js/i18n/en-data.js"></script>
+  <script src="js/i18n/en-places.js"></script>
+  <script src="js/i18n/en-story.js"></script>
+  <!-- Veri -->
+  <script src="js/data/characters.js"></script>
+  <script src="js/data/ults.js"></script>
+  <script src="js/data/bosses.js"></script>
+  <script src="js/data/items.js"></script>
+  <script src="js/data/idle.js"></script>
+  <script src="js/data/shop.js"></script>
+  <script src="js/data/endless.js"></script>
+  <script src="js/data/enemies.js"></script>
+  <script src="js/data/enemies-2.js"></script>
+  <script src="js/data/biomes.js"></script>
+  <script src="js/data/biomes-2.js"></script>
+  <script src="js/data/events.js"></script>
+  <script src="js/data/stages.js"></script>
+  <script src="js/data/power.js"></script>
+  <script src="js/data/story.js"></script>
+  <script src="js/data/story-2.js"></script>
+  <script src="js/data/intro.js"></script>
+  <script src="js/data/guide.js"></script>
+  <script src="js/i18n/apply.js"></script>
+  <!-- Kurallar -->
+  <script src="js/core/state.js"></script>
+  <script src="js/core/battle.js"></script>
+  <script src="js/core/ults.js"></script>
+  <script src="js/core/bosses.js"></script>
+  <script src="js/core/events.js"></script>
+  <script src="js/core/idle.js"></script>
+  <script src="js/core/endless.js"></script>
+  <script src="js/core/shop.js"></script>
+  <script src="js/core/gear.js"></script>
+  <script src="js/core/backup.js"></script>
+  <script src="js/core/forge.js"></script>
+  <!-- Çizim kaynakları -->
+  <script src="js/art/pad.js"></script>
+  <script src="js/art/weapons.js"></script>
+  <script src="js/art/limbs.js"></script>
+  <script src="js/art/persons.js"></script>
+  <script src="js/art/humanoid.js"></script>
+  <script src="js/art/creatures/ogre.js"></script>
+  <script src="js/art/creatures/slime.js"></script>
+  <script src="js/art/creatures/wolf.js"></script>
+  <script src="js/art/creatures/bat.js"></script>
+  <script src="js/art/creatures/scorpion.js"></script>
+  <script src="js/art/creatures/wraith.js"></script>
+  <script src="js/art/creatures/treant.js"></script>
+  <script src="js/art/creatures/crab.js"></script>
+  <script src="js/art/creatures/mimic.js"></script>
+  <script src="js/art/creatures/serpent.js"></script>
+  <script src="js/art/creatures/spirit.js"></script>
+  <script src="js/art/creatures/spider.js"></script>
+  <script src="js/art/creatures/golem.js"></script>
+  <script src="js/art/creatures/shroom.js"></script>
+  <script src="js/art/creatures/eye.js"></script>
+  <script src="js/art/creatures/wyrm.js"></script>
+  <script src="js/art/bosses/kit.js"></script>
+  <script src="js/art/bosses/dragon.js"></script>
+  <script src="js/art/bosses/hydra.js"></script>
+  <script src="js/art/bosses/colossus.js"></script>
+  <script src="js/art/bosses/titan.js"></script>
+  <script src="js/art/bosses/kings.js"></script>
+  <script src="js/art/bosses/beasts.js"></script>
+  <script src="js/art/bosses/horrors.js"></script>
+  <script src="js/art/bosses/phantoms.js"></script>
+  <script src="js/art/looks.js"></script>
+  <script src="js/art/motion/tween.js"></script>
+  <script src="js/art/motion/death.js"></script>
+  <script src="js/art/motion/motion.js"></script>
+  <script src="js/art/anchors.js"></script>
+  <script src="js/art/items.js"></script>
+  <script src="js/art/shapes.js"></script>
+  <script src="js/art/scenery.js"></script>
+  <script src="js/art/biomes/ash.js"></script>
+  <script src="js/art/biomes/forest.js"></script>
+  <script src="js/art/biomes/swamp.js"></script>
+  <script src="js/art/biomes/crypt.js"></script>
+  <script src="js/art/biomes/desert.js"></script>
+  <script src="js/art/biomes/ice.js"></script>
+  <script src="js/art/biomes/fungal.js"></script>
+  <script src="js/art/biomes/volcano.js"></script>
+  <script src="js/art/biomes/void.js"></script>
+  <script src="js/art/biomes/forge.js"></script>
+  <script src="js/art/biomes/coast.js"></script>
+  <script src="js/art/biomes/garden.js"></script>
+  <script src="js/art/biomes/clock.js"></script>
+  <script src="js/art/biomes/storm.js"></script>
+  <script src="js/art/biomes/sunken.js"></script>
+  <script src="js/art/biomes/mirror.js"></script>
+  <script src="js/art/biomes/blood.js"></script>
+  <script src="js/art/biomes/sun.js"></script>
+  <script src="js/art/biomes/vault.js"></script>
+  <script src="js/art/biomes/throne.js"></script>
+  <script src="js/art/biomes/title.js"></script>
+  <script src="js/art/env.js"></script>
+  <script src="js/art/map-art.js"></script>
+  <script src="js/art/ui/logo.js"></script>
+  <script src="js/art/ui/frames.js"></script>
+  <script src="js/art/ui/icons.js"></script>
+  <script src="js/art/ui/boxes.js"></script>
+  <script src="js/art/ui/map-nodes.js"></script>
+  <!-- Ekrana basma -->
+  <script src="js/render/sprites.js"></script>
+  <script src="js/render/fx.js"></script>
+  <script src="js/render/ambient.js"></script>
+  <script src="js/render/scenery.js"></script>
+  <script src="js/render/field.js"></script>
+
+  <script src="js/art/cinema/crown.js"></script>
+  <script src="js/art/cinema/kit.js"></script>
+  <script src="js/art/cinema/shots-old.js"></script>
+  <script src="js/art/cinema/shots-fall.js"></script>
+  <!-- Ses -->
+  <script src="js/audio/engine.js"></script>
+  <script src="js/audio/sfx.js"></script>
+  <script src="js/audio/songs.js"></script>
+  <script src="js/audio/music.js"></script>
+  <!-- Arayüz -->
+  <script src="js/ui/dom.js"></script>
+  <script src="js/ui/screen-lock.js"></script>
+  <script src="js/ui/hud.js"></script>
+  <script src="js/ui/app.js"></script>
+  <script src="js/ui/parts/stat-bar.js"></script>
+  <script src="js/ui/parts/coach.js"></script>
+  <script src="js/ui/parts/campfire.js"></script>
+  <script src="js/ui/parts/map-walk.js"></script>
+  <script src="js/ui/parts/map-world.js"></script>
+  <script src="js/ui/parts/odds.js"></script>
+  <script src="js/ui/parts/map-panel.js"></script>
+  <script src="js/ui/parts/drag.js"></script>
+  <script src="js/ui/parts/battle-view.js"></script>
+  <script src="js/ui/parts/battle-events.js"></script>
+  <script src="js/ui/parts/battle-hud.js"></script>
+  <script src="js/ui/parts/battle-cues.js"></script>
+  <script src="js/ui/parts/ult-bar.js"></script>
+  <script src="js/ui/parts/camp-chest.js"></script>
+  <script src="js/ui/parts/xp-card.js"></script>
+  <script src="js/ui/parts/loot-tile.js"></script>
+  <script src="js/ui/parts/chest-open.js"></script>
+  <script src="js/ui/parts/squad.js"></script>
+  <script src="js/ui/parts/squad-box.js"></script>
+  <script src="js/ui/parts/camp-box.js"></script>
+  <script src="js/ui/parts/hero-panel.js"></script>
+  <script src="js/ui/parts/gear-panel.js"></script>
+  <script src="js/ui/parts/growth-panel.js"></script>
+  <script src="js/ui/parts/gear-report.js"></script>
+  <script src="js/audio/wire.js"></script>
+  <script src="js/ui/screens/opening.js"></script>
+  <script src="js/ui/screens/title.js"></script>
+  <script src="js/ui/screens/create.js"></script>
+  <script src="js/ui/screens/settings.js"></script>
+  <script src="js/ui/screens/map.js"></script>
+  <script src="js/ui/screens/endless.js"></script>
+  <script src="js/ui/screens/shop.js"></script>
+  <script src="js/ui/screens/prep.js"></script>
+  <script src="js/ui/screens/fight.js"></script>
+  <script src="js/ui/screens/result.js"></script>
+  <script src="js/ui/screens/scene.js"></script>
+  <script src="js/ui/screens/cinema.js"></script>
+  <script src="js/ui/screens/roster.js"></script>
+  <script src="js/ui/update.js"></script>
+  <script>G.app.start();</script>
+</body>
+</html>

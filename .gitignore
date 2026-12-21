@@ -1,0 +1,11 @@
+# Üretilen klasörler: tools/build-web.js ve tools/export-art.js yeniden yazar
+/yayin/
+/assets/taslak/
+# Kişisel ayarlar ve gizli dosyalar
+/.claude/
+/claude-gorev-listesi.txt
+*.jks
+*.keystore
+keystore.properties
+local.properties
+.env*

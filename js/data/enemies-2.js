@@ -1,0 +1,72 @@
+// İkinci yüz bölümün düşmanları, boss'ları ve boss hamleleri. Statlar 1. seviye içindir.
+(function () {
+  const D = globalThis.G.data, { melee, ranged, boss } = D.enemyKit;
+  Object.assign(D.enemies, {
+    crabling:    melee('Kıyı Yengeci', 'crabling', 100, 10, 13, 1.5),
+    sailor:      melee('Boğulmuş Tayfa', 'sailor', 88, 13, 6, 1.3),
+    tideSpirit:  ranged('Gelgit Ruhu', 'tideSpirit', 58, 12, 4, 1.6, { range: 4, targeting: 'cluster', skills: ['icebolt'] }),
+    siren:       ranged('Sis Şarkıcısı', 'siren', 56, 13, 4, 1.7, { range: 4, targeting: 'back', skills: ['lull'] }),
+    thornling:   melee('Diken Kök', 'thornling', 110, 11, 9, 1.6),
+    bramble:     melee('Sarmaşık Yılan', 'bramble', 76, 12, 5, 1.1, { skills: ['fang'] }),
+    petalMage:   ranged('Yaprak Büyücüsü', 'petalMage', 58, 13, 4, 1.7, { range: 4, targeting: 'cluster', skills: ['petals'] }),
+    gearGuard:   melee('Çark Muhafızı', 'gearGuard', 128, 12, 14, 1.8),
+    brassMite:   melee('Pirinç Böcek', 'brassMite', 92, 11, 12, 1.3),
+    clockArcher: ranged('Zemberek Okçu', 'clockArcher', 56, 13, 5, 1.2),
+    stormHawk:   ranged('Fırtına Yarasası', 'stormHawk', 54, 12, 4, 1.0, { range: 2, targeting: 'back', crit: 0.16 }),
+    skyLancer:   melee('Gök Mızrakçısı', 'skyLancer', 86, 14, 8, 1.3, { range: 2 }),
+    stormSpirit: ranged('Şimşek Ruhu', 'stormSpirit', 58, 14, 4, 1.7, { skills: ['spark'] }),
+    drowned:     melee('Batık Muhafız', 'drowned', 104, 13, 11, 1.5),
+    leech:       melee('Kuyu Sülüğü', 'leech', 80, 12, 5, 1.0, { skills: ['fang'] }),
+    bogWitch:    ranged('Yosun Cadısı', 'bogWitch', 58, 12, 4, 1.8, { range: 4, targeting: 'cluster', skills: ['darkbolt'] }),
+    mirrorKnight: melee('Ayna Şövalyesi', 'mirrorKnight', 112, 13, 15, 1.5),
+    glassSpider: melee('Cam Örümcek', 'glassSpider', 72, 14, 6, 1.0, { crit: 0.16 }),
+    mirrorMage:  ranged('Yansıma Büyücüsü', 'mirrorMage', 60, 14, 5, 1.7, { range: 4, targeting: 'cluster', skills: ['icebolt'] }),
+    ghoul:       melee('Aç Gulyabani', 'ghoul', 82, 14, 5, 0.95, { crit: 0.14 }),
+    bloodBat:    ranged('Kan Yarasası', 'bloodBat', 56, 13, 4, 1.0, { range: 2, targeting: 'back', crit: 0.16 }),
+    bloodMage:   ranged('Kan Büyücüsü', 'bloodMage', 60, 14, 5, 1.7, { range: 4, targeting: 'cluster', skills: ['darkbolt'] }),
+    sunGuard:    melee('Güneş Muhafızı', 'sunGuard', 118, 13, 15, 1.5),
+    sunScorpion: melee('Altın Akrep', 'sunScorpion', 92, 13, 10, 1.3, { skills: ['fang'] }),
+    sunPriest:   ranged('Güneş Rahibi', 'sunPriest', 57, 10.3, 5, 1.7, { range: 4, targeting: 'cluster', skills: ['firebolt'] }),
+    coinGolem:   melee('Sikke Golemi', 'coinGolem', 136, 13, 15, 1.8),
+    goldMimic:   melee('Yaldızlı Sandık', 'goldMimic', 112, 14.7, 10, 1.6, { crit: 0.2 }),
+    thief:       melee('Mahzen Hırsızı', 'thief', 78, 12, 6, 1.0, { targeting: 'back', crit: 0.18, skills: ['venom'] }),
+    ashKnight:   melee('Kül Şövalyesi', 'ashKnight', 122, 15, 14, 1.4),
+    cinderWolf:  melee('Köz Kurdu', 'cinderWolf', 86, 15, 7, 0.95, { crit: 0.14 }),
+    ashSeer:     ranged('Kül Kâhini', 'ashSeer', 62, 15, 5, 1.7, { range: 4, targeting: 'cluster', skills: ['firebolt'] }),
+    // Boss'lar
+    tideKing:    melee('Gelgit Kralı', 'tideKing', 600, 20, 18, 1.6, boss({ skills: ['tidewave', 'crabcall'] })),
+    roseQueen:   melee('Gül Ana', 'roseQueen', 600, 19, 13, 1.5, boss({ skills: ['petals', 'thorncall'] })),
+    clockLord:   melee('Saatçi Baba', 'clockLord', 520, 20, 17, 1.6, boss({ skills: ['slam', 'gearcall'] })),
+    stormLord:   ranged('Gök Gürleten', 'stormLord', 560, 21, 12, 1.5, boss({ range: 5, targeting: 'cluster', skills: ['spark', 'chainbolt'] })),
+    hydra:       melee('Üç Başlı Kuyu Ejderi', 'hydra', 608, 16.8, 13, 1.1, boss({ skills: ['venomwave', 'fang'] })),
+    mirrorQueen: ranged('Ayna Kraliçesi', 'mirrorQueen', 560, 21, 13, 1.5, boss({ range: 5, targeting: 'back', skills: ['icebolt', 'mirrorcall'] })),
+    batLord:     melee('Kont Vargas', 'batLord', 445, 22, 13, 1.1, boss({ skills: ['darkbolt', 'batcall'] })),
+    scorpKing:   melee('Altın İğne', 'scorpKing', 620, 21, 18, 1.4, boss({ skills: ['fang', 'sandwave'] })),
+    mimicKing:   melee('Doymaz Kasa', 'mimicKing', 507, 23, 15, 1.6, boss({ skills: ['slam', 'mimiccall'] })),
+    ashKing:     melee('Külün İlk Kralı', 'ashKing', 475, 24.8, 16, 1.4, boss({ skills: ['firewave', 'ashcall', 'slam'] })),
+  });
+  const summon = (name, enemy, count = 1) => ({ name, unlock: 1, cd: 15, first: 7, kind: 'summon', enemy, count });
+  Object.assign(D.skills, {
+    lull:      { name: 'Ninni',          unlock: 1, cd: 11, first: 5, kind: 'strike', mult: 0.8, stun: 1.2 },
+    petals:    { name: 'Diken Yağmuru',  unlock: 1, cd: 8,  first: 4, kind: 'strike', mult: 1.1, splash: 1, dot: 0.2, dotDur: 3 },
+    spark:     { name: 'Şimşek',         unlock: 1, cd: 8,  first: 4, kind: 'strike', mult: 1.5, stun: 0.5 },
+    chainbolt: { name: 'Zincir Şimşek',  unlock: 1, cd: 10, first: 6, kind: 'lane', mult: 1.4, stun: 0.5 },
+    tidewave:  { name: 'Kabaran Dalga',  unlock: 1, cd: 9,  first: 4, kind: 'lane', mult: 1.4, stun: 0.4 },
+    venomwave: { name: 'Zehir Püskürtüsü', unlock: 1, cd: 9, first: 4, kind: 'lane', mult: 1.1, dot: 0.3, dotDur: 4 },
+    crabcall: summon('Kıyının Çağrısı', 'crabling'), thorncall: summon('Kök Sal', 'thornling'), gearcall: summon('Zemberekler!', 'brassMite'), mirrorcall: summon('Yansımalar', 'mirrorMage'),
+    batcall: summon('Gece Sürüsü', 'bloodBat', 2), mimiccall: summon('Kapaklar açılsın', 'goldMimic'), ashcall: summon('Küller, kalkın', 'ashKnight'),
+  });
+  Object.assign(D.wraths, { tideKing: 'Yutan Gelgit', roseQueen: 'Son Çiçek', clockLord: 'Gece Yarısı Çanı', stormLord: 'Göğün Hükmü', hydra: 'Üç Boğaz', mirrorQueen: 'Bin Kırık', batLord: 'Kızıl Ziyafet', scorpKing: 'Güneş İğnesi', mimicKing: 'Hepsi Benim', ashKing: 'İlk Yangın' });
+  Object.assign(D.bosses, {
+    tideKing:    { zone: { name: 'Kıskaç', shape: 'blast', mult: 1.4, color: '#7fd8ff' }, zone2: { name: 'Dev Dalga', shape: 'twin', mult: 1.5, color: '#7fd8ff' }, phase: { name: 'Kabuk kapandı', shield: 0.14 } },
+    roseQueen:   { zone: { name: 'Diken Halkası', shape: 'ring', mult: 1.3, color: '#ff8ab0' }, zone2: { name: 'Kök Patlaması', shape: 'cross', mult: 1.4, stun: 0.8, color: '#ff8ab0' }, phase: { name: 'Yeniden açtı', heal: 0.1, summon: ['bramble', 1] } },
+    clockLord:   { zone: { name: 'Akrep Kolu', shape: 'row', mult: 1.5, color: '#ffe08c' }, zone2: { name: 'Yelkovan', shape: 'cross', mult: 1.5, color: '#ffe08c' }, phase: { name: 'Zaman hızlandı', haste: 0.65 } },
+    stormLord:   { zone: { name: 'Yıldırım Kafesi', shape: 'ring', mult: 1.5, stun: 0.6, color: '#fff27a' }, zone2: { name: 'Çifte Yıldırım', shape: 'twin', mult: 1.5, color: '#fff27a' }, phase: { name: 'Fırtına gözü', haste: 0.8, summon: ['stormSpirit', 1] } },
+    hydra:       { zone: { name: 'Üç Isırık', shape: 'blast', mult: 1.4, color: '#a8f08a' }, zone2: { name: 'Zehir Gölü', shape: 'cross', mult: 1.4, color: '#a8f08a' }, phase: { name: 'Kesilen baş büyüdü', heal: 0.12 }, last: { name: 'Bir baş daha', heal: 0.12, haste: 0.8 } },
+    mirrorQueen: { zone: { name: 'Kırık Cam', shape: 'cross', mult: 1.4, color: '#e6d0ff' }, zone2: { name: 'Ayna Koridoru', shape: 'twin', mult: 1.5, color: '#ff9ae0' }, phase: { name: 'İkiye bölündü', summon: ['mirrorKnight', 2] } },
+    batLord:     { zone: { name: 'Kan Çemberi', shape: 'ring', mult: 1.4, color: '#ff5a6a' }, zone2: { name: 'Kanat Fırtınası', shape: 'blast', mult: 1.6, color: '#ff5a6a' }, phase: { name: 'Kana susadı', haste: 0.75, heal: 0.08 } },
+    scorpKing:   { zone: { name: 'Kum Altından', shape: 'col', mult: 1.5, stun: 0.6, color: '#ffe066' }, zone2: { name: 'Güneş Haçı', shape: 'cross', mult: 1.5, color: '#ffe066' }, phase: { name: 'Altın kabuk', shield: 0.15, power: 1.1 } },
+    mimicKing:   { zone: { name: 'Dev Isırık', shape: 'blast', mult: 1.6, color: '#c89aff' }, zone2: { name: 'Sikke Yağmuru', shape: 'ring', mult: 1.5, color: '#ffe066' }, phase: { name: 'Karnı acıktı', haste: 0.8 }, last: { name: 'Kasayı kilitledi', shield: 0.12 } },
+    ashKing:     { zone: { name: 'Kül Yarığı', shape: 'twin', mult: 1.5, color: '#ff8a4a' }, zone2: { name: 'İlk Kor', shape: 'cross', mult: 1.6, stun: 0.6, color: '#ff5a3c' }, phase: { name: 'Tacını taktı', shield: 0.1, haste: 0.85, power: 1.1 }, last: { name: 'Taht yanıyor', haste: 0.8, summon: ['ashSeer', 1] } },
+  });
+})();

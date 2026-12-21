@@ -1,0 +1,26 @@
+// Kamp nöbeti kuralları. Tek kaynak s.campAt (son toplama anı): oyun açıkken de kapalıyken de aynı hesap geçerlidir.
+(function () {
+  const G = globalThis.G, D = G.data, S = G.state, HOUR = 3600000;
+
+  // Şu an sandıkta ne var? Hiçbir şeyi harcamaz.
+  function peek(now = Date.now()) {
+    const s = S.get(), E = D.idle;
+    if (!s.campAt || s.campAt > now) { s.campAt = now; S.save(); } // eski kayıt ya da geri alınmış saat: sayaç şimdi başlar
+    const hours = Math.min(E.capHours, (now - s.campAt) / HOUR), guards = Math.min(E.maxGuards, S.reserves().length), boost = 1 + guards * E.guard;
+    const st = D.stages[s.cleared - 1], goldRate = st ? st.gold * E.goldPerHour * boost : 0, xpRate = st ? st.xp * E.xpPerHour * boost : 0, full = hours >= E.capHours;
+    return { hours, full, guards, boost, fill: hours / E.capHours, goldRate: Math.round(goldRate), xpRate: Math.round(xpRate), gold: Math.floor(goldRate * hours), xp: Math.floor(xpRate * hours),
+      items: st ? Math.floor(hours / E.itemHours) : 0, shards: st && full ? E.fullShards : 0, ready: !!st && hours >= E.minHours };
+  }
+
+  // Sandığı boşaltır; dönen değer bölüm sonu ödül kutularıyla aynı biçimdedir
+  function collect(now = Date.now(), rng = Math.random) {
+    const p = peek(now); if (!p.ready) return null;
+    const s = S.get(), lv = D.stages[s.cleared - 1].level, keys = Object.keys(D.items), res = { gold: p.gold, xp: p.xp, items: [], shards: [], chars: [] };
+    s.campAt = now; s.gold += p.gold;
+    for (let i = 0; i < p.items; i++) res.items.push(S.addItem(keys[Math.floor(rng() * keys.length)], rng() < D.idle.fineChance ? 'fine' : 'common', lv));
+    if (p.shards) S.giveShards(p.shards, rng, res);
+    for (const id of s.order) { const c = s.chars[id], from = c.level; S.addXp(c, S.xpFor(c, s.team[id] ? p.xp : p.xp * D.progress.benchXp, lv)); res.chars.push({ id, from, to: c.level }); }
+    S.save(); return res;
+  }
+  G.idle = { peek, collect };
+})();

@@ -1,0 +1,87 @@
+# Kül Tacı
+
+Yandan görünümlü, yatay ekranda oynanan pixel-art idle RPG. Kurulum, derleme ve bağımlılık yok.
+
+## Başlatma
+
+`index.html` dosyasına çift tıkla.
+
+Telefonda denemek için (Node.js gerekir): `node tools/serve.js --lan` çalıştır, yazdığı adresi aynı ağdaki telefonda aç.
+Bilgisayardaki sunucu adresi ile çift tıklanan dosyanın kayıtları ayrıdır; yedek indirip yükleyerek taşıyabilirsin.
+
+Kural ve denge testi: `node tests/run.js` (tek ırk için `node tests/run.js elf`). Beş ırkı ayrı ayrı aynı anda çalıştırmak çok daha hızlıdır.
+
+## Oyun
+
+- 200 bölüm: 20 biyom, her birinde 10 bölüm ve sonda boss. 101. bölümden sonra her bölgenin kendi savaş olayı var (gelgit, yıldırım, kızıl ay gibi).
+- Akış: harita, dizilim (sürükle-bırak), savaş, bölüm sonu, harita.
+- Ekip: 17 karakter. Bram baştan ekiptedir; diğerleri 2, 10, 15, 25, 35, 40, 50, 60, 70, 80, 90, 109, 129, 149 ve 169. bölümlerin sonunda katılır. Sahaya en fazla 6 kişi çıkar, yedekler tecrübenin %60'ını alır.
+- Büyük yetenek: savaşta her karakterin öfkesi dolar, alttaki portresine dokununca kullanılır. "Oto" düğmesi 12. bölüm geçilince açılır; sonsuz nöbette o andan sonra hep açıktır.
+- Boss'lar 3 saniye hazırlanıp bütün ekibe vurur. O sırada vuran bir büyük yetenek hamleyi bozar ve boss'u sersemletir. Ayrıca yeri işaretler: süre dolmadan "Kaç!" düğmesine basılırsa ekip alandan çıkar. Canı azaldıkça güçlenerek yeni evrelere geçer.
+- Sonsuz nöbet: haritadaki sandığa dokununca açılır. Ekip bitmeyen dalgalarla savaşır, onuncu dalgalarda boss gelir. Ekip savaş sürerken değiştirilebilir.
+- Kamp sandığı: oyun kapalıyken de altın, tecrübe ve eşya birikir. Sandık 8 saatte dolar, yedekteki her karakter kazancı %10 artırır (en çok %50).
+- Eşya birleştirme: aynı eşyadan üç tanesi bir üst nadirliğe döner. En üst nadirlik Efsanevi.
+- Çanta: "Sıradanları sat" işe yaramayan sıradan eşyaları toplu satar. Destansı ve Efsanevi satışı onay ister.
+- Elmas ve mağaza: elmas boss'ların ve zorlu bölümlerin ilk geçişinden, nöbet rekorlarından ve günlük sandıktan gelir. Mağazada gerçek para ve reklam yok. Günlük hediye her gece yarısı yenilenir.
+- Kayıt yedeği: Ayarlar > Kayıt sekmesinden dosya olarak indirilir ve yüklenir.
+- Dil: Türkçe ve İngilizce. Cihazın dili Türkçeyse ya da saat dilimi Türkiye ise Türkçe, değilse İngilizce açılır. Ayarlar > Oyun'dan değiştirilir.
+- Öğretici: ilk bölümlerde adım adım çıkar, Ayarlar'dan yeniden açılır.
+- Klavye: savaşta 1-6 büyük yetenek, A otomatik, boşluk kaçış, Esc durdur; diğer ekranlarda 1-4 menü, Esc geri ya da açık pencereyi kapatma, sahnelerde boşluk ilerletme ve Esc geçme, ekip ekranında sol/sağ ok ile karakter değiştirme.
+
+## Dosya yapısı
+
+| Klasör | İçerik |
+| --- | --- |
+| `js/data/` | Oyun verisi: karakterler, eşyalar, bölümler, hikâye |
+| `js/i18n/` | Dil: motor (`lang.js`) ve İngilizce sözlükler. Türkçe metin anahtardır |
+| `js/core/` | Kurallar: savaş simülasyonu, büyük yetenekler, boss hamleleri, bölge olayları, sonsuz nöbet, mağaza, kayıt ve ilerleme. Arayüzden bağımsız |
+| `js/art/` | Kodla üretilen çizimler: karakterler, `biomes/`, harita, arayüz çerçeveleri ve simgeler |
+| `js/render/` | Çizimleri ekrana basma, efektler, hareketli arka plan |
+| `js/audio/` | Kodla üretilen ses: motor, efektler, bölge ezgileri, ekranlara bağlantı |
+| `js/ui/screens/` | Her ekran ayrı dosya: ana menü, oluşturma, harita, dizilim, savaş, sonuç, hikâye, ekip, sonsuz nöbet, mağaza, ayarlar |
+| `js/ui/parts/` | Ekranların parçaları: XP kartı, ödül kutusu, eşya paneli, sürükleme ve diğerleri |
+| `css/` | Her ekranın kendi stil dosyası |
+
+Yeni dosya eklersen `index.html` içindeki listeye de ekle. Sıra önemlidir: bir dosya, kullandığı dosyadan sonra gelir.
+
+## Sık yapılacak değişiklikler
+
+- **Irk, sınıf, yetenek:** `js/data/characters.js`
+- **Büyük yetenekler, öfke hızı, Oto'nun açıldığı bölüm:** `js/data/ults.js`
+- **Boss alanları ve evreleri:** `js/data/bosses.js`
+- **Bölge olayları:** `js/data/events.js`
+- **Sonsuz nöbet:** `js/data/endless.js`
+- **Mağaza ve elmas:** `js/data/shop.js`
+- **İngilizce metinler:** `js/i18n/en-*.js`. Kodda görünen her metin T`…` ile yazılır; eksik kalanları `node tests/lang.js` bulur
+- **Öğretici adımları:** `js/data/guide.js`
+- **Önerilen güç:** denge değişince `node tools/power.js` ile yeniden ölçülür
+- **Kamp nöbeti kazancı:** `js/data/idle.js`
+- **Biyom zorluğu:** `js/data/enemies.js` içindeki `D.hardness`
+- **Gelişim hızı (tecrübe, seviye ve yıldız):** `js/data/characters.js` içindeki `D.progress`
+- **Ses efektleri ve ezgiler:** `js/audio/sfx.js`, `js/audio/songs.js`
+- **Eşya:** `js/data/items.js`
+- **Bölüm, düşman, ödül, zorluk:** `js/data/stages.js`
+- **Diyalog ve oyunun adı:** `js/data/story.js`; 101. bölümden sonrası `js/data/story-2.js`
+- **101-200. bölümlerin düşmanları:** `js/data/enemies-2.js`
+- **Açılış hikâyesi:** metin ve süreler `js/data/intro.js`, çizimler `js/art/cinema/`
+- **Yol arkadaşlarının görünümü:** `js/art/persons.js`
+- **Bosslar:** `js/art/bosses/` (120×120 tuval; ortak parçalar `kit.js`). Ekrandaki boyları `js/data/enemies.js` içindeki `big` değeri
+- **Vuruş, büyü ve ölüm hareketleri:** `js/art/motion/` (`motion.js` kare sırası, `death.js` ölüm türleri, `tween.js` ara kare üretimi)
+- **Merminin çıktığı nokta:** `js/art/anchors.js`
+- **Yeni biyom:** `js/art/biomes/` altına bir dosya, `js/data/biomes-2.js` listesine bir kayıt, `js/data/enemies.js` içindeki `D.hardness` listesine bir sayı, `js/audio/songs.js` içine bir ezgi, `js/i18n/en-places.js` içine İngilizce adlar. Sonra `node tools/power.js`. Dosyada `scene` uzak planı, `live` hareketli katmanı, `front` ön silüeti çizer.
+
+## Gerçek görselleri bağlama
+
+Çizimler taslaktır ve kodla üretilir. PNG kopyaları `assets/taslak/` altındadır; `node tools/export-art.js` ile yenilenir. Oyun bu PNG dosyalarını okumaz.
+Paketler alınınca `js/render/sprites.js` içinde look ve poz için sprite sheet karesi döndürmek yeterlidir.
+Vuruş, mermi ve can çubuğu noktaları `js/art/anchors.js` dosyasından gelir. Savaş kuralları (`js/core/battle.js`) çizimleri hiç kullanmaz; görsel değişince hasar, menzil ve hız aynı kalır.
+
+## Bilinen eksikler
+
+- Görseller taslak. Sesler ve müzik kodla üretilen basit tonlardır, gerçek kayıt değildir.
+- Takılan eşya statları değiştirir ama karakterin üzerinde görünmez.
+- Kamp nöbeti cihaz saatine güvenir: saat ileri alınırsa sandık erken dolar.
+- Yatay kilit tarayıcıya bağlıdır. iPhone Safari kilide izin vermez; telefon dik tutulursa "yan çevir" uyarısı çıkar.
+- Yayın: `main` dalına gönderim GitHub Actions ile siteyi yeniler (`tools/build-web.js`). Android paketi `android/`, mağaza metinleri `magaza/`.
+- Kayıt yalnızca tarayıcıda tutulur, tarayıcı verisi silinirse gider (yedek indirmek bunu önler); hesap ve sunucu yok. PvP, arkadaş desteği, gerçek parayla satın alma ve reklam bilerek eklenmedi.
+- 101-200. bölümlerin hikâyesi kısa tutuldu, sonradan netleşecek.

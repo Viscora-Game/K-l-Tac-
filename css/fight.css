@@ -1,0 +1,11 @@
+/* Savaş */
+.fight { position: relative; height: 100%; display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); } .arena { position: relative; min-height: 0; overflow: hidden; } .fight .field { height: 100%; }
+.battle-hud { position: absolute; inset: 0 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 6px 8px 8px 14px; background: linear-gradient(#17121f 60%, rgba(23, 18, 31, .75)); box-shadow: 0 3px 0 #0b0812; }
+.team b { font-size: .9rem; } .team.foe { text-align: right; } .meter { position: relative; height: 16px; background: #3a3048; box-shadow: 0 0 0 2px #0b0812, 0 0 0 4px #8a6a4a; margin: 3px 4px 4px; overflow: hidden; } .meter i { position: absolute; inset: 0 auto 0 0; background: #4fc7a9; box-shadow: inset 0 4px 0 #9af0d4; }
+.foe .meter i { inset: 0 0 0 auto; background: #e0525c; box-shadow: inset 0 4px 0 #ff9a98; } .meter .lag { background: #f4ead6 !important; box-shadow: none !important; transition: width .5s ease-out .15s; }
+.mid { text-align: center; line-height: 1.2; } .mid b { display: block; font: 700 1.1rem var(--title); } .mid span { font-variant-numeric: tabular-nums; color: var(--gold); font-weight: 700; }
+.tools { display: flex; gap: 4px; } .tools button { padding-inline: 6px; min-width: 52px; }
+.verdict { position: absolute; inset: 34% 0 auto; text-align: center; font: 700 clamp(2.6rem, 10vh, 5rem)/1.3 var(--title); color: var(--gold); background: rgba(18, 13, 26, .78); box-shadow: 0 -4px 0 #8a6a4a, 0 4px 0 #8a6a4a; text-shadow: 0 4px 0 #5a2a28; animation: verdict .3s steps(6) both; } .verdict.lose { color: var(--foe); }
+@keyframes verdict { from { transform: scaleY(0); } }
+.veil { position: absolute; inset: 0; z-index: 6; background: rgba(11, 8, 18, .72); display: grid; place-content: center; gap: 10px; text-align: center; } .veil b { font: 700 1.8rem var(--title); }
+@media (max-height: 460px) { .battle-hud { padding-block: 2px 4px; } .meter { height: 11px; margin-block: 2px 3px; } .team b { font-size: .8rem; } .mid b { font-size: .95rem; } }

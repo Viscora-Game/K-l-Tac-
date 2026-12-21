@@ -1,0 +1,51 @@
+# Google Play mağaza metni
+
+Görseller: `simge-512.png` (simge), `tanitim-1024x500.png` (öne çıkan görsel), `ekran/` (1920×1080 ekran görüntüleri).
+
+## Türkçe (tr-TR)
+
+**Uygulama adı (en çok 30):** Kül Tacı: Piksel Idle RPG
+
+**Kısa açıklama (en çok 80):** Ekibini kur, karolara diz, 200 bölümlük piksel haritada kül olmuş tacı ara.
+
+**Tam açıklama:**
+
+Taç yandı, krallık küle döndü. Bir avuç yolcu külün izini sürüyor. Aralarında sen de varsın.
+
+Kül Tacı, ekibin kendi kendine dövüştüğü ama savaşı senin kurduğun bir piksel RPG. Kimi öne, kimi arkaya koyacağın, büyük yeteneği ne zaman kullanacağın ve boss yeri işaretlediğinde kaçıp kaçmayacağın sana kalmış.
+
+• 200 bölüm, 20 bölge: kül bozkırından batık şehre, ayna vadisinden kül tahtına
+• 20 dev boss: ejderha, dev, golem ve daha fazlası; her birinin kaçılacak ve kırılacak hamleleri var
+• Irk ve sınıf seçerek kendi kahramanını yarat, yolda yeni yoldaşlar katılsın
+• Dizilim önemli: karakterlerini karolara sürükle, bölgenin olayına göre plan yap
+• Eşyaları birleştirip nadirliğini yükselt, seviye ve yıldızla güçlen
+• Sonsuz nöbet: sen yokken de ekibin altın ve tecrübe toplar
+• İlk açılıştan sonra internetsiz oynanır; reklam ve uygulama içi satın alma yoktur
+
+## English (en-US)
+
+**App name:** Crown of Ash: Pixel Idle RPG
+
+**Short description:** Build a party, set the board and chase a burnt crown across 200 pixel stages.
+
+**Full description:**
+
+The crown burned and the kingdom turned to ash. A handful of travellers follow the trail. You are one of them.
+
+Crown of Ash is a pixel RPG where your party fights on its own, but the battle is yours to set. You decide who stands in front, when to unleash an ultimate, and whether to run when a boss marks the ground.
+
+• 200 stages in 20 regions, from ashen plains to a sunken city, a mirror valley and the throne of ash
+• 20 giant bosses, including a dragon, a giant and a golem, with attacks to dodge and break
+• Create your hero by race and class, and meet new companions on the road
+• Placement matters: drag your party onto the tiles and plan around each region's event
+• Merge gear into higher rarities, grow with levels and stars
+• Endless watch: your party gathers gold and experience while you are away
+• Plays offline after the first launch, with no ads and no in-app purchases
+
+## Play Console formları
+
+- **Tür:** Oyun > Rol yapma. **Fiyat:** Ücretsiz.
+- **Reklam:** Yok. **Uygulama içi satın alma:** Yok. (Oyundaki elmas yalnız oynayarak kazanılır.)
+- **Veri güvenliği:** Oyunun kendisi veri toplamaz ve paylaşmaz. Kayıt cihazda kalır.
+- **İçerik derecelendirme:** Çizgi film tarzı fantastik şiddet var; gerçekçi kan, küfür, kumar, kullanıcılar arası iletişim yok.
+- **Gizlilik politikası adresi:** https://viscora-game.github.io/K-l-Tac-/gizlilik.html

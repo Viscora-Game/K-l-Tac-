@@ -1,0 +1,8 @@
+/* Hikâye sahnesi */
+.scene { position: relative; height: 100%; overflow: hidden; cursor: pointer; user-select: none; }
+.bubble { position: absolute; max-width: min(430px, 60%); background: #f4ead6; color: #2a1d28; padding: 8px 14px 10px; box-shadow: 0 -4px 0 #17121f, 0 4px 0 #17121f, -4px 0 0 #17121f, 4px 0 0 #17121f, inset 0 -4px 0 #cdbb9c; font-size: 1.05rem; }
+.bubble > b { color: #a33a2c; } .bubble::after { content: ""; position: absolute; left: var(--tail); top: 100%; width: 16px; height: 14px; background: #17121f; clip-path: polygon(0 0, 100% 0, 100% 4px, 75% 4px, 75% 9px, 50% 9px, 50% 100%, 25% 100%, 25% 4px, 0 4px); margin-top: 4px; }
+.bubble.narrator { background: rgba(20, 16, 29, .94); color: var(--ink); text-align: center; box-shadow: 0 0 0 2px #8a6a4a, 0 0 0 5px #17121f; font-style: italic; } .narrator::after { display: none; }
+.banner { position: absolute; left: 50%; top: 14%; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; padding: 4px 26px 4px 10px; animation: verdict .3s steps(6); transform-origin: top; } .banner b { display: block; font: 700 1.5rem/1.2 var(--title); color: var(--gold); white-space: nowrap; }
+.tapnote { position: absolute; left: 12px; bottom: 8px; font-size: .84rem; color: #f4ead6; text-shadow: 0 2px 0 #17121f; opacity: .8; } .skip { position: absolute; right: 10px; top: 8px; }
+@media (max-height: 460px) { .bubble { font-size: .95rem; padding: 4px 10px 7px; } }

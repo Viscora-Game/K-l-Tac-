@@ -1,0 +1,18 @@
+/* Kamp: haritadaki sandık düğmesi, sandık ve kadro pencereleri, dalga ekranı */
+.camp-chest { position: absolute; z-index: 4; right: 8px; top: 8px; display: flex; align-items: center; gap: 6px; padding: 0 6px 0 2px; text-align: left; line-height: 1.15; }
+.camp-chest span { min-width: 84px; } .camp-chest small { display: block; } .camp-chest .bar { height: 6px; margin: 3px 2px 2px; }
+.camp-chest.full { border-image-source: var(--f-chosen); } .camp-chest.full canvas { animation: call 1.1s steps(5) infinite alternate; } .camp-chest.full small { color: var(--gold); font-weight: 700; }
+.camp-box, .squad-box { width: min(440px, 92vw); max-height: min(96dvh, 77vw); overflow: hidden auto; display: grid; gap: 10px; text-align: left; } .squad-box { width: min(620px, 94vw); } .camp-box h2, .squad-box h2 { color: var(--gold); } .squad-box h3 { font-size: .88rem; color: var(--gold); }
+.big-bar { height: 14px; } .big-bar > i { background: var(--gold); }
+.camp-list { display: grid; gap: 6px; } .camp-list li { display: flex; align-items: center; gap: 8px; } .camp-list b { margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.guards { color: #9af0d4; } .camp-box .row button, .squad-box .row button { flex: 1; min-height: 48px; } .veil .panel b { font: inherit; font-weight: 700; }
+.camp-box .loot { flex-wrap: wrap; justify-content: stretch; min-height: 0; } .camp-box .tile { flex: 1 1 46%; } .camp-box .tile .bar { min-width: 0; } .camp-xp { font-weight: 700; color: #b8e6ff; }
+.ups { display: flex; flex-wrap: wrap; gap: 4px 8px; } .ups li { display: grid; justify-items: center; line-height: 1.1; } .ups small { color: #9af0d4; }
+.faces { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; } .veil .faces b { font-size: .86rem; } .faces small { font-size: .74rem; white-space: nowrap; }
+
+.cue-box { position: absolute; inset: 0; pointer-events: none; } .cue-box > button { pointer-events: auto; }
+.wave-sum { position: absolute; left: 50%; transform: translateX(-50%); bottom: 8px; display: flex; gap: 12px; padding: 2px 10px; background: rgba(20, 16, 29, .82); box-shadow: 0 0 0 2px #6d5a40; font-weight: 700; font-variant-numeric: tabular-nums; } .wave-sum span { display: flex; align-items: center; gap: 4px; }
+.wave-toast { position: absolute; left: 50%; top: 22%; transform: translateX(-50%); padding: 4px 26px 6px; text-align: center; background: rgba(20, 14, 30, .88); box-shadow: 0 -3px 0 #8a6a4a, 0 3px 0 #8a6a4a; pointer-events: none; white-space: nowrap; } .wave-toast b, .wave-toast small { display: block; } .wave-toast b { font: 700 1.3rem var(--title); color: var(--gold); }
+.endless .verdict { font-size: clamp(1.8rem, 7vh, 3.2rem); } .endless .tools button { white-space: nowrap; }
+@media (max-width: 900px) { .squad-box { gap: 5px; padding: 2px 10px; } .faces button { padding: 0 2px 2px; } .camp-chest canvas { width: 24px !important; height: 24px !important; } .camp-chest span { min-width: 66px; } .endless .battle-hud { gap: 8px; padding-left: 8px; } .endless .tools button { padding-inline: 4px; min-width: 44px; font-size: .84rem; } }
+@media (max-height: 460px) { .camp-chest { top: 3px; } .camp-box, .squad-box { gap: 4px; padding: 2px 8px; font-size: .9rem; line-height: 1.25; } .camp-box .row button, .squad-box .row button { min-height: 44px; } .ups canvas { width: 32px !important; height: 32px !important; } .camp-box .tile { flex-basis: 40%; } .faces canvas { width: 36px !important; height: 36px !important; } }

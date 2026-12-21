@@ -1,0 +1,4 @@
+/* Sandık açma sahnesi (js/ui/parts/chest-open.js) */
+.chest-open { display: grid; gap: 8px; } .chest-open > canvas { width: 100%; height: 150px; image-rendering: pixelated; background: radial-gradient(closest-side, #3a2f52, transparent); }
+.chest-open h2 { text-align: center; } .chest-open .later { display: grid; gap: 8px; visibility: hidden; } .chest-open.open .later { visibility: visible; }
+@media (max-height: 460px) { .chest-open { gap: 4px; } .chest-open > canvas { height: 104px; } .chest-open h2 { font-size: 1.05rem; } }

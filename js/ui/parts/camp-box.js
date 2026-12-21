@@ -1,0 +1,24 @@
+// Kamp sandığı penceresi: "sen yokken" birikenler ve toplama. Dalga ekranının üstünde açılır.
+(function () {
+  const G = globalThis.G, D = G.data, S = G.state, { h } = G.ui, num = G.lang.num;
+
+  G.campBox = function (onClose) {
+    const box = h('div.camp-box.panel', { role: 'dialog', 'aria-label': T`Kamp sandığı` }), row = (icon, name, value) => h('li', null, G.sprites.ui(icon, 24), h('span', null, name), h('b', null, value)); let timer = 0, chest = null;
+    const close = h('button', { 'data-k': 'leave', onclick: onClose }, T`Kapat`);
+    function waiting() {
+      const p = G.idle.peek(), extra = [p.items && T`${p.items} eşya`, p.shards && T`${p.shards} parça`].filter(Boolean).join(', ');
+      G.ui.fill(box, h('h2', null, T`Kamp sandığı`), h('p.dim', null, p.full ? T`Sandık doldu.` : T`${G.campTime(p.hours)} birikti. Sandık ${D.idle.capHours} saatte dolar.`),
+        h('span.bar.big-bar', { role: 'img', 'aria-label': T`Sandık yüzde ${Math.round(p.fill * 100)} dolu` }, h('i', { style: { width: p.fill * 100 + '%' } })),
+        h('ul.camp-list', null, row('coin', T`Altın, saatte ${num(p.goldRate)}`, num(p.gold)), row('xp', T`Tecrübe, saatte ${num(p.xpRate)}`, num(p.xp)), row('chest', T`Her ${D.idle.itemHours} saatte bir eşya`, extra || T`Henüz yok`)),
+        h('p.guards', null, p.guards ? T`${p.guards} yedek nöbette, kazanç +%${Math.round((p.boost - 1) * 100)}` : T`Yedekte bekleyen her yoldaş kazancı %10 artırır.`),
+        h('div.row', null, h('button.primary', { 'data-k': 'collect', disabled: !p.ready, onclick: take }, p.ready ? T`Topla` : T`Birikiyor`), close));
+    }
+    function take() {
+      const res = G.idle.collect(), s = S.get(); if (!res) return; clearInterval(timer); const ups = res.chars.filter((c) => c.to > c.from), extra = [h('p.camp-xp', null, T`Bütün ekip tecrübe kazandı`),
+        ups.length ? h('ul.ups', { 'aria-label': T`Seviye atlayanlar` }, ups.map((c) => h('li', { title: s.chars[c.id].name }, G.sprites.portrait(S.lookOf(s.chars[c.id]), 48), h('b', null, T`Sv ${c.to}`), h('small', null, `+${c.to - c.from}`)))) : null];
+      chest = G.chestOpen({ art: 'camp', name: T`Kamp sandığı`, title: T`Sandık boşaltıldı`, res, extra, onClose }); G.ui.fill(box, chest.el); chest.focus();
+    }
+    waiting(); timer = setInterval(waiting, 10000);
+    return { el: box, back: () => (chest ? chest.back() : onClose()), stop() { clearInterval(timer); if (chest) chest.stop(); } };
+  };
+})();

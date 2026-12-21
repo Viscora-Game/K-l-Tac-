@@ -1,0 +1,51 @@
+/* Küçük telefonlar. En son yüklenir, diğer dosyalardaki düzeni daraltır */
+/* Harita: ödüller adın altına iner, giriş düğmesi hep görünür */
+@media (max-width: 820px) {
+  .stage-card { grid-template: "name foes enter" auto "prizes prizes enter" auto / minmax(0, 1fr) auto auto; gap: 2px 10px; }
+  .stage-name { grid-area: name; white-space: normal; line-height: 1.2; } .foes { grid-area: foes; } .enter { grid-area: enter; min-width: 104px; max-width: 124px; line-height: 1.15; }
+  .prizes { grid-area: prizes; display: flex; align-items: center; gap: 8px; font-size: .8rem; } .prizes > small { white-space: nowrap; } .prizes canvas { width: 18px !important; height: 18px !important; }
+}
+@media (max-width: 900px) {
+  .side { overflow-x: hidden; } .go button { padding-inline: 2px; } .side .chip b { letter-spacing: -.5px; } .side .head { flex-wrap: wrap; gap: 0 5px; font-size: .84rem; } .side .head .tag { padding-inline: 4px; }
+}
+@media (max-width: 900px) and (max-height: 460px) { .name { font-size: .78rem; letter-spacing: -.3px; } .result .name b:first-child { max-width: 100%; } }
+@media (max-width: 720px) {
+  /* Menü ve üst çubuk */
+  #nav { width: 56px; padding-inline: 3px; } #nav button { font-size: .7rem; padding-inline: 0; } #nav .dot { right: 2px; }
+  #top { gap: 7px; padding-inline: 5px; } #top .me > span { display: none; } .res { font-size: .82rem; gap: 3px; padding: 2px 7px 2px 2px; }
+
+  /* Harita: bölge adı sola yaslanır, sandığa yer kalır */
+  .region { left: 4px; transform: none; gap: 2px; } .region > div { min-width: 0; width: 176px; padding-inline: 4px; } .region h2 { font-size: 1rem; } .camp-chest { right: 4px; } .region-event { font-size: .76rem; }
+
+  /* Ekip */
+  .roster { grid-template-columns: 62px 194px minmax(0, 1fr); gap: 4px; padding: 4px; }
+  .hero-panel .stats-list.two { --cols: auto 0px minmax(0, 1fr) 0px; gap: 0 4px; } .hero-panel .stat .bar { display: none; }
+  .left-foot button { font-size: .74rem; line-height: 1.1; padding-inline: 0; } .body { padding-inline: 3px; } .bag-top { flex-wrap: wrap; gap: 2px 6px; font-size: .8rem; }
+  .detail .row { flex-wrap: wrap; gap: 3px; } .detail .row button { padding-inline: 4px; font-size: .84rem; }
+  .chooser:not(.report) { font-size: .9rem; padding: 4px 2px; } .chooser:not(.report) > div { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; } .hero-panel .stand-in { font-size: .84rem; } .hero-panel .stand-in small { white-space: nowrap; }
+  .title-row > div { gap: 0 6px; } .title-row .stars { font-size: .95rem; }
+
+  /* Mağaza: günlük hediye üstte boydan boya, satılık sandıklar altında ikili */
+  .offers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .offer.gift { grid-column: 1 / -1; grid-template: "art about buy" auto "art odds buy" auto / 48px minmax(0, 1fr) 128px; } .offer.gift .buy, .offer.gift .wait { align-self: center; }
+  .inside { flex-wrap: wrap; }
+
+  /* Büyük yetenek düğmeleri: ad sığsın diye yetenek adı gizlenir; parlama hazır olduğunu gösterir */
+  .ult { gap: 1px; padding: 0; } .ult canvas { width: 32px !important; height: 32px !important; margin-left: -7px; } .ult small { display: none; } .ult b { font-size: .74rem; letter-spacing: -.3px; }
+
+  /* Bölüm sonu: resmin yanında yalnız seviye ve kazanç durur, ad kendi satırına iner */
+  .result .xp-cards { gap: 6px; } .result .xp-card { grid-template: "pose lv" auto "pose gain" auto "name name" auto "bar bar" auto "extra extra" auto "work work" auto / 27px minmax(0, 1fr); gap: 1px 3px; padding: 0; }
+  .result .pose { grid-area: pose; width: 27px; } .result .pose canvas { width: 34px !important; height: 34px !important; margin-left: -4px; } .result .name { display: contents; } .result .name b:first-child { grid-area: name; font-size: .82rem; line-height: 1.15; } .result .lv { grid-area: lv; font-size: .74rem; line-height: 1.2; } .result .gain { grid-area: gain; font-size: .64rem; white-space: nowrap; line-height: 1.2; letter-spacing: -.3px; }
+  .result .xp-card .xp { grid-area: bar; } .result .extra { grid-area: extra; min-height: 2.4em; font-size: .78rem; line-height: 1.15; } .result .extra small:not(.gap, .learned) { display: none; } .result .extra small { font-size: .68rem; }
+  .result .work { grid-area: work; } .result .work small { font-size: .68rem; white-space: nowrap; letter-spacing: -.3px; } .result header p { font-size: .84rem; }
+
+  /* Karakter oluşturma */
+  .create { grid-template-columns: 164px minmax(0, 1fr); gap: 8px; padding-inline: 6px; } .pick { font-size: .74rem; padding-inline: 0; } .name-row input { width: 140px; } .hero h2 { font-size: 1.1rem; }
+
+  /* Ayarlar: sekmeler üstte yan yana */
+  .settings { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 5px 8px; height: auto; } .tabs { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; } .tabs button { padding-inline: 2px; font-size: .88rem; }
+  .settings .options li { gap: 10px; } .settings h2 { display: none; } .options li:first-child { margin-top: 0; border-top: 0; } .segment button { padding-inline: 5px; min-width: 44px; font-size: .88rem; }
+
+  /* Savaş ve nöbet üst çubuğu */
+  .battle-hud { gap: 7px; padding-left: 7px; } .tools button { min-width: 44px; padding-inline: 3px; font-size: .84rem; } .team b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
+}

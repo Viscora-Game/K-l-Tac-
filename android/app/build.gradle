@@ -1,0 +1,29 @@
+// Kül Tacı'nın Android paketi (TWA): oyunu sitedeki adresten tam ekran açar, güncellemeler siteden gelir.
+apply plugin: 'com.android.application'
+
+def site = [host: 'viscora-game.github.io', path: '/K-l-Tac-/'] // oyunun yayınlandığı adres. Kayıtlar bu adrese bağlıdır: yayından sonra değiştirme
+
+// İmza bilgileri keystore.properties dosyasından okunur; bu dosya ve anahtar depoya girmez (README.md)
+def keyFile = rootProject.file('keystore.properties'), keys = new Properties()
+if (keyFile.exists()) keyFile.withInputStream { keys.load(it) }
+
+android {
+  namespace 'com.viscoragame.kultaci'
+  compileSdk 36
+  buildToolsVersion '36.1.0'
+  buildFeatures { resValues true }
+  defaultConfig {
+    applicationId 'com.viscoragame.kultaci' // ilk yüklemeden sonra değiştirilemez
+    minSdk 26
+    targetSdk 36
+    versionCode 1       // mağazaya her yeni paket yüklemede artar
+    versionName '1.0'
+    manifestPlaceholders = [host: site.host, path: site.path]
+    resValue 'string', 'site', "https://${site.host}${site.path}"
+    resValue 'string', 'dogrulama', "[{\\\"relation\\\": [\\\"delegate_permission/common.handle_all_urls\\\"], \\\"target\\\": {\\\"namespace\\\": \\\"web\\\", \\\"site\\\": \\\"https://${site.host}\\\"}}]"
+  }
+  signingConfigs { if (keyFile.exists()) release { storeFile rootProject.file(keys.storeFile); storePassword keys.storePassword; keyAlias keys.keyAlias; keyPassword keys.keyPassword } }
+  buildTypes { release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'); if (keyFile.exists()) signingConfig signingConfigs.release } }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies { implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.8.0' }

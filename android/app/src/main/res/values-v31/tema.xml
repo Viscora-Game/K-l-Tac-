@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- Android 12+ açılış ekranı zorunlu: simgesi boş, rengi oyunla aynı -->
+  <style name="Acilis" parent="@android:style/Theme.Material.NoActionBar.Fullscreen">
+    <item name="android:windowBackground">@color/koyu</item>
+    <item name="android:statusBarColor">@color/koyu</item>
+    <item name="android:navigationBarColor">@color/koyu</item>
+    <item name="android:windowSplashScreenBackground">@color/koyu</item>
+    <item name="android:windowSplashScreenAnimatedIcon">@drawable/bos</item>
+  </style>
+</resources>

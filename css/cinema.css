@@ -1,0 +1,12 @@
+/* Açılış hikâyesi */
+.cinema { position: relative; height: 100%; overflow: hidden; background: #08060c; cursor: pointer; user-select: none; }
+.cinema > canvas { position: absolute; left: 0; top: 0; image-rendering: pixelated; }
+.cinema::before, .caption { content: ""; position: absolute; left: 0; right: 0; background: #08060c; }
+.cinema::before { top: 0; height: 8%; z-index: 1; }
+.caption { bottom: 0; min-height: 20%; display: grid; place-items: center; padding: 6px 90px 16px; }
+.caption p { max-width: 36em; text-align: center; text-wrap: balance; font: 1.3rem/1.35 var(--title); color: #f4ead6; animation: caption .8s .35s both; }
+@keyframes caption { from { opacity: 0; transform: translateY(6px); } }
+.pips { position: absolute; left: 0; right: 0; bottom: 6px; display: flex; justify-content: center; gap: 6px; }
+.pips i { width: 14px; height: 4px; background: #3c3352; } .pips .on { background: #8a6a4a; } .pips .now { background: var(--gold); }
+.cinema .skip { z-index: 2; }
+@media (max-height: 460px) { .caption p { font-size: 1.08rem; } }
