@@ -2,8 +2,7 @@
 (function () {
   const G = globalThis.G, D = G.data, S = G.state, F = G.field, { h, calm, loop } = G.ui;
   const { LABEL, fmt } = G.statBar;
-  // Çubuk, ekibin o alandaki en iyisine göre dolar; açık renkli uç eşyadan gelir
-  function statList(c) { const st = S.charStats(c), bare = S.charStats({ ...c, equip: {} }), all = S.get().order.map((id) => S.charStats(S.get().chars[id])); return h('ul.stats-list.two', null, Object.keys(LABEL).map((k) => G.statBar(k, { value: st[k], base: bare[k], max: Math.max(...all.map((o) => o[k])) * 1.05 }))); }
+  const statList = (c) => { const st = S.charStats(c); return G.statBar.chips(Object.keys(LABEL).map((k) => ({ k, value: st[k] }))); };
   const stars = (c) => h('span.stars', { role: 'img', 'aria-label': T`${c.stars} yıldız` }, h('b', null, '★'.repeat(c.stars)), '★'.repeat(D.progress.maxStars - c.stars));
 
   // Boş yuvada, karakterin oraya takabileceği en ağır türün soluk çizimi durur
@@ -18,8 +17,7 @@
     const look = S.lookOf(c), canvas = h('canvas', { 'aria-hidden': 'true' }), box = h('div.podium', { onpointerdown: (e) => { if (e.button) return; downX = e.clientX; box.setPointerCapture(e.pointerId); }, onpointercancel: () => { downX = null; }, onpointerup: (e) => { if (downX == null) return; const d = e.clientX - downX; downX = null; if (Math.abs(d) > 36) onStep(d < 0 ? 1 : -1); else hit = 0.42; } }, canvas), still = calm();
     const theme = D.stages[Math.min(S.get().cleared, D.stages.length - 1)].theme; let downX = null, g = null, back = null, W = 0, H = 0, p = 1, clock = 0, hit = 0, stop = null;
     const keys = Object.keys(D.slots), list = S.betterItems(c.id), at = (k) => slotButton(c, k, k === slot, list.some((i) => D.items[i.base].slot === k), onSlot);
-    const turn = (d, sign, label) => h('button.turn', { 'aria-label': label, 'data-k': 'step' + d, onclick: () => onStep(d) }, sign);
-    const el = h('div.hero-panel.panel', null, h('div.title-row', null, turn(-1, '◀', T`Önceki karakter`), h('div', null, h('h2', null, c.name), h('small.dim', null, `${D.races[c.race].name} ${D.classes[c.cls].name}`), stars(c)), turn(1, '▶', T`Sonraki karakter`)),
+    const el = h('div.hero-panel.panel', null, h('div.title-row', null, h('h2', null, c.name), h('small.dim', null, `${D.races[c.race].name} ${D.classes[c.cls].name}`), stars(c)),
       h('div.stage-row', null, h('div.gears', null, keys.slice(0, 2).map(at)), box, h('div.gears', null, keys.slice(2).map(at))),
       h('div.acts', null, h('span.power', { title: T`Güç` }, G.sprites.ui('power', 24), h('b', null, G.lang.num(S.power(c)))), field),
       statList(c));

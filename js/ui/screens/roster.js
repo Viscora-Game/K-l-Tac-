@@ -8,7 +8,7 @@
   screens.roster = (arg) => {
     const o = arg || {}; if (o.id) sel = o.id; if (o.tab) tab = o.tab; if (!S.get().chars[sel]) sel = 'hero';
     const strip = h('div.strip'), center = h('div.center'), tabs = h('div.tabbar', { role: 'tablist' }), body = h('div.panel.body', { role: 'tabpanel' });
-    const back = o.from ? () => go(o.from) : o.back != null ? () => go('prep', o.back) : null, suit = h('button', { 'data-sfx': 'equip', title: T`Çantadaki en iyi eşyaları bütün ekibe dağıtır`, onclick: () => suitUp() }, T`Ekibi kuşat`);
+    const back = o.from ? () => go(o.from) : o.back != null ? () => go('prep', o.back) : null, suit = h('button.primary', { 'data-sfx': 'equip', title: T`Çantadaki en iyi eşyaları bütün ekibe dağıtır`, onclick: () => suitUp() }, T`Ekibi kuşat`);
     const el = h('section.roster', null, h('div.left', null, strip, h('div.left-foot', null, suit, back && h('button', { onclick: back }, o.from ? T`Nöbete dön` : T`Dizilime dön`))), center, h('div.right', null, tabs, body));
     let hero = null, live = false;
     const char = () => S.get().chars[sel], focus = (k) => { const n = el.querySelector(`[data-k="${k}"]`); if (n) n.focus({ preventScroll: true }); };
@@ -28,7 +28,7 @@
       fill(body, tab === 'gear' ? G.gearPanel(c, slot, uid, { pick: (u) => { uid = u; paintBody(); }, re: (u) => { uid = u || null; all(); }, onMerge: () => { const list = G.forge.mergeAll(); uid = null; all('star'); report(G.mergeReport, list); }, onSell: () => report((list, done) => G.sellReport(list, () => { G.gear.sellSpare(); uid = null; done(); all(); }, done), G.gear.spare()) }) : tab === 'growth' ? G.growthPanel(c, all) : G.skillPanel(c));
       if (from) { body.scrollTop = 0; slide(body.firstChild, from); }
     }
-    const paintStrip = () => { fill(strip, G.squad.strip(sel, pick)); suit.disabled = !G.gear.pending(); suit.classList.toggle('primary', !suit.disabled); };
+    const paintStrip = () => { fill(strip, G.squad.strip(sel, pick)); suit.hidden = !G.gear.pending(); }; // takılacak bir şey yokken yer kaplamaz
     function suitUp() { const r = G.gear.equipTeam(); uid = null; all('level'); report(G.gearReport, r); }
     function report(make, data) { const box = make(data, () => { box.remove(); focus('t-' + tab); }); hero.el.append(box); box.querySelector('button').focus({ preventScroll: true }); }
     function all(kind) { G.hud.draw('roster', go); paintStrip(); paintHero(); paintBody(); if (kind) hero.glow(kind); }

@@ -29,9 +29,9 @@
       { at: '[data-k=squad]', text: 'Kimin savaşacağını buradan değiştir. Ekip düşerse nöbet birkaç dalga geriden sürer.' }] },
     { id: 'team', screen: 'map', when: (s) => s.cleared >= 2, steps: [{ at: '#nav [data-k=roster]', text: 'Yeni eşya ve altının var. Ekibini güçlendirme zamanı.', tap: true }] },
     { id: 'roster', screen: 'roster', when: () => true, steps: [
-      { at: '.hero-panel', text: 'Yuvalara dokunup eşya seç. Alttaki çubuklar güçlü yanlarını, açık renk eşyadan geleni gösterir.' },
+      { at: '.hero-panel', text: 'Yuvalara dokunup eşya seç. Karakterin gücü ve özellikleri altta yazar.' },
       { at: '.tabbar', text: 'Gelişim sekmesinde altınla seviye, parçayla yıldız yükselir. Yıldız, seviye sınırını da açar.' },
-      { at: '.left-foot', text: 'Tek dokunuşla herkese çantadaki en iyi eşyayı takar.' }] },
+      { at: '.left-foot button', text: 'Tek dokunuşla herkese çantadaki en iyi eşyayı takar.' }] },
     { id: 'shop', screen: 'map', when: (s) => s.cleared >= 3 && globalThis.G.shop.ready(), steps: [{ at: '#nav [data-k=shop]', text: 'Mağaza açık. Her gün ücretsiz bir sandığın var. Elmasını ise iyi sakla.', tap: true }] },
     { id: 'event', screen: 'prep', cue: '.region-event', when: (s) => s.cleared >= 100, steps: [{ at: '.region-event', text: 'Bu bölgenin kendi olayı var. Dizilimini buna göre kur.' }] },
   ];

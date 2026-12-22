@@ -1,21 +1,26 @@
-/* Mağaza */
-.shop { position: relative; min-height: 100%; padding: 12px 14px; display: grid; gap: 10px; align-content: start; } .shop header { display: grid; gap: 2px; } .shop header p { font-size: .9rem; }
-.offers { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; }
-.offer { display: grid; grid-template: "art about" auto "odds odds" 1fr "buy buy" auto / 84px minmax(0, 1fr); gap: 6px 10px; line-height: 1.25; } .offer.gift { border-image-source: var(--f-chosen); }
-.about > b, .about > small { display: block; } .about > b { font-size: 1.08rem; color: var(--gold); }
-.inside { font-size: .86rem; margin-top: 4px; display: flex; flex-wrap: wrap; gap: 2px 10px; } .inside li { display: flex; align-items: center; gap: 3px; white-space: nowrap; } .inside canvas { width: 18px !important; height: 18px !important; }
+/* Mağaza: sekmeler, kartlar, bilgi penceresi, elmas yolları */
+.shop { position: relative; min-height: 100%; padding: 12px 14px; display: grid; gap: 14px; align-content: start; }
+.shop-tabs { gap: 6px; } .shop-tabs button { position: relative; display: flex; justify-content: center; align-items: center; gap: 8px; min-height: 52px; font-size: 1.08rem; font-weight: 700; }
+.offers { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; } .offers.gold { max-width: 720px; width: 100%; margin-inline: auto; }
+.offer { display: grid; grid-template-rows: 1fr auto; gap: 8px; padding: 0 2px 2px; text-align: center; } .offer.gift { border-image-source: var(--f-chosen); }
 
-/* Çıkma oranları: renkli çubuk ve altında yüzdeler */
-.odds-box { grid-area: odds; align-self: end; font-size: .84rem; } .odds-box small { display: block; } .sure { font-weight: 700; }
-.odds-bar { display: flex; gap: 2px; height: 8px; margin: 3px 0; padding: 2px; background: #120e1a; } .odds-bar i { min-width: 3px; }
-.odds-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 10px; } .odds-row b { font-variant-numeric: tabular-nums; }
+/* Çizim, ad ve i rozeti tek dokunma alanı */
+.face { position: relative; display: grid; justify-items: center; align-content: center; gap: 10px; width: 100%; padding: 26px 2px 12px; border: 0; border-image: none; background: radial-gradient(closest-side at 50% 42%, color-mix(in srgb, var(--tint) 42%, transparent), transparent); line-height: 1.2; }
+.face > canvas { width: min(100%, 128px) !important; height: auto !important; } .face > b { color: var(--gold); font-size: 1.05rem; }
+.i-mark { position: absolute; right: 4px; top: 4px; width: 26px; height: 26px; display: grid; place-items: center; font: 700 1rem/1 Georgia, serif; color: var(--ink); background: var(--deep); box-shadow: 0 0 0 2px var(--line); } .amount { display: flex; align-items: center; gap: 6px; font-size: 1.25rem; font-weight: 700; }
+.buy, .wait { min-height: 52px; font-variant-numeric: tabular-nums; } .buy { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 8px; padding-inline: 2px; font-size: 1.1rem; font-weight: 700; line-height: 1.1; } .buy small { font-weight: 400; font-size: .8rem; } .buy.short { color: var(--foe); }
+.wait { display: grid; align-content: center; background: var(--deep); line-height: 1.2; } .wait small { color: var(--dim); font-size: .76rem; } .wait b { color: var(--gold); font-size: 1.1rem; }
 
-.buy, .wait { grid-area: buy; min-height: 48px; font-variant-numeric: tabular-nums; } .buy { display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 1.1rem; font-weight: 700; }
-.wait { display: grid; grid-template-columns: 1fr auto; align-content: center; align-items: baseline; gap: 3px 8px; padding: 0 6px; background: var(--deep); } .wait small { color: var(--dim); } .wait b { font-size: 1.1rem; color: var(--gold); } .wait .bar { grid-column: 1 / -1; height: 6px; } .wait .bar > i { background: #4fc7a9; }
-.buy small { font-weight: 400; font-size: .8rem; }
+.offer-info { display: grid; gap: 12px; } .offer-info header { display: flex; align-items: center; gap: 12px; } .inside { display: flex; flex-wrap: wrap; gap: 6px 18px; } .inside li { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.odds-box { display: grid; gap: 4px; } .sure { font-weight: 700; } .odds-bar { display: flex; gap: 2px; height: 12px; padding: 2px; background: #120e1a; } .odds-bar i { min-width: 3px; } .odds-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 10px; } .odds-row b { font-variant-numeric: tabular-nums; }
+
+.gem-ways { display: grid; gap: 8px; max-width: 720px; width: 100%; margin-inline: auto; } .gem-ways li { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto 124px; align-items: center; gap: 12px; padding: 2px 6px; line-height: 1.25; } .gem-ways b, .gem-ways small { display: block; } .gem-gain { display: flex; align-items: center; gap: 5px; font-weight: 700; font-size: 1.1rem; }
+@media (min-height: 600px) and (min-width: 901px) { .face { padding: 44px 2px 26px; gap: 16px; } .face > canvas { width: min(100%, 160px) !important; } }
+@media (max-height: 460px) { .chest-box { width: min(620px, 94vw); } .chest-box .tile { flex: 1 1 30%; max-width: 50%; } }
 .shop .veil { position: fixed; z-index: 10; }
-@media (max-width: 900px) {
-  .shop { padding: 6px 8px; gap: 6px; } .shop header { grid-template-columns: auto 1fr; align-items: baseline; gap: 12px; } .shop header p { font-size: .78rem; line-height: 1.25; }
-  .offers { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } .offer { grid-template-columns: 48px minmax(0, 1fr); padding: 2px 6px; gap: 3px 6px; font-size: .86rem; } .offer > canvas { width: 48px !important; height: 48px !important; }
-  .about > b { font-size: .95rem; } .offer small { font-size: .76rem; } .inside { font-size: .78rem; margin-top: 1px; gap: 0 8px; } .odds-box { font-size: .76rem; } .odds-row { gap: 0 6px; } .odds-bar { margin: 2px 0; } .buy, .wait { min-height: 44px; } .wait b { font-size: 1rem; }
+@media (max-width: 900px), (max-height: 460px) {
+  .shop { padding: 5px 8px; gap: 6px; } .shop-tabs button { min-height: 44px; font-size: .95rem; } .offers { gap: 5px; } .offer { gap: 4px; padding: 0; }
+  .face { padding: 12px 0 6px; gap: 4px; } .face > canvas { width: min(100%, 88px) !important; } .face > b { font-size: .86rem; } .i-mark { right: 0; top: 0; width: 22px; height: 22px; font-size: .9rem; } .amount { font-size: 1.05rem; }
+  .buy, .wait { min-height: 46px; } .buy { font-size: .84rem; } .buy:not(:has(small)) { font-size: .95rem; } .wait small { font-size: .66rem; } .wait b { font-size: .95rem; } .offer-info { gap: 7px; }
+  .gem-ways { gap: 4px; } .gem-ways li { grid-template-columns: 32px minmax(0, 1fr) auto 104px; gap: 8px; padding: 0 4px; font-size: .9rem; } .gem-ways li > canvas { width: 32px !important; height: 32px !important; }
 }

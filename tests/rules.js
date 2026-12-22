@@ -44,9 +44,9 @@ module.exports = ({ data: D, state: S, battle: B, bosses: Q, shop: M, endless: E
 
   // --- Mağaza ---
   team(); const s = S.get(), t0 = new Date(2026, 0, 5, 10).getTime(); for (let i = 0; i < 9; i++) S.finishStage(i, true, () => 0.5);
-  assert(M.ready()); const bag = s.items.length; assert(M.buy('daily', () => 0.5, t0)); assert.equal(s.items.length, bag + 1); assert.equal(M.buy('daily', () => 0.5, t0 + 3600000), null, 'günlük sandık bekler'); assert.equal(M.quote('daily', t0 + 3600000).left, 13 * 3600000, 'sayaç gece yarısına sayar'); assert(M.quote('daily', t0 + 14 * 3600000).ok, 'gece yarısı yenilenir'); assert(!M.quote('daily', t0 - 48 * 3600000).ok && M.quote('daily', t0 - 48 * 3600000).left <= 24 * 3600000, 'geri alınan saat kilitlemez');
+  assert(M.ready()); const bag = s.items.length; assert(M.buy('daily', () => 0.5, t0)); assert.equal(s.items.length, bag + D.shop.find((o) => o.id === 'daily').items); assert.equal(M.buy('daily', () => 0.5, t0 + 3600000), null, 'günlük sandık bekler'); assert.equal(M.quote('daily', t0 + 3600000).left, 13 * 3600000, 'sayaç gece yarısına sayar'); assert(M.quote('daily', t0 + 14 * 3600000).ok, 'gece yarısı yenilenir'); assert(!M.quote('daily', t0 - 48 * 3600000).ok && M.quote('daily', t0 - 48 * 3600000).left <= 24 * 3600000, 'geri alınan saat kilitlemez');
   for (const o of D.shop) if (o.odds) assert(Math.abs(Object.values(o.odds).reduce((a, b) => a + b, 0) - 1) < 1e-9, o.id + ' oranları yüzde yüz eder');
-  s.gems = 29; assert.equal(M.buy('royal'), null); assert.equal(s.gems, 29, 'yetmeyen elmas harcanmaz'); s.gems = 30; const r = M.buy('royal', () => 0.1); assert.equal(s.gems, 0); assert(r.items.length === 3 && r.items[0].rarity === 'epic', 'Kral Sandığı bir Destansı verir');
+  const royal = D.shop.find((o) => o.id === 'royal'), fee = royal.cost.gems; s.gems = fee - 1; assert.equal(M.buy('royal'), null); assert.equal(s.gems, fee - 1, 'yetmeyen elmas harcanmaz'); s.gems = fee; const r = M.buy('royal', () => 0.1); assert.equal(s.gems, 0); assert(r.items.length === royal.items && r.items[0].rarity === 'epic', 'Kral Sandığı bir Destansı verir');
   { const g = s.gems, a = S.finishStage(9, true, () => 0.5); assert.equal(a.gems, D.gems.boss); assert.equal(s.gems, g + D.gems.boss); assert(!S.finishStage(9, true, () => 0.5).gems, 'elmas yalnız ilk geçişte'); }
 
   // --- Sonsuz nöbet ---

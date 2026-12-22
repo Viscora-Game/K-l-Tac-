@@ -23,8 +23,8 @@ Kural ve denge testi: `node tests/run.js` (tek ırk için `node tests/run.js elf
 - Eşya birleştirme: aynı eşyadan üç tanesi bir üst nadirliğe döner. En üst nadirlik Efsanevi.
 - Çanta: "Sıradanları sat" işe yaramayan sıradan eşyaları toplu satar. Destansı ve Efsanevi satışı onay ister.
 - Güçlenme önerisi: bölüm ağır geliyorsa dizilimde ve yenilgide ekibi en çabuk güçlendirecek iş tek düğmeyle önerilir. Üst çubuktaki sayılara dokununca ne oldukları yazar.
-- Elmas ve mağaza: elmas boss'ların ve zorlu bölümlerin ilk geçişinden, nöbet rekorlarından ve günlük sandıktan gelir. Mağazada gerçek para yok. Günlük hediye her gece yarısı yenilenir.
-- Kayıt: cihazda kendiliğinden tutulur. Android uygulamasında kopyası oyuncunun kendi Google yedeğine girer ve yeniden kurulumda geri gelir. Elle taşımak için Ayarlar > Diğer > Yedek dosyası.
+- Elmas ve mağaza: elmas boss'ların ve zorlu bölümlerin ilk geçişinden, nöbet rekorlarından ve günlük sandıktan gelir. Mağaza üç sekmedir: Sandıklar, Altın, Elmas; gerçek para yok. Kartta yalnız ad ve fiyat durur, içerik ve oranlar "i" penceresindedir. Günlük hediye her gece yarısı yenilenir.
+- Kayıt: cihazda kendiliğinden tutulur. Android uygulamasında kopyası oyuncunun kendi Google yedeğine girer ve yeniden kurulumda geri gelir. Tarayıcıda elle taşımak için Ayarlar > Diğer > Yedek dosyası.
 - Dil: Türkçe ve İngilizce. Cihazın dili Türkçeyse ya da saat dilimi Türkiye ise Türkçe, değilse İngilizce açılır. Ayarlar > Oyun'dan değiştirilir.
 - Reklam (yalnız Android): ilk 10 bölüm geçilene kadar geçiş reklamı yok, sonra 3 savaşta bir. İsteyene ödüllü reklam: kamp sandığında iki kat altın, mağazada günde üç Gezgin Sandığı. Sayılar `js/data/ads.js`, kurallar `js/core/ads.js`, yükleme ve izin penceresi `android/…/Reklam.java`.
 - Tam ekran tuval 1,25 milyon noktayla sınırlıdır (`js/render/field.js`), arka plan kendi küçük boyunda hazırlanıp tek seferde basılır (`js/render/scenery.js`). Yeni canlı çizim eklenince tablette kare hızı ölçülmeli.

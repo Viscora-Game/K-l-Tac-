@@ -54,7 +54,7 @@ globalThis.G.lang.add({
   'Demir Sandık': 'Iron Chest', 'Birleştirmek için eşya biriktirir.': 'Stock up on items to merge.',
   'Kral Sandığı': 'Royal Chest', 'En az bir Destansı eşya çıkar.': 'Holds at least one Epic item.',
   'Yoldaş Sandığı': 'Companion Chest', 'Yıldız yükseltmek için karakter parçası.': 'Hero shards for raising stars.',
-  'Altın Kesesi': 'Gold Purse', 'Son bölümünün altınının beş katı.': 'Five times the gold of your last stage.',
+  'Altın Kesesi': 'Gold Purse', 'Altın Çuvalı': 'Gold Sack', 'Kral Hazinesi': 'Royal Hoard',
 
   'Goblin': 'Goblin', 'Goblin Okçu': 'Goblin Archer', 'Orman Kurdu': 'Forest Wolf', 'Ağ Örücü': 'Web Weaver', 'Balçık': 'Slime', 'Zehir Balçığı': 'Toxic Slime', 'İskelet': 'Skeleton', 'İskelet Okçu': 'Skeleton Archer', 'Kül Müridi': 'Ash Cultist', 'Çöl Haramisi': 'Desert Bandit', 'Kum Okçusu': 'Sand Archer', 'Ayaz Kurdu': 'Frost Wolf', 'Buz Kâhini': 'Ice Oracle', 'Mantar Adam': 'Shroomling', 'Spor Tüküren': 'Spore Spitter', 'Kor İblisi': 'Ember Demon', 'Magma Golemi': 'Magma Golem', 'Boşluk Gözcüsü': 'Void Watcher', 'Kristal Golem': 'Crystal Golem', 'Taç Muhafızı': 'Crown Guard',
   'Goblin Kırıcı': 'Goblin Breaker', 'Kül Yarasası': 'Ash Bat', 'Ağaç Bekçi': 'Tree Warden', 'Bataklık Yılanı': 'Swamp Serpent', 'Kemik Mızraklı': 'Bone Spearman', 'Mezar Tayfı': 'Grave Wraith', 'Kum Akrebi': 'Sand Scorpion', 'Ayaz Ruhu': 'Frost Spirit', 'Kristal Kabuklu': 'Crystal Crab', 'Alev Ruhu': 'Flame Spirit', 'Boşluk Tayfı': 'Void Wraith', 'Sandık Canavarı': 'Chest Monster',

@@ -157,7 +157,7 @@ globalThis.G.lang.add({
   'Biriken sandığı buradan toplarsın.': 'Collect your camp chest here.',
   'Kimin savaşacağını buradan değiştir. Ekip düşerse nöbet birkaç dalga geriden sürer.': 'Change who fights here. If the team falls, the watch resumes a few waves back.',
   'Yeni eşya ve altının var. Ekibini güçlendirme zamanı.': 'You have new items and gold. Time to strengthen your team.',
-  'Yuvalara dokunup eşya seç. Alttaki çubuklar güçlü yanlarını, açık renk eşyadan geleni gösterir.': 'Tap a slot to pick an item. The bars below show the hero’s strengths; the lighter part comes from items.',
+  'Yuvalara dokunup eşya seç. Karakterin gücü ve özellikleri altta yazar.': 'Tap a slot to pick an item. The hero’s power and stats are listed below.',
   'Gelişim sekmesinde altınla seviye, parçayla yıldız yükselir. Yıldız, seviye sınırını da açar.': 'On the Growth tab, gold raises levels and shards raise stars. Stars also raise the level cap.',
   'Tek dokunuşla herkese çantadaki en iyi eşyayı takar.': 'One tap gives everyone the best items in your bag.',
   'Mağaza açık. Her gün ücretsiz bir sandığın var. Elmasını ise iyi sakla.': 'The shop is open. You get a free gift every day. Save your gems, though.',

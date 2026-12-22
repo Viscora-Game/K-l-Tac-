@@ -31,7 +31,7 @@ module.exports = (G, assert) => {
     f.event.left = 0; G.events.tick(f, 0.1); assert(u0.hp > was); assert.equal(u0.healed, 0); }
 
   // Kral Sandığı en az Destansı verir ama Efsanevi şansını yemez
-  s.gems = 60; assert.equal(G.shop.buy('royal', () => 0.999).items[0].rarity, 'legend'); assert.equal(G.shop.buy('royal', () => 0).items[0].rarity, 'epic');
+  s.gems = 200; assert.equal(G.shop.buy('royal', () => 0.999).items[0].rarity, 'legend'); assert.equal(G.shop.buy('royal', () => 0).items[0].rarity, 'epic');
 
   // Bozuk kayıt oyunu durdurmaz
   s.chars.hero.equip.weapon = 99999; s.team.yok = { depth: 0, lane: 0 }; s.items.push({ uid: 5e5, base: 'yok', rarity: 'common' }); delete s.gems; S.save(); S.init();

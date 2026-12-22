@@ -1,32 +1,71 @@
-// Mağaza sandıkları (20×20). Yeni teklif: buraya bir çizim, js/data/shop.js'e bir satır.
+// Mağaza ve kamp sandıkları (32×32): kapalı ve açık hâlleri. Yeni teklif: buraya iki çizim, js/data/shop.js'e bir satır.
 (function () {
   const G = globalThis.G = globalThis.G || {};
-  const { pad, GOLD, STEEL, blend } = G.pix, flat = { line: false };
-  // Gövde, kapak, kuşaklar ve kilit: ortak sandık
-  function chest(S, wood, band, gem) {
-    const P = S.put; P(S.box(2, 9, 16, 9), wood); P(S.cut(S.el(10, 9, 8, 6), S.box(0, 9, 20, 11)), blend(wood, '#ffffff', 0.16)); P(S.box(2, 8.4, 16, 1.6), band, flat);
-    for (const x of [4, 14]) P(S.box(x, 4.4, 2, 13), band, flat); P(S.el(10, 10, 2.4, 2.6), gem); S.dot(9, 9, '#ffffff', 1, 1);
+  const { pad, GOLD, STEEL, blend } = G.pix, flat = { line: false }, COIN = '#f0b840', SHINE = '#fff0b8';
+  const dark = (c, k = 0.3) => blend(c, '#17121f', k), light = (c, k = 0.2) => blend(c, '#ffffff', k);
+  const coins = (S, list) => { for (const [x, y] of list) { S.put(S.el(x, y, 2.6, 2), COIN); S.dot(Math.round(x), Math.round(y) - 1, SHINE, 1, 1); } };
+  const gem = (S, x, y, r, c) => { S.put(S.poly([[x - r, y - r * 0.3], [x - r * 0.5, y - r], [x + r * 0.5, y - r], [x + r, y - r * 0.3], [x, y + r]]), c); S.dot(Math.floor(x - r * 0.4), Math.floor(y - r * 0.6), '#ffffff', 1, 1); };
+
+  const BANDS = [7, 23]; // iki dikey kuşağın yeri
+  // Gövde: tahta aralıkları, kuşaklar, perçinler ve ayaklar
+  function body(S, wood, band, top) {
+    const P = S.put; P(S.or(S.box(4, 27, 4, 3), S.box(24, 27, 4, 3)), dark(wood, 0.5)); P(S.box(3, top, 26, 28 - top), wood);
+    for (let y = top + 4; y < 27; y += 4) P(S.box(4, y, 24, 1), dark(wood, 0.32), flat);
+    for (const x of BANDS) { P(S.box(x, top, 2, 28 - top), band, flat); P(S.box(x, top, 1, 28 - top), dark(band, 0.35), flat); S.dot(x + 1, top + 4, light(band, 0.6), 1, 1); S.dot(x + 1, 25, light(band, 0.6), 1, 1); }
+    P(S.box(3, 26, 26, 2), dark(wood, 0.3), flat);
   }
-  // Açık hâli: kapak arkaya yatar, içi parlar
-  function opened(S, wood, band, glow) {
-    const P = S.put; P(S.box(2, 1, 16, 7), blend(wood, '#17121f', 0.45)); P(S.box(2, 0.6, 16, 1.6), band, flat); for (const x of [4, 14]) P(S.box(x, 1, 2, 6), band, flat);
-    P(S.box(3, 6.4, 14, 4), glow, flat); P(S.box(5, 7, 10, 2), '#ffffff', flat); P(S.box(2, 10, 16, 8), wood); P(S.box(2, 9.4, 16, 1.6), band, flat); for (const x of [4, 14]) P(S.box(x, 10, 2, 7.4), band, flat);
+  function chest(S, { wood, band, stone }) {
+    const P = S.put, lid = S.cut(S.el(16, 15, 13.4, 10.4), S.box(0, 15, 32, 17)); body(S, wood, band, 15);
+    P(lid, light(wood, 0.14)); P(S.cut(S.el(16, 15, 11, 7), S.or(S.box(0, 15, 32, 17), S.el(16, 15.6, 10.6, 6))), light(wood, 0.3), flat);
+    for (const x of BANDS) { const strip = S.cut(S.box(x, 3, 2, 12), S.cut(S.box(0, 0, 32, 16), lid)); P(strip, band, flat); S.dot(x + 1, 11, light(band, 0.6), 1, 1); }
+    P(S.box(3, 13.4, 26, 2.6), band); P(S.poly([[12, 11], [20, 11], [20, 18], [16, 21.4], [12, 18]]), band); gem(S, 16, 15.4, 2.8, stone);
+  }
+  // Kapak arkaya yatar, içi parlar; fill: ağızdan görünenler
+  function opened(S, { wood, band, glow }, fill) {
+    const P = S.put; P(S.box(3, 1, 26, 12), dark(wood, 0.45)); P(S.box(5, 3, 22, 9), dark(wood, 0.65), flat); P(S.box(3, 0, 26, 2.4), band); for (const x of BANDS) P(S.box(x, 1, 2, 11), dark(band, 0.3), flat);
+    P(S.box(5, 11, 22, 6), glow, flat); P(S.box(8, 12, 16, 3), '#ffffff', flat); if (fill) fill(S);
+    body(S, wood, band, 16); P(S.box(3, 15, 26, 2.6), band);
+  }
+  const KINDS = {
+    camp:  { wood: '#8a5230', band: GOLD, stone: '#ffd24a', glow: '#ffe08c' },
+    iron:  { wood: '#56606f', band: '#b9c6d4', stone: '#d6e4f2', glow: '#e8edf2' },
+    royal: { wood: '#75327c', band: GOLD, stone: '#ff5a6a', glow: '#ffc9f0' },
+    soul:  { wood: '#2c5f74', band: '#8fdcd0', stone: '#d8fbff', glow: '#c8fbff' },
+    scout: { wood: '#557a38', band: '#d8ab72', stone: '#e6ffb0', glow: '#e6ffb0' },
+  };
+  const sword = (S, x, y) => { S.put(S.seg(x, y, x + 5, y - 9, 2.4), STEEL); S.put(S.seg(x - 2, y - 3, x + 4, y, 2), GOLD); };
+  // Kesedeki altınlar: gövde, ağız ve üstteki yığın
+  function bag(S, cloth, big, open) {
+    const P = S.put, r = big ? 12.6 : 9.6, y = 29.4 - r * 0.86, neck = y - r * 0.72;
+    if (open) { P(S.el(16, neck, r * 0.72, 3.4), dark(cloth, 0.5)); coins(S, [[12, neck - 1], [19.6, neck - 1.4], [16, neck - 2.4], [14, neck + 0.4], [18.4, neck + 0.6]]); }
+    else P(S.poly([[16 - r * 0.36, neck + 1], [16 - r * 0.74, neck - 6], [16 - r * 0.24, neck - 3.6], [16, neck - 6.6], [16 + r * 0.3, neck - 3.6], [16 + r * 0.74, neck - 6], [16 + r * 0.36, neck + 1]]), light(cloth, 0.12));
+    P(S.or(S.el(16, y, r, r * 0.86), S.box(16 - r * 0.5, neck, r, 5)), cloth); P(S.box(16 - r * 0.56, neck, r * 1.12, 2.6), GOLD); P(S.el(16, y + 1.4, 4.4, 4.4), COIN); P(S.el(16, y + 1.4, 2.6, 2.6), '#dd9a30', flat); S.dot(15, Math.round(y), SHINE, 1, 3);
   }
   const BOX = {
-    daily(S) { const P = S.put; P(S.box(3, 8, 14, 10), '#b98a55'); P(S.box(2, 6, 16, 3), '#d8ab72'); P(S.box(9, 6, 2, 12), '#4fc7a9', flat); P(S.or(S.el(7, 4, 2.6, 2), S.el(13, 4, 2.6, 2)), '#4fc7a9'); P(S.el(10, 5, 1.4, 1.4), '#9af0d4', flat); },
-    'daily-open'(S) { const P = S.put; P(S.poly([[1, 4], [15, 0], [16, 3], [2, 7]]), '#d8ab72'); P(S.poly([[7, 2.2], [9, 1.6], [10, 4.6], [8, 5.2]]), '#4fc7a9', flat); P(S.box(4, 7, 12, 3), '#fff0b8', flat); P(S.box(3, 9, 14, 9), '#b98a55'); P(S.box(9, 9, 2, 9), '#4fc7a9', flat); },
-    camp(S) { chest(S, '#8a5a34', GOLD, '#ffd24a'); },
-    'camp-open'(S) { opened(S, '#8a5a34', GOLD, '#ffe08c'); },
-    'iron-open'(S) { opened(S, '#6f6257', STEEL, '#e8edf2'); },
-    'royal-open'(S) { opened(S, '#6a2f6e', GOLD, '#ffc9f0'); },
-    'soul-open'(S) { opened(S, '#2f5f68', '#9af0d4', '#d8fbff'); },
-    'scout-open'(S) { opened(S, '#4d6b3a', '#d8ab72', '#e6ffb0'); },
-    'purse-open'(S) { const P = S.put; P(S.el(10, 12.6, 7.4, 6), '#a8693c'); P(S.el(10, 7.4, 6, 2.6), '#5a3520'); for (const [x, y] of [[7, 6], [12.6, 6], [10, 5]]) P(S.el(x, y, 2.4, 2), '#f0b840'); P(S.box(4.4, 8.6, 11.2, 1.8), GOLD, flat); },
-    iron(S) { chest(S, '#6f6257', STEEL, '#e8edf2'); },
-    scout(S) { chest(S, '#4d6b3a', '#d8ab72', '#e6ffb0'); const P = S.put; P(S.box(15.4, 0.6, 1, 6), '#8a5a34', flat); P(S.poly([[10, 0.6], [15.6, 0.6], [15.6, 4], [10, 4], [11.4, 2.3]]), '#e2553d', flat); },
-    royal(S) { chest(S, '#6a2f6e', GOLD, '#ff5a6a'); S.put(S.poly([[6, 3.4], [6, 0.6], [8.4, 2], [10, 0], [11.6, 2], [14, 0.6], [14, 3.4]]), GOLD); },
-    soul(S) { chest(S, '#2f5f68', '#9af0d4', '#d8fbff'); for (const [x, y] of [[3, 3], [16, 2], [10, 1]]) S.dot(x, y, '#9af0d4', 1, 2); },
-    purse(S) { const P = S.put; P(S.el(10, 12.6, 7, 6), '#a8693c'); P(S.poly([[6, 7], [4.4, 2.6], [8, 4], [10, 2], [12, 4], [15.6, 2.6], [14, 7]]), '#c98a55'); P(S.box(6, 6.4, 8, 1.8), GOLD, flat); P(S.el(10, 13, 2.8, 2.8), '#f0b840'); S.dot(9, 12, '#fff0b8', 1, 2); },
+    daily(S) {
+      const P = S.put, R = '#4fc7a9'; P(S.box(5, 14, 22, 15), '#b98a55'); P(S.box(3, 9, 26, 6), '#d8ab72'); P(S.or(S.box(13.4, 9, 5.2, 6), S.box(14, 14, 4, 15)), R); P(S.box(5, 20, 22, 3), R); P(S.box(14, 14, 4, 15), light(R, 0.14), flat);
+      P(S.cut(S.el(10.4, 5.6, 5.6, 3.8), S.el(10.4, 5.8, 2.4, 1.4)), R); P(S.cut(S.el(21.6, 5.6, 5.6, 3.8), S.el(21.6, 5.8, 2.4, 1.4)), R); P(S.el(16, 7.4, 2.8, 2.6), light(R, 0.3));
+    },
+    'daily-open'(S) {
+      const P = S.put, R = '#4fc7a9'; P(S.poly([[1, 8], [25, 1], [27, 6], [3, 13]]), '#d8ab72'); P(S.poly([[11, 5], [16, 3.6], [18, 8.6], [13, 10]]), R); P(S.box(6, 12, 20, 6), SHINE, flat); gem(S, 20.6, 13, 3.4, '#4fc4e0'); coins(S, [[10, 14], [14, 13]]);
+      P(S.box(5, 16, 22, 13), '#b98a55'); P(S.or(S.box(14, 16, 4, 13), S.box(5, 21, 22, 3)), R);
+    },
+    scout(S) { S.put(S.seg(25, 1, 25, 12, 1.8), '#8a5a34'); S.put(S.poly([[24, 1], [13, 1.4], [15.4, 4.4], [13, 7.4], [24, 7.4]]), '#e2553d'); chest(S, KINDS.scout); S.put(S.seg(2, 24, 10, 28.4, 4), '#e2cb98'); S.put(S.seg(4.4, 24, 7, 28, 1.6), '#cf3f3a', flat); },
+    'scout-open'(S) { opened(S, KINDS.scout, () => { sword(S, 9, 17); coins(S, [[17, 14.4], [21, 14], [19, 12.6]]); }); },
+    iron(S) { chest(S, KINDS.iron); for (const x of [4, 11, 19, 26]) S.dot(x, 24, '#dfe8f1', 2, 2); },
+    'iron-open'(S) { opened(S, KINDS.iron, () => { sword(S, 9, 17); sword(S, 19, 17); }); },
+    royal(S) { chest(S, KINDS.royal); S.put(S.poly([[9, 7], [8, 0.6], [12, 3.6], [16, 0], [20, 3.6], [24, 0.6], [23, 7]]), GOLD); gem(S, 16, 5, 1.6, '#ff5a6a'); for (const x of [11, 21]) S.dot(x, 5, '#9af0f4', 1, 1);  },
+    'royal-open'(S) { opened(S, KINDS.royal, () => { sword(S, 8, 17); gem(S, 18, 12.6, 3.2, '#ff5a6a'); gem(S, 23, 14, 2.4, '#ffa640'); }); },
+    soul(S) { for (const [x, y, k] of [[4, 13, 7], [28, 13, 7], [10, 7, 5], [22, 7, 5]]) S.put(S.poly([[x - 2.4, y], [x, y - k - 3], [x + 2.4, y], [x, y + 4]]), '#9af0f4'); chest(S, KINDS.soul); S.put(S.or(S.el(10.6, 22, 1.5, 1.7), S.el(21.4, 22, 1.5, 1.7)), '#d8fbff', flat); },
+    'soul-open'(S) { opened(S, KINDS.soul, () => { for (const [x, k] of [[10, 9], [16, 13], [22, 9]]) S.put(S.poly([[x - 2.6, 15], [x, 15 - k], [x + 2.6, 15], [x, 18]]), '#9af0f4'); }); },
+    camp(S) { chest(S, KINDS.camp); },
+    'camp-open'(S) { opened(S, KINDS.camp, () => coins(S, [[9, 14.6], [14, 14], [19, 14.6], [23, 14], [16.4, 12.4], [11.6, 12.8]])); },
+    purse(S) { bag(S, '#a8693c', false); },
+    'purse-open'(S) { bag(S, '#a8693c', false, true); },
+    sack(S) { bag(S, '#8a5a78', true); coins(S, [[4, 28.4], [28, 28.6]]); },
+    'sack-open'(S) { bag(S, '#8a5a78', true, true); coins(S, [[4, 28.4], [28, 28.6]]); },
+    hoard(S) { opened(S, KINDS.royal, () => { S.put(S.el(16, 15, 11, 7.4), COIN); coins(S, [[8, 14], [12, 11.4], [16.4, 9.4], [20.6, 11.6], [24, 14], [14.4, 14.2], [18.8, 14.4]]); gem(S, 21.4, 9, 2.4, '#4fc4e0'); }); coins(S, [[3, 29.4], [29, 29]]); },
+    'hoard-open'(S) { BOX.hoard(S); },
   };
-  (G.uiArt = G.uiArt || {}).box = (name) => { const S = pad(20); BOX[name](S); return S.finish(); };
+  (G.uiArt = G.uiArt || {}).box = (name) => { const S = pad(32); BOX[name](S); return S.finish(); };
 })();
