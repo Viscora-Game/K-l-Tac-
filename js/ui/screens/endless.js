@@ -1,8 +1,8 @@
-// Sonsuz nöbet: ekip, kampın önünde bitmeyen dalgalarla savaşır. Kamp sandığı da buradan toplanır. arg: { chest } sandık penceresi açık gelir
+// Sonsuz nöbet: ekip, kampın önünde bitmeyen dalgalarla savaşır. Kamp sandığı da buradan toplanır.
 (function () {
   const G = globalThis.G, D = G.data, S = G.state, B = G.battle, { h, loop } = G.ui, { screens, go } = G.app, num = G.lang.num;
 
-  screens.endless = (arg) => {
+  screens.endless = () => {
     const canvas = h('canvas', { 'aria-hidden': 'true' }), field = h('div.field', null, canvas), cueBox = h('div.cue-box'), barBox = h('div'), end = h('div.verdict.lose', { role: 'status', hidden: true }), toast = h('div.wave-toast', { role: 'status', hidden: true }), theme = G.endless.info().theme;
     const total = { gold: 0, xp: 0, gems: 0 }; let b = null, view, events, cues, bar, acc = 0, after = 0, shown = 0, over = null, stop = null;
 
@@ -47,8 +47,6 @@
     }
     const fit = () => view.fit(field.clientWidth, field.clientHeight, head.offsetHeight);
     return { bare: true, music: [theme, 1], el, resize: fit, keys: (e) => !over && !b.over && (cues.keys(e) || bar.keys(e)), back: () => { if (over) over.back(); else go('map'); },
-      mount() { begin(G.endless.retreat(G.endless.info().best)); if (arg && arg.chest) openChest(); stop = loop(frame); }, destroy() { shut(); if (stop) stop(); } };
+      mount() { begin(G.endless.retreat(G.endless.info().best)); stop = loop(frame); }, destroy() { shut(); if (stop) stop(); } };
   };
-  // Oyuna dönüşte: yeterince birikmişse önce nöbet ekranı ve sandık açılır
-  G.app.resume = () => { const p = G.idle.peek(); if (p.ready && p.hours >= D.idle.greetHours) go('endless', { chest: true }); else go('map'); };
 })();

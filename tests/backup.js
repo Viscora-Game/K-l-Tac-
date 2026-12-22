@@ -15,4 +15,10 @@ module.exports = ({ data: D, state: S, gear, forge, backup }, assert) => {
   const list = gear.spare(), n = S.get().items.length, gold = S.get().gold, power = S.teamPower(); assert(list.length > 0 && list.every((i) => i.rarity === 'common' && !S.wearerOf(i.uid)));
   const r = gear.sellSpare(); assert(r.count === list.length && S.get().items.length === n - r.count && S.get().gold === gold + r.gold && S.teamPower() === power && !gear.spare().length);
   for (let i = 0; i < 3; i++) S.addItem('sword', 'common', 1); assert(!gear.spare().some((i) => i.base === 'sword'), 'birleşecek üçlü satılmaz');
+
+  // Android kopyası: tarayıcı deposu boşsa kayıt oradan gelir, ilerleme silinince kopya da silinir
+  let kept = ''; globalThis.KulApp = { sakla: (t) => { kept = t; }, saklanan: () => kept };
+  S.restore(copy); const now = JSON.stringify(S.get()); assert.equal(kept, now); localStorage.removeItem('kul-taci.save.v1'); S.init(); assert.equal(JSON.stringify(S.get()), now, 'kopyadan geri geldi'); assert.equal(localStorage.getItem('kul-taci.save.v1'), now);
+  localStorage.removeItem('kul-taci.save.v1'); kept = 'bozuk'; S.init(); assert(!S.hasGame()); S.restore(copy); S.reset(); assert.equal(kept, ''); S.init(); assert(!S.hasGame());
+  delete globalThis.KulApp; S.restore(copy);
 };

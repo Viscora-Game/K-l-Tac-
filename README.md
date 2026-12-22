@@ -23,7 +23,7 @@ Kural ve denge testi: `node tests/run.js` (tek ırk için `node tests/run.js elf
 - Eşya birleştirme: aynı eşyadan üç tanesi bir üst nadirliğe döner. En üst nadirlik Efsanevi.
 - Çanta: "Sıradanları sat" işe yaramayan sıradan eşyaları toplu satar. Destansı ve Efsanevi satışı onay ister.
 - Elmas ve mağaza: elmas boss'ların ve zorlu bölümlerin ilk geçişinden, nöbet rekorlarından ve günlük sandıktan gelir. Mağazada gerçek para ve reklam yok. Günlük hediye her gece yarısı yenilenir.
-- Kayıt yedeği: Ayarlar > Kayıt sekmesinden dosya olarak indirilir ve yüklenir.
+- Kayıt: cihazda kendiliğinden tutulur. Android uygulamasında kopyası oyuncunun kendi Google yedeğine girer ve yeniden kurulumda geri gelir. Elle taşımak için Ayarlar > Diğer > Yedek dosyası.
 - Dil: Türkçe ve İngilizce. Cihazın dili Türkçeyse ya da saat dilimi Türkiye ise Türkçe, değilse İngilizce açılır. Ayarlar > Oyun'dan değiştirilir.
 - Öğretici: ilk bölümlerde adım adım çıkar, Ayarlar'dan yeniden açılır.
 - Klavye: savaşta 1-6 büyük yetenek, A otomatik, boşluk kaçış, Esc durdur; diğer ekranlarda 1-4 menü, Esc geri ya da açık pencereyi kapatma, sahnelerde boşluk ilerletme ve Esc geçme, ekip ekranında sol/sağ ok ile karakter değiştirme.

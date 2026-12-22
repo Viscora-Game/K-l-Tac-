@@ -7,10 +7,12 @@
   const fresh = () => ({ version: 1, chars: {}, order: [], team: {}, items: [], nextUid: 1, gold: 100, gems: 0, cleared: 0, settings: { speed: 1 } });
 
   // Kayıt yeri tek noktada: ileride sunucu kaydı eklenirse yalnızca burası değişir.
+  // Android uygulamasında kaydın bir kopyası da uygulamanın dosyasında durur: telefon onu yedekler, uygulama yeniden kurulunca kayıt oradan gelir.
+  const read = (f) => { try { return JSON.parse(f()); } catch (e) { return null; } }, app = () => (globalThis.KulApp && globalThis.KulApp.sakla ? globalThis.KulApp : null);
   const store = {
-    load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } },
-    save(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); return true; } catch (e) { return false; } },
-    clear() { try { localStorage.removeItem(KEY); } catch (e) { /* kayıt alanı yok */ } },
+    load() { return read(() => localStorage.getItem(KEY)) || (app() ? read(() => app().saklanan()) : null); },
+    save(v) { const text = JSON.stringify(v); if (app()) app().sakla(text); try { localStorage.setItem(KEY, text); return true; } catch (e) { return false; } },
+    clear() { if (app()) app().sakla(''); try { localStorage.removeItem(KEY); } catch (e) { /* kayıt alanı yok */ } },
   };
   const save = () => store.save(s);
 
@@ -26,6 +28,7 @@
     s = loaded && loaded.version === 1 ? tidy({ ...fresh(), ...loaded }) : fresh();
     if (s.gems == null) s.gems = D.stages.slice(0, s.cleared).reduce((a, st) => a + (D.gems[st.kind] || 0), 0); // elmastan önceki kayıtlar geçtikleri bölümlerin payını alır
     if (s.chars.hero) D.stages.slice(0, s.cleared).forEach((st) => { if (st.recruit) recruit(st.recruit); }); // sonradan eklenen karakterler eski kayda da katılır
+    if (loaded && app()) save(); // kopya ile asıl kayıt baştan aynı olsun
   }
   // Yedekten gelen (js/core/backup.js'in süzdüğü) kaydı yerine koyar
   function restore(v) { store.save(v); init(); save(); }

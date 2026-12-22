@@ -13,7 +13,7 @@
     crown.setAttribute('aria-hidden', 'true');
 
     const begin = () => { G.screenLock.enterPlay(); go('cinema', { next: () => go('create') }); };
-    const resume = () => { G.screenLock.enterPlay(); G.app.resume(); };
+    const resume = () => { G.screenLock.enterPlay(); go('map'); };
     const confirmNew = () => { box.replaceChildren(h('div.panel.ask', { role: 'alertdialog', 'aria-label': T`Yeni oyun` }, h('b', null, T`Yeni oyuna başlansın mı?`),
       h('p.dim', null, T`${s.chars.hero.name} ve ekibinin ilerlemesi silinecek.`),
       h('div.row', null, h('button.danger', { onclick: () => { S.reset(); begin(); } }, T`Sil ve başla`), h('button', { 'data-esc': true, onclick: () => { menu(); box.querySelector('[data-k=new]').focus(); } }, T`Vazgeç`)))); box.querySelector('[data-esc]').focus(); };

@@ -4,7 +4,7 @@
 
   <application
       android:label="@string/ad" android:icon="@mipmap/simge" android:theme="@style/Acilis"
-      android:appCategory="game" android:allowBackup="true" android:enableOnBackInvokedCallback="true">
+      android:appCategory="game" android:allowBackup="true" android:dataExtractionRules="@xml/yedek_kurallari" android:fullBackupContent="@xml/yedek_kurallari_eski" android:enableOnBackInvokedCallback="true">
     <meta-data android:name="android.webkit.WebView.MetricsOptOut" android:value="true" />
 
     <activity android:name=".OyunActivity" android:exported="true" android:launchMode="singleTask" android:screenOrientation="sensorLandscape"

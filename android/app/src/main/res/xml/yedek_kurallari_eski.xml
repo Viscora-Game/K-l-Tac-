@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 ve öncesi için aynı kural -->
+<full-backup-content><include domain="file" path="kayit.json" /></full-backup-content>

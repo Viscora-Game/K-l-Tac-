@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+: oyuncunun kendi Google yedeğine ve telefondan telefona aktarıma yalnız oyun kaydı girer -->
+<data-extraction-rules>
+  <cloud-backup><include domain="file" path="kayit.json" /></cloud-backup>
+  <device-transfer><include domain="file" path="kayit.json" /></device-transfer>
+</data-extraction-rules>

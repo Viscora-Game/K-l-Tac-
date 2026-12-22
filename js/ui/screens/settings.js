@@ -1,7 +1,7 @@
 // Ayarlar: solda sekmeler ve ana menüye dönen ok, sağda ayar satırları.
 (function () {
   const G = globalThis.G, S = G.state, { h, fill } = G.ui, { screens, go } = G.app;
-  const TABS = { game: T`Oyun`, save: T`Kayıt`, more: T`Diğer` };
+  const TABS = { game: T`Oyun`, more: T`Diğer` };
   let tab = 'game';
 
   screens.settings = (arg) => {
@@ -16,8 +16,8 @@
 
     // Yedek: dosya seçilince önce içindeki ilerleme gösterilir, onaylanınca bu kaydın yerine geçer
     const file = h('input', { type: 'file', accept: '.json,application/json', hidden: true, onchange: async () => { const f = file.files[0]; file.value = ''; if (!f) return; found = f.size < 3e6 ? G.backup.parse(await f.text()) : null; note = found ? '' : T`Bu dosya geçerli bir Crown of Ash yedeği değil.`; paint(); } });
-    const loadRow = () => (found ? line(T`Bu yedek yüklensin mi?`, T`${found.chars.hero.name}, bölüm ${found.cleared}, ${found.order.length} karakter.` + (S.hasGame() ? ' ' + T`Buradaki ilerlemenin yerine geçer.` : ''), h('div.row', null, h('button', { 'data-k': 'b-no', onclick: () => { found = null; paint(); } }, T`Vazgeç`), h('button.primary', { 'data-k': 'b-yes', onclick: () => { S.restore(found); tab = 'game'; go('map'); } }, T`Yükle`)))
-      : line(T`Yedekten yükle`, note || T`İndirdiğin yedek dosyasını seç.`, h('button', { 'data-k': 'b-pick', onclick: () => file.click() }, T`Dosya seç`)));
+    const fileRow = () => (found ? line(T`Bu yedek yüklensin mi?`, T`${found.chars.hero.name}, bölüm ${found.cleared}, ${found.order.length} karakter.` + (S.hasGame() ? ' ' + T`Buradaki ilerlemenin yerine geçer.` : ''), h('div.row', null, h('button', { 'data-k': 'b-no', onclick: () => { found = null; paint(); } }, T`Vazgeç`), h('button.primary', { 'data-k': 'b-yes', onclick: () => { S.restore(found); tab = 'game'; go('map'); } }, T`Yükle`)))
+      : line(T`Yedek dosyası`, note || T`Kaydını başka bir cihaza elle taşımak için.`, h('div.row', null, S.hasGame() && h('button', { 'data-k': 'b-save', onclick: G.backup.download }, T`İndir`), h('button', { 'data-k': 'b-pick', onclick: () => file.click() }, T`Dosya seç`))));
 
     const tongue = () => h('div.segment', { role: 'group', 'aria-label': T`Dil` }, ['auto', ...Object.keys(G.lang.NAMES)].map((k) => h('button', { 'aria-pressed': String(G.lang.choice() === k), onclick: () => { if (G.lang.choice() !== k) G.lang.set(k); } }, G.lang.NAMES[k] || T`Otomatik`)));
 
@@ -26,9 +26,9 @@
     const pages = {
       game: () => [line(T`Dil`, null, tongue()), slider('music', T`Müzik`), slider('sfx', T`Efektler`, null, 'hit'), option('numbers', T`Hasar sayıları`), effects(),
         G.screenLock.canFull() && line(T`Tam ekran`, null, toggle(T`Tam ekran`, G.screenLock.isFull(), G.screenLock.fullscreen, true))],
-      save: () => [S.hasGame() && line(T`Yedek indir`, T`Kaydını dosya olarak saklar; başka cihaza da taşıyabilirsin.`, h('button', { 'data-k': 'b-save', onclick: G.backup.download }, T`İndir`)), loadRow(), S.hasGame() && line(T`Baştan başla`, T`Ekip, eşya ve bölümler kalıcı olarak silinir.`, wipe())],
       more: () => [S.hasGame() && line(T`Öğretici`, null, h('button', { disabled: taught, onclick: () => { G.coach.reset(); taught = true; paint(); } }, taught ? T`Açıldı` : T`Yeniden göster`)),
         line(T`Açılış hikâyesi`, null, h('button', { onclick: () => go('cinema', { next: () => go('settings', arg) }) }, T`İzle`)),
+        fileRow(), S.hasGame() && line(T`Baştan başla`, T`Ekip, eşya ve bölümler kalıcı olarak silinir.`, wipe()),
         line(T`Gizlilik politikası`, null, h('button', { 'data-k': 'privacy', onclick: () => { location.href = 'gizlilik.html' + (G.lang.now === 'tr' ? '' : '#en'); } }, T`Oku`))],
     };
     function paint() {

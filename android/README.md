@@ -1,6 +1,6 @@
 # Android paketi
 
-Oyunu `https://viscora-game.github.io/K-l-Tac-/` adresinden kendi ekranında (WebView) tam ekran açan küçük bir pakettir; araya tarayıcı girmez. Tek ekranı `OyunActivity.java`: çubukları gizler, geri tuşunu oyuna sorar, yedek dosyasını kaydettirir ve seçtirir (oyun tarafında `KulApp` ve `geriTusu`). Kayıt uygulamanın kendi deposunda durur, tarayıcıdaki kayıtla ortak değildir. `main` dalına gönderilen her oyun değişikliği siteye, oradan telefonlara gelir; mağazaya yeni paket yüklemek yalnız bu klasör değişince gerekir.
+Oyunu `https://viscora-game.github.io/K-l-Tac-/` adresinden kendi ekranında (WebView) tam ekran açan küçük bir pakettir; araya tarayıcı girmez. Tek ekranı `OyunActivity.java`: çubukları gizler, geri tuşunu oyuna sorar, kaydın kopyasını Android yedeği için saklar, yedek dosyasını kaydettirir ve seçtirir (oyun tarafında `KulApp` ve `geriTusu`). Kayıt uygulamanın kendi deposunda durur, tarayıcıdaki kayıtla ortak değildir. `main` dalına gönderilen her oyun değişikliği siteye, oradan telefonlara gelir; mağazaya yeni paket yüklemek yalnız bu klasör değişince gerekir.
 
 ## İlk yayın
 

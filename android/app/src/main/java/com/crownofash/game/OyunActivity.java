@@ -27,8 +27,12 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 import android.window.OnBackInvokedDispatcher;
+import java.io.File;
+import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 
 /** Oyunu sitedeki adresten uygulamanın kendi ekranında açar. Çubukları kendimiz gizleriz, araya tarayıcı girmez. */
 public class OyunActivity extends Activity {
@@ -121,8 +125,20 @@ public class OyunActivity extends Activity {
     kutu.addView(hata = l);
   }
 
-  /** Oyunun çağırabildikleri (kullanan yerler: backup.js, screen-lock.js, back-key.js). */
+  /** Oyunun çağırabildikleri (kullanan yerler: state.js, backup.js, screen-lock.js, back-key.js). */
   private class Kopru {
+    // Kaydın kopyası. Android bu dosyayı oyuncunun kendi Google yedeğine alır (res/xml/yedek_kurallari.xml), uygulama yeniden kurulunca geri koyar
+    private final File kayit = new File(getFilesDir(), "kayit.json"), yeni = new File(getFilesDir(), "kayit.yeni");
+    @JavascriptInterface public synchronized void sakla(String metin) {
+      try {
+        if (metin == null || metin.isEmpty()) { Files.deleteIfExists(kayit.toPath()); return; }
+        Files.write(yeni.toPath(), metin.getBytes(StandardCharsets.UTF_8)); // önce yanına yazılır: yarıda kesilirse eldeki kopya bozulmaz
+        Files.move(yeni.toPath(), kayit.toPath(), StandardCopyOption.REPLACE_EXISTING);
+      } catch (IOException e) { /* asıl kayıt oyunun kendi deposunda duruyor */ }
+    }
+    @JavascriptInterface public synchronized String saklanan() {
+      try { return kayit.exists() ? new String(Files.readAllBytes(kayit.toPath()), StandardCharsets.UTF_8) : ""; } catch (IOException e) { return ""; }
+    }
     @JavascriptInterface public void kaydet(String ad, String metin) {
       runOnUiThread(() -> {
         yedek = metin;
