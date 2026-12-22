@@ -58,6 +58,6 @@ Crown of Ash is a pixel RPG where your party fights on its own, but the battle i
 - Mağaza görselleri "yapay zekayla oluşturulmuş" diye etiketli. Yeni görsel yüklenirse o da etiketlenmeli.
 - Kapalı test (Alpha) kanalı: "Alpha Test Viscora" listesi (47 kişi), tüm ülkeler, geri bildirim viscoragames@gmail.com. Katılma bağlantısı: https://play.google.com/apps/testing/com.crownofash.game
 - Paket 3 incelemeden geçti, 22 Aralık 2026'da kapalı testte yayınlandı. Oyunu Chrome içinde açıyordu.
-- Paket 4 (kendi ekranında açılan sürüm) 22 Aralık 2026'da incelemeye gönderildi. Paket 3'teki kayıt kendiliğinden taşınmaz: Ayarlar > Kayıt'tan yedekle taşınır. 3'ün kaydı Chrome'da durduğu için 4'e geçtikten sonra da oyunun sitesi Chrome'da açılıp yedek alınabilir.
+- Paket 4 (kendi ekranında açılan sürüm) 22 Aralık 2026'da incelemeye gönderildi ve aynı gün yayınlandı. Paket 3'teki kayıt kendiliğinden taşınmaz: Ayarlar > Kayıt'tan yedekle taşınır. 3'ün kaydı Chrome'da durduğu için 4'e geçtikten sonra da oyunun sitesi Chrome'da açılıp yedek alınabilir.
 - Üretim erişimi için en az 12 kişinin teste katılıp 14 gün kesintisiz katılımcı kalması gerekir.
 - Kök sitedeki `assetlinks.json` kaydında dört parmak izi var: Play'in klasik, kuantum sonrası ve önceki imzalama anahtarları ile yükleme anahtarı. Play'in sayfadaki hazır parçası yalnız önceki anahtarı veriyor, tek başına kullanılmamalı.

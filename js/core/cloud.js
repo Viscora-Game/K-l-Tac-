@@ -65,7 +65,11 @@
     },
     async signIn() { const r = await ask('girisYap'); if (r.ok) await sync(); return r; },
     async signOut() { await flush(); await ask('cikisYap'); meta = clash = null; keep(); },
-    async remove() { const r = await ask('hesapSil'); if (r.ok) { meta = clash = null; keep(); } return r; },
+    // Silme sürerken araya kayıt giremez: yoksa silinen kayıt yeniden oluşurdu
+    async remove() {
+      while (busy) await new Promise((ok) => setTimeout(ok, 50)); busy = true;
+      try { const r = await ask('hesapSil'); if (r.ok) { meta = clash = null; keep(); } return r; } finally { busy = false; }
+    },
     start() { if (!app()) return; document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); else sync(); }); sync(); },
   };
   // Oyun ölçümü: hangi bölümde takılındığı gibi adsız sayılar. Uygulama dışında ve kapatılınca hiçbir şey göndermez

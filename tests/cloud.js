@@ -38,6 +38,7 @@ module.exports = ({ state: S, cloud: C, backup }, assert) => {
     // Yeni kurulumda hesaptaki kayıt gelir; başka hesaba geçince önce sorulur
     await C.signOut(); S.reset(); assert(doc, 'çıkıştan sonra silmek hesaba dokunmaz'); await C.signIn(); assert.equal(S.get().gold, 50);
     play(60); await C.signOut(); assert.equal(cloudGold(), 60); play(70); await C.signIn(); assert(C.clash(), 'çıkışta oynananla hesaptaki ayrı'); await C.choose('cihaz'); assert.equal(cloudGold(), 70);
+    { const real = KulApp.hesapSil; let go; KulApp.hesapSil = () => { doc = null; go = () => say('hesapSil', false, 'iptal'); }; const p = C.remove(); await null; play(71); await C.flush(); await C.sync(); assert(!doc, 'silme sürerken kayıt yazılmaz'); go(); await p; await C.sync(); assert.equal(cloudGold(), 71, 'silmekten vazgeçilince kayıt geri yüklenir'); KulApp.hesapSil = real; }
     online = false; assert(!(await C.remove()).ok && C.who()); online = true; assert((await C.remove()).ok && !doc && !C.who() && S.hasGame(), 'hesap silinince cihazdaki ilerleme kalır');
     delete globalThis.KulApp; S.reset(); S.save();
   })();

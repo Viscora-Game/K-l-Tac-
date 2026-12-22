@@ -73,7 +73,7 @@ final class Hesap {
       kayitSil("");
       try { Tasks.await(kim().delete()); } catch (ExecutionException e) {
         if (!(e.getCause() instanceof FirebaseAuthRecentLoginRequiredException)) throw e;
-        googleSor("hesapSil", c -> { Tasks.await(kim().reauthenticate(c)); Tasks.await(kim().delete()); cevap.ver("hesapSil", true, "", ""); });
+        googleSor("hesapSil", c -> { Tasks.await(kim().reauthenticate(c)); kayitSil(""); Tasks.await(kim().delete()); cevap.ver("hesapSil", true, "", ""); });
         return;
       }
       cevap.ver("hesapSil", true, "", "");
