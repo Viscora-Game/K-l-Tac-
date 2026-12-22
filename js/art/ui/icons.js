@@ -4,6 +4,7 @@
   const { pad, GOLD, STEEL } = G.pix;
   function icon(name) {
     if (name.startsWith('box-')) return G.uiArt.box(name.slice(4));
+    if (name.startsWith('skill-')) return G.uiArt.skill(name.slice(6));
     const S = pad(20), P = S.put, sword = (x0, y0, x1, y1) => { P(S.seg(x0, y0, x1, y1, 2.4), STEEL); const dx = x1 - x0, dy = y1 - y0, m = Math.hypot(dx, dy), a = x0 + dx * 0.2, b = y0 + dy * 0.2; P(S.seg(a - (dy / m) * 3, b + (dx / m) * 3, a + (dy / m) * 3, b - (dx / m) * 3, 2), GOLD); };
     if (name === 'map') { P(S.poly([[2, 5], [7, 3], [12, 5], [18, 3], [18, 15], [12, 17], [7, 15], [2, 17]]), '#e2cb98'); P(S.poly([[7, 3], [12, 5], [12, 17], [7, 15]]), '#c9ab74', { line: false }); P(S.or(S.seg(12, 8, 16, 12, 1.8), S.seg(16, 8, 12, 12, 1.8)), '#cf3f3a', { line: false }); S.dot(4, 12, '#7a4f33', 2, 1); S.dot(7, 11, '#7a4f33', 2, 1); S.dot(10, 9, '#7a4f33', 1, 1); }
     if (name === 'team') { P(S.el(14, 7, 3.2, 3.4), '#c98d62'); P(S.poly([[9, 17], [10, 11], [18, 11], [19, 17]]), '#4b8f58'); P(S.el(7.5, 7.4, 4, 4.2), '#eab58a'); P(S.cut(S.el(7.5, 6.6, 4.8, 4.6), S.box(0, 7, 20, 12)), '#6886b4'); P(S.poly([[1, 18], [2.4, 12], [12.6, 12], [14, 18]]), '#a63f3c'); P(S.seg(7.5, 12.5, 7.5, 17, 1.6), GOLD, { line: false }); }

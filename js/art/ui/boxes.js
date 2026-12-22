@@ -1,7 +1,7 @@
 // Mağaza ve kamp sandıkları (32×32): kapalı ve açık hâlleri. Yeni teklif: buraya iki çizim, js/data/shop.js'e bir satır.
 (function () {
   const G = globalThis.G = globalThis.G || {};
-  const { pad, GOLD, STEEL, blend } = G.pix, flat = { line: false }, COIN = '#f0b840', SHINE = '#fff0b8';
+  const { pad, GOLD, STEEL, blend } = G.pix, flat = { line: false }, COIN = '#f0b840', SHINE = '#fff0b8', GLOWING = '#ffd24a';
   const dark = (c, k = 0.3) => blend(c, '#17121f', k), light = (c, k = 0.2) => blend(c, '#ffffff', k);
   const coins = (S, list) => { for (const [x, y] of list) { S.put(S.el(x, y, 2.6, 2), COIN); S.dot(Math.round(x), Math.round(y) - 1, SHINE, 1, 1); } };
   const gem = (S, x, y, r, c) => { S.put(S.poly([[x - r, y - r * 0.3], [x - r * 0.5, y - r], [x + r * 0.5, y - r], [x + r, y - r * 0.3], [x, y + r]]), c); S.dot(Math.floor(x - r * 0.4), Math.floor(y - r * 0.6), '#ffffff', 1, 1); };
@@ -33,6 +33,12 @@
     soul:  { wood: '#2c5f74', band: '#8fdcd0', stone: '#d8fbff', glow: '#c8fbff' },
     scout: { wood: '#557a38', band: '#d8ab72', stone: '#e6ffb0', glow: '#e6ffb0' },
   };
+  Object.assign(KINDS, {
+    golden: { wood: '#b5812a', band: '#ffe08c', stone: '#ff8a3c', glow: '#fff0b8' },
+    arms:   { wood: '#7e2f2e', band: '#b9c6d4', stone: '#ffb35c', glow: '#ffd0b8' },
+    plate:  { wood: '#33507e', band: '#b9c6d4', stone: '#9af0f4', glow: '#cfe4ff' },
+    dragon: { wood: '#4a1f2a', band: '#e2662a', stone: '#ffe08c', glow: '#ffb35c' },
+  });
   const sword = (S, x, y) => { S.put(S.seg(x, y, x + 5, y - 9, 2.4), STEEL); S.put(S.seg(x - 2, y - 3, x + 4, y, 2), GOLD); };
   // Kesedeki altınlar: gövde, ağız ve üstteki yığın
   function bag(S, cloth, big, open) {
@@ -58,6 +64,14 @@
     'royal-open'(S) { opened(S, KINDS.royal, () => { sword(S, 8, 17); gem(S, 18, 12.6, 3.2, '#ff5a6a'); gem(S, 23, 14, 2.4, '#ffa640'); }); },
     soul(S) { for (const [x, y, k] of [[4, 13, 7], [28, 13, 7], [10, 7, 5], [22, 7, 5]]) S.put(S.poly([[x - 2.4, y], [x, y - k - 3], [x + 2.4, y], [x, y + 4]]), '#9af0f4'); chest(S, KINDS.soul); S.put(S.or(S.el(10.6, 22, 1.5, 1.7), S.el(21.4, 22, 1.5, 1.7)), '#d8fbff', flat); },
     'soul-open'(S) { opened(S, KINDS.soul, () => { for (const [x, k] of [[10, 9], [16, 13], [22, 9]]) S.put(S.poly([[x - 2.6, 15], [x, 15 - k], [x + 2.6, 15], [x, 18]]), '#9af0f4'); }); },
+    golden(S) { chest(S, KINDS.golden); for (const [x, y] of [[12, 7], [18, 9], [26, 20], [5, 22]]) S.put(S.or(S.box(x - 1, y, 3, 1), S.box(x, y - 1, 1, 3)), '#fffbe6', flat); coins(S, [[3, 29.4], [28.4, 29.2]]); },
+    'golden-open'(S) { opened(S, KINDS.golden, () => { sword(S, 8, 17); coins(S, [[15, 14.4], [19, 13.6], [23, 14.4], [17, 12.2], [21, 12]]); }); },
+    arms(S) { for (const [x, k] of [[8, -1], [24, 1]]) { S.put(S.seg(16, 14, x + k * 4, 2, 2.6), STEEL); S.put(S.seg(x - 1.4, 5.6 + k * -1.6, x + 2.4, 5.6 + k * 1.6, 1.8), GOLD); } chest(S, KINDS.arms); },
+    'arms-open'(S) { opened(S, KINDS.arms, () => { sword(S, 7, 17); sword(S, 14, 17); sword(S, 21, 17); }); },
+    plate(S) { chest(S, KINDS.plate); S.put(S.poly([[9.6, 9], [16, 7], [22.4, 9], [21.8, 18], [16, 23.6], [10.2, 18]]), STEEL); S.put(S.or(S.box(15, 10, 2, 11), S.box(11.6, 13.4, 8.8, 2)), '#5b9ad8', flat); },
+    'plate-open'(S) { opened(S, KINDS.plate, () => { S.put(S.cut(S.el(11, 13, 4.6, 5.4), S.box(8.4, 12.4, 5, 2)), STEEL); S.put(S.poly([[17, 8], [21, 6.6], [25, 8], [24.4, 13], [21, 17], [17.6, 13]]), STEEL); S.put(S.box(20.4, 8.4, 1.4, 6.4), '#5b9ad8', flat); }); },
+    dragon(S) { for (const k of [-1, 1]) S.put(S.poly([[16 + k * 8, 9], [16 + k * 14.6, 0.6], [16 + k * 13, 11]]), '#e2cb98'); chest(S, KINDS.dragon); for (const x of [9.6, 22.4]) { S.put(S.el(x, 9.6, 2.4, 1.7), GLOWING); S.put(S.box(x - 0.5, 8.2, 1, 3), '#2a1018', flat); } for (let x = 5; x < 28; x += 4) if (Math.abs(x - 15.5) > 4) S.put(S.poly([[x, 16], [x + 3, 16], [x + 1.5, 20]]), '#fff0d8', flat); },
+    'dragon-open'(S) { opened(S, KINDS.dragon, () => { for (const [x, k] of [[8, 7], [13, 11], [19, 10], [24, 7]]) S.put(S.poly([[x - 2.6, 15], [x, 15 - k], [x + 2.6, 15]]), '#ff9a3a'); sword(S, 12, 17); gem(S, 21, 13, 2.8, '#ffe08c'); }); for (let x = 5; x < 28; x += 4) S.put(S.poly([[x, 18], [x + 3, 18], [x + 1.5, 21.6]]), '#fff0d8', flat); },
     camp(S) { chest(S, KINDS.camp); },
     'camp-open'(S) { opened(S, KINDS.camp, () => coins(S, [[9, 14.6], [14, 14], [19, 14.6], [23, 14], [16.4, 12.4], [11.6, 12.8]])); },
     purse(S) { bag(S, '#a8693c', false); },

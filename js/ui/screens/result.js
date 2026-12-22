@@ -19,7 +19,7 @@
 
   screens.result = ({ index, res, units, timeout }) => {
     G.ads.played(res.first); rate = G.review.due(index, res.first); const st = D.stages[index], back = h('canvas.scenery', { 'aria-hidden': 'true' }), front = h('canvas.sparks', { 'aria-hidden': 'true' }), still = calm();
-    const best = Math.max(1, ...units.map((u) => Math.max(u.dealt, u.healed))); let g = null, p = 2, W = 0, t = still ? 99 : -0.45, stop = null;
+    const best = Math.max(1, ...units.map((u) => Math.max(u.dealt, u.healed))); let g = null, p = 2, W = 0, told = false, t = still ? 99 : -0.45, stop = null;
     const fx = G.fx.create(() => p);
     const spark = (node, colors, n) => { if (still || !g) return; const a = node.getBoundingClientRect(), b = front.getBoundingClientRect(), k = b.width / W || 1; fx.burst((a.x - b.x + a.width / 2) / k, (a.y - b.y + a.height / 2) / k, { n, colors, speed: 110, life: 0.9, up: true, spread: 26 }); };
     const cards = res.chars.map((c) => G.xpCard(c, c.xp, units.find((u) => u.id === c.id) || { dealt: 0, healed: 0, alive: true }, best, (node) => { G.sfx('level'); spark(node, ['#ffd98a', '#fff6d8', '#f08a3c'], 26); }, res.xp));
@@ -44,6 +44,6 @@
       W = el.clientWidth; const hh = el.clientHeight; if (!W) return; p = Math.max(1, Math.round(hh / 170)); const w = Math.ceil(W / p), H = Math.ceil(hh / p);
       const b = G.field.canvas(W, hh, back); b.drawImage(G.sprites.bake(w, H, (r) => G.env.backdrop(r, w, H, st.theme)), 0, 0, w * p, H * p); b.fillStyle = 'rgba(15,11,23,.7)'; b.fillRect(0, 0, W, hh); g = G.field.canvas(W, hh, front, 0, true); // saydam: kartların üstünde durur
     }
-    return { bare: true, music: [st.theme], el, resize: fit, mount() { fit(); show(0); stop = loop((dt) => { t += dt; show(dt); if (t > FILL + tiles.length * GAP + COUNT + 1 && !fx.busy()) stop(); }); }, destroy() { if (stop) stop(); } };
+    return { bare: true, hold: true, music: [st.theme], el, resize: fit, mount() { fit(); show(0); stop = loop((dt) => { t += dt; show(dt); if (!told && t > FILL + tiles.length * GAP + COUNT) { told = true; G.coach.enter('result'); } /* öğretici, sayılar durunca */ if (t > FILL + tiles.length * GAP + COUNT + 1 && !fx.busy()) stop(); }); }, destroy() { if (stop) stop(); } };
   };
 })();

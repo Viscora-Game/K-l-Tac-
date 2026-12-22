@@ -7,7 +7,7 @@
   const ABOUT = {
     skull: () => T`Boss’lar bölge sonlarında bekler. Geçtiğin bölümleri tekrar oynayabilirsin.`,
     power: () => T`Sahadaki karakterlerin toplamı. Seviye, yıldız ve eşya artırır.`,
-    coin: () => T`Seviye, yıldız ve Demir Sandık için harcanır. Savaşlardan ve nöbetten gelir.`,
+    coin: () => T`Seviye, yıldız ve sandık için harcanır. Savaşlardan ve nöbetten gelir.`,
     gem: () => T`Mağazadaki değerli sandıklar içindir. Boss’ları ilk yenişinde ve nöbet rekorlarında kazanırsın.`,
   };
   const SHOP = { coin: 'gold', gem: 'gems' }; // bu sayıların mağazadaki bölümü

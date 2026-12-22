@@ -19,8 +19,7 @@
 
   /* Ekip */
   .roster { grid-template-columns: 62px 194px minmax(0, 1fr); gap: 4px; padding: 4px; }
-  .left-foot button { font-size: .74rem; line-height: 1.1; padding-inline: 0; } .body { padding-inline: 3px; } .bag-top { flex-wrap: wrap; gap: 2px 6px; font-size: .8rem; }
-  .detail .row { flex-wrap: wrap; gap: 3px; } .detail .row button { padding-inline: 4px; font-size: .84rem; }
+  .left-foot button { font-size: .74rem; line-height: 1.1; padding-inline: 0; } .body { padding-inline: 3px; }
   .chooser:not(.report) { font-size: .9rem; padding: 4px 2px; } .chooser:not(.report) > div { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; } .hero-panel .stand-in { font-size: .84rem; } .hero-panel .stand-in small { white-space: nowrap; }
   .title-row { gap: 0 6px; } .title-row .stars { font-size: .95rem; }
 

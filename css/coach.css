@@ -4,3 +4,4 @@
 .ring { position: absolute; pointer-events: none; box-shadow: 0 0 0 3px var(--gold), 0 0 0 6px #17121f; animation: beat .8s steps(4) infinite alternate; } @keyframes beat { to { box-shadow: 0 0 0 5px #fff0b8, 0 0 0 8px #17121f; } }
 .tip { position: absolute; width: min(340px, 60%); pointer-events: auto; display: grid; gap: 8px; line-height: 1.35; } .tip .mute { border: 0; border-image: none; background: none; color: var(--dim); font-size: .84rem; margin-left: auto; text-decoration: underline; }
 @media (max-height: 460px) { .tip { font-size: .9rem; padding: 2px 8px; gap: 4px; } }
+.coach.slim > i { background: rgba(11, 8, 18, .38); } .slim .tip { width: min(760px, calc(100% - 16px)); grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 14px; padding: 2px 8px; } .slim .tip p { margin: 0; } .slim .tip .row { display: flex; flex-direction: row-reverse; align-items: center; gap: 12px; } .slim .tip .mute { margin: 0; padding: 0 4px; }

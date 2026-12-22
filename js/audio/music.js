@@ -23,8 +23,9 @@
   }
   function note(i, t, q) {
     const s = song, bar = Math.floor(i / STEPS) % BARS, k = i % STEPS, chord = s.chords[bar % 4];
-    if (k === 0) for (const d of [0, 2, 4]) A.tone(hz(pitch(s, chord + d)), { t, d: q * 16, a: q * 3, v: heat ? 0.055 : 0.085, type: 'triangle', cut: 1100, deck, wet: true });
-    if (heat ? k % (heat > 1 ? 2 : 4) === 0 : k === 0 || k === 10) A.tone(hz(pitch(s, chord, -1)), { t, d: q * (heat ? 1.8 : 6), v: 0.2, type: heat > 1 ? 'sawtooth' : 'triangle', cut: heat > 1 ? 520 : 700, deck });
+    // Telefon ve tablet hoparlörü pes sesleri veremez: akor bir oktav yukarıda da çalar, basın süzgeci açıktır
+    if (k === 0) for (const d of [0, 2, 4]) for (const up of [0, 1]) A.tone(hz(pitch(s, chord + d, up)), { t, d: q * 16, a: q * 3, v: (heat ? 0.045 : 0.07) * (up ? 0.6 : 1), type: 'triangle', cut: 2000, deck, wet: true });
+    if (heat ? k % (heat > 1 ? 2 : 4) === 0 : k === 0 || k === 10) A.tone(hz(pitch(s, chord, -1)), { t, d: q * (heat ? 1.8 : 6), v: 0.2, type: heat > 1 ? 'sawtooth' : 'triangle', cut: heat > 1 ? 900 : 1300, deck });
     if (!heat && k % 4 === 2) A.tone(hz(pitch(s, chord + [0, 4, 2, 7][(k - 2) / 4], 1)), { t, d: q * 3, v: 0.035, type: 'sine', deck, wet: true });
     const n = tune[i]; if (n) A.tone(hz(pitch(s, n.deg, 1)), { t, d: q * n.len * 1.5, a: 0.012, v: (s.lead === 'sine' ? 0.12 : s.lead === 'triangle' ? 0.11 : 0.05), type: s.lead, cut: 2200, deck, wet: true });
     if (heat) drum(s.drum[k], t); if (heat > 1 && (k === 4 || k === 12)) drum('s', t);

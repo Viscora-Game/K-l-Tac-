@@ -13,7 +13,7 @@
     echo.connect(soft); soft.connect(back); back.connect(echo); soft.connect(wet); wet.connect(buses.music);
   }
   const level = (k) => Math.pow(S.opt(k) / 100, 1.6); // kulağa düzgün gelen eğri
-  function volume() { if (ctx) { buses.music.gain.setTargetAtTime(level('music') * 1.4, ctx.currentTime, 0.08); buses.sfx.gain.setTargetAtTime(level('sfx') * 1.7, ctx.currentTime, 0.03); } }
+  function volume() { if (ctx) { buses.music.gain.setTargetAtTime(level('music') * 3.4, ctx.currentTime, 0.08); buses.sfx.gain.setTargetAtTime(level('sfx') * 2.1, ctx.currentTime, 0.03); } }
   function unlock() {
     if (!AC) return;
     try { if (!ctx) { build(); volume(); } if (ctx.state !== 'running' && !document.hidden) ctx.resume().catch(() => {}); } catch (e) { ctx = null; } // ses açılamazsa oyun sessiz sürer

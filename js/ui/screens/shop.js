@@ -11,7 +11,7 @@
     function paint(from) {
       loaded = G.ads.ready(); cards = list().map((o) => G.offerCard(o, { info, buy, watch, short: (unit) => setTab(unit) }));
       fill(tabs, ORDER.map((k) => h('button', { role: 'tab', 'data-k': 't-' + k, 'aria-selected': String(k === tab), onclick: () => setTab(k) }, P.ui(TABS[k][1], 24), TABS[k][0], k === 'chest' && G.shop.ready() && h('i.dot', { role: 'img', 'aria-label': T`Ücretsiz sandık hazır` }))));
-      fill(body, cards.length > 0 && h('ul.offers.' + tab, null, cards.map((c) => c.el)), tab === 'gems' && G.gemWays(go, () => setTab('chest')));
+      fill(body, cards.length > 0 && h('ul.offers.' + tab, { style: `--n: ${tab === 'chest' ? Math.ceil(cards.length / 2) : cards.length}` }, cards.map((c) => c.el)), tab === 'gems' && G.gemWays(go, () => setTab('chest')));
       G.hud.draw('shop', go); if (from) slide(body.firstChild, from);
     }
     // Altın ya da elmas yetmeyince de buraya gelinir
