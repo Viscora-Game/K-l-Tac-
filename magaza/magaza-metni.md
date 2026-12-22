@@ -46,8 +46,8 @@ Crown of Ash is a pixel RPG where your party fights on its own, but the battle i
 
 - **Geliştirici:** Viscora Games - Hamza Eren KARKIN. **İletişim e-postası:** viscoragames@gmail.com
 - **Tür:** Oyun > Rol yapma. **Fiyat:** Ücretsiz.
-- **Reklam (6. paketle birlikte değişecek):** Var; Google AdMob geçiş ve ödüllü reklam. Reklam kimliği beyanı: Evet, reklamcılık. **Uygulama içi satın alma:** Yok. (Oyundaki elmas yalnız oynayarak kazanılır.)
-- **Veri güvenliği (6. paketle birlikte değişecek):** Veri toplanıyor ve reklam için paylaşılıyor (AdMob: yaklaşık konum, uygulama etkileşimleri, kilitlenme ve teşhis, cihaz veya diğer kimlikler; amaç reklamcılık, analiz, sahtekârlığı önleme), aktarımda şifreli, silinmesi istenebilir. İsteğe bağlı: ad, e-posta, kullanıcı kimliği, oyun kaydı (hesap yönetimi, uygulama işlevi). Kapatılabilir: uygulama etkileşimleri, yaklaşık konum, cihaz veya diğer kimlikler (analiz).
+- **Reklam:** Var; Google AdMob geçiş ve ödüllü reklam. Reklam kimliği beyanı: Evet, reklamcılık. **Uygulama içi satın alma:** Yok. (Oyundaki elmas yalnız oynayarak kazanılır.)
+- **Veri güvenliği:** Veri toplanıyor ve reklam için paylaşılıyor (AdMob: yaklaşık konum, uygulama etkileşimleri, kilitlenme ve teşhis, cihaz veya diğer kimlikler; amaç reklamcılık, analiz, sahtekârlığı önleme), aktarımda şifreli, silinmesi istenebilir. İsteğe bağlı: ad, e-posta, kullanıcı kimliği, profil resmi adresi ("Diğer bilgiler"), oyun kaydı ("Diğer işlemler") (hesap yönetimi, uygulama işlevi, analiz). Kapatılabilir: uygulama etkileşimleri, yaklaşık konum, cihaz veya diğer kimlikler (analiz).
 - **Hesap silme adresi:** https://viscora-game.github.io/K-l-Tac-/hesap-sil.html
 - **İçerik derecelendirme:** Çizgi film tarzı fantastik şiddet var; gerçekçi kan, küfür, kumar, kullanıcılar arası iletişim yok.
 - **Gizlilik politikası adresi:** https://viscora-game.github.io/K-l-Tac-/gizlilik.html
@@ -59,5 +59,6 @@ Crown of Ash is a pixel RPG where your party fights on its own, but the battle i
 - Kapalı test (Alpha) kanalı: "Alpha Test Viscora" listesi (47 kişi), tüm ülkeler, geri bildirim viscoragames@gmail.com. Katılma bağlantısı: https://play.google.com/apps/testing/com.crownofash.game
 - Paket 3 incelemeden geçti, 22 Aralık 2026'da kapalı testte yayınlandı. Oyunu Chrome içinde açıyordu.
 - Paket 4 (kendi ekranında açılan sürüm) 22 Aralık 2026'da incelemeye gönderildi ve aynı gün yayınlandı. Paket 3'teki kayıt kendiliğinden taşınmaz: Ayarlar > Kayıt'tan yedekle taşınır. 3'ün kaydı Chrome'da durduğu için 4'e geçtikten sonra da oyunun sitesi Chrome'da açılıp yedek alınabilir.
+- Paket 6 (AdMob reklamları, puanlama penceresi, Google girişi) reklam, reklam kimliği ve veri güvenliği beyanları ve "reklam yok" sözü çıkarılmış açıklamayla 22 Aralık 2026'da incelemeye gönderildi. Paket 5 hiç yüklenmedi.
 - Üretim erişimi için en az 12 kişinin teste katılıp 14 gün kesintisiz katılımcı kalması gerekir.
 - Kök sitedeki `assetlinks.json` kaydında dört parmak izi var: Play'in klasik, kuantum sonrası ve önceki imzalama anahtarları ile yükleme anahtarı. Play'in sayfadaki hazır parçası yalnız önceki anahtarı veriyor, tek başına kullanılmamalı.
