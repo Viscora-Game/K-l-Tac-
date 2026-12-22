@@ -29,11 +29,10 @@
       save: () => [S.hasGame() && line(T`Yedek indir`, T`Kaydını dosya olarak saklar; başka cihaza da taşıyabilirsin.`, h('button', { 'data-k': 'b-save', onclick: G.backup.download }, T`İndir`)), loadRow(), S.hasGame() && line(T`Baştan başla`, T`Ekip, eşya ve bölümler kalıcı olarak silinir.`, wipe())],
       more: () => [S.hasGame() && line(T`Öğretici`, null, h('button', { disabled: taught, onclick: () => { G.coach.reset(); taught = true; paint(); } }, taught ? T`Açıldı` : T`Yeniden göster`)),
         line(T`Açılış hikâyesi`, null, h('button', { onclick: () => go('cinema', { next: () => go('settings', arg) }) }, T`İzle`)),
-        line(T`Gizlilik politikası`, null, h('button', { 'data-k': 'privacy', onclick: () => { location.href = 'gizlilik.html' + (G.lang.now === 'tr' ? '' : '#en'); } }, T`Oku`)),
-        !bare && line(T`Ana menü`, null, h('button', { onclick: () => go('title') }, T`Ana menüye dön`))],
+        line(T`Gizlilik politikası`, null, h('button', { 'data-k': 'privacy', onclick: () => { location.href = 'gizlilik.html' + (G.lang.now === 'tr' ? '' : '#en'); } }, T`Oku`))],
     };
     function paint() {
-      fill(el, h('div.tabs', { role: 'tablist' }, Object.keys(TABS).map((k) => h('button', { role: 'tab', 'data-k': 't-' + k, 'aria-selected': String(k === tab), onclick: () => { tab = k; armed = false; found = null; note = ''; paint(); } }, TABS[k])), bare && h('button.back', { onclick: () => go('title') }, T`Geri`)),
+      fill(el, h('div.tabs', { role: 'tablist' }, Object.keys(TABS).map((k) => h('button', { role: 'tab', 'data-k': 't-' + k, 'aria-selected': String(k === tab), onclick: () => { tab = k; armed = false; found = null; note = ''; paint(); } }, TABS[k])), h('button.back', { 'data-k': 'home', 'aria-label': T`Ana menüye dön`, title: T`Ana menüye dön`, onclick: () => go('title') }, '◀')),
         h('div.panel', { role: 'tabpanel' }, h('h2', null, TABS[tab]), h('ul.options', null, pages[tab]().filter(Boolean))));
     }
     const onFull = () => paint();
