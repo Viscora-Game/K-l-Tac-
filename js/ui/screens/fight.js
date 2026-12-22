@@ -6,6 +6,7 @@
     const st = D.stages[index], b = B.create(st, (Math.random() * 1e9) | 0, S.autoUlt()), canvas = h('canvas', { 'aria-hidden': 'true' }), box = h('div.field', null, canvas), end = h('div.verdict', { role: 'status', hidden: true });
     const cues = G.battleCues(b), pressed = new Set(), bar = G.ultBar(b, (u) => pressed.add(u.id));
     const view = G.battleView(b, st.theme, canvas), events = G.battleEvents(view, { onUlt: (u) => { cues.ult(u, pressed.delete(u.id), S.opt('speed')); } }), hud = G.battleHud(index, { onPause: () => { if (b.over) return; paused = !paused; hud.paused(paused); }, onSkip: () => { B.runToEnd(b); finish(); } });
+    G.bestiary.meet(st.enemies.map(([e]) => e));
     let paused = false, acc = 0, after = 0, done = false, stop = null;
 
     function finish() {

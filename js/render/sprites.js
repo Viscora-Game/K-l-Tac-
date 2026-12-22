@@ -49,6 +49,13 @@
   const memo = (k, f) => { if (!cache.has(k)) cache.set(k, f()); return cache.get(k); };
   const get = (look, pose, white) => memo(G.motion.keyOf(look) + pose + (white ? 'w' : ''), () => toCanvas(G.art.character(look, pose), white));
 
+  // Koyu silüet: henüz karşılaşılmamış düşman. Koyu zeminde de seçilsin diye kenarı açık renk
+  const shade = (look, pose) => memo(G.motion.keyOf(look) + pose + 'shade', () => {
+    const src = get(look, pose), tint = (color) => { const c = document.createElement('canvas'); c.width = c.height = src.width; const g = c.getContext('2d'); g.drawImage(src, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = color; g.fillRect(0, 0, c.width, c.height); return c; };
+    const rim = tint('#9a8fb0'), dark = tint('#1c1428'), out = document.createElement('canvas'), g = out.getContext('2d'); out.width = out.height = src.width;
+    for (const [x, y] of [[1, 0], [-1, 0], [0, -1], [0, 1]]) g.drawImage(rim, x, y); g.drawImage(dark, 0, 0); return out;
+  });
+
   // Hareket kareleri (js/art/motion). Beyaz parlama hazır kareden boyanır. warm: kareleri savaş sürerken azar azar hazırlar
   const keyOf = G.motion.keyOf, moves = new Map(), pick = (key, f) => { let c = moves.get(key); if (!c) moves.set(key, c = f()); return c; };
   function moved(look, name, white) {
@@ -63,9 +70,9 @@
   }
 
   // Ayak noktası (cx, footY) olacak şekilde çizer; size = karenin ekrandaki boyu.
-  // o.pose: idle | walk | windup | attack | recover | cast | hurt | death, o.frame: idle/walk karesi, o.at: hareketin ilerleyişi (0-1; js/art/motion), o.sx/o.sy: esneme
+  // o.shade: silüet. o.pose: idle | walk | windup | attack | recover | cast | hurt | death, o.frame: idle/walk karesi, o.at: hareketin ilerleyişi (0-1; js/art/motion), o.sx/o.sy: esneme
   function draw(g, look, cx, footY, size, o = {}) {
-    const pose = !o.pose || o.pose === 'idle' ? 'idle' + ((o.frame || 0) % 2) : o.pose === 'walk' ? WALK[(o.frame || 0) % 4] : o.pose === 'death' ? 'hurt' : o.pose, name = G.motion.frame(o.pose, o.at), pic = (white) => (name ? moved(look, name, white) : get(look, pose, white)), img = pic(false), w = size * img.width / G.art.unit(look), left = -w / 2, top = -size * (23 / 24) - (w - size) / 2; // hareket kareleri daha geniş
+    const pose = !o.pose || o.pose === 'idle' ? 'idle' + ((o.frame || 0) % 2) : o.pose === 'walk' ? WALK[(o.frame || 0) % 4] : o.pose === 'death' ? 'hurt' : o.pose, name = G.motion.frame(o.pose, o.at), pic = (white) => (o.shade ? shade(look, pose) : name ? moved(look, name, white) : get(look, pose, white)), img = pic(false), w = size * img.width / G.art.unit(look), left = -w / 2, top = -size * (23 / 24) - (w - size) / 2; // hareket kareleri daha geniş
     g.save(); g.imageSmoothingEnabled = false; g.globalAlpha *= o.alpha ?? 1;
     g.translate(Math.round(cx), Math.round(footY)); if (o.tilt) g.rotate(o.tilt); g.scale((o.flip ? -1 : 1) * (o.sx || 1), o.sy || 1); // tilt ekrana göre: artı değer sağa yatırır
     g.drawImage(img, left, top, w, w);
@@ -80,7 +87,7 @@
     const c = document.createElement('canvas'); c.width = src.width; c.height = src.height; c.className = cls; c.style.width = size + 'px'; c.style.height = Math.round(size * src.height / src.width) + 'px';
     c.getContext('2d').drawImage(src, 0, 0); return c;
   }
-  const portrait = (look, size = 48) => { const c = copy(get(look, 'idle0'), size, 'px'); if (c.width > size) c.style.imageRendering = 'auto'; return c; }; // boss çizimi küçültülürken yumuşatılır
+  const portrait = (look, size = 48, dark) => { const c = copy((dark ? shade : get)(look, 'idle0'), size, 'px'); if (c.width > size) c.style.imageRendering = 'auto'; return c; }; // boss çizimi küçültülürken yumuşatılır
   function icon(item, size = 40) { const c = copy(memo('item:' + item.base, () => toCanvas(G.art.item(item.base))), size, 'px icon'); c.style.borderColor = D.rarities[item.rarity].color; return c; }
   const portraitItem = (item, size) => copy(memo('item:' + item.base, () => toCanvas(G.art.item(item.base))), size, 'px'); // çerçevesiz eşya
   const ui = (name, size = 24) => copy(memo('ui:' + name, () => toCanvas(G.uiArt.icon(name))), size, 'px');

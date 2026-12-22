@@ -8,7 +8,7 @@
     const canvas = h('canvas', { 'aria-hidden': 'true' }), cells = h('div'), field = h('div.field', null, canvas, cells), side = h('aside.side.panel'), ghost = h('div.ghost', { hidden: true });
     const el = h('section.prep', null, field, side, ghost), actors = {}; // actors: ekrandaki konum ve iniş animasyonu
     let L = null, g = null, sel = null, held = null, note = '', clock = 0, stop = null; // held: { id, px, py, cell, inside }
-    const fx = G.fx.create(() => (L ? L.p : 1)), warm = G.sprites.warmer(st.enemies.map(([e]) => D.enemies[e].look)); // savaşın hareket kareleri oyuncu dizilim yaparken hazırlanır, savaşta takılma olmaz
+    const dark = new Set(st.enemies.map(([e]) => e).filter((e) => !G.bestiary.met(e))), fx = G.fx.create(() => (L ? L.p : 1)), warm = G.sprites.warmer(st.enemies.map(([e]) => D.enemies[e].look)); // savaşın hareket kareleri oyuncu dizilim yaparken hazırlanır, savaşta takılma olmaz
 
     const spot = (id) => { const t = S.get().team[id]; return t && L.foot(homeX('ally', t.depth), t.lane); };
     const toCell = (c) => (c && c.x < B.sideDepth ? { depth: B.sideDepth - 1 - c.x, lane: c.lane } : null);
@@ -76,14 +76,15 @@
       if (sel || held) for (let x = 0; x < B.sideDepth; x++) for (let lane = 0; lane < B.lanes; lane++) F.mark(g, L, x, lane, '#5fd0bd', still ? 0.16 : 0.13 + Math.sin(clock * 5) * 0.05, 3);
       if (held && held.cell) F.mark(g, L, homeX('ally', held.cell.depth), held.cell.lane, '#ffd98a', 0.4);
       else if (sel && !held && s.team[sel]) F.mark(g, L, homeX('ally', s.team[sel].depth), s.team[sel].lane, '#ffd98a', 0.32);
-      const list = st.enemies.map(([e, depth, lane], i) => { const look = D.enemies[e].look, z = L.size * (D.enemies[e].big || 1); return { look, ...F.stand(L, L.foot(homeX('enemy', depth), lane), look, z), z, flip: true, i: i + 3 }; });
+      const list = st.enemies.map(([e, depth, lane], i) => { // karşılaşılmamış düşman silüet durur
+        const look = D.enemies[e].look, z = L.size * (D.enemies[e].big || 1); return { look, ...F.stand(L, L.foot(homeX('enemy', depth), lane), look, z), z, flip: true, shade: dark.has(e), i: i + 3 }; });
       Object.keys(s.team).forEach((id, i) => {
         if (held && held.id === id) return;
         const to = spot(id), a = actors[id] = actors[id] || { ...to }, q = still ? 1 : Math.min(1, dt * 16); a.x += (to.x - a.x) * q; a.y += (to.y - a.y) * q;
         a.land = Math.max(0, (a.land || 0) - dt); const w = still ? 0 : Math.sin((a.land / 0.28) * Math.PI) * 0.16; // yere inerken hafif basılma
         list.push({ look: S.lookOf(char(id)), x: a.x, y: a.y, z: L.size, sx: 1 + w, sy: 1 - w, i });
       });
-      list.sort((a, b) => a.y - b.y).forEach((u) => { F.shadow(g, u.x, u.y, u.z); G.sprites.draw(g, u.look, u.x, u.y, u.z, { flip: u.flip, sx: u.sx, sy: u.sy, frame: Math.floor(clock * 1.8 + u.i * 0.37) }); });
+      list.sort((a, b) => a.y - b.y).forEach((u) => { F.shadow(g, u.x, u.y, u.z); G.sprites.draw(g, u.look, u.x, u.y, u.z, { flip: u.flip, shade: u.shade, sx: u.sx, sy: u.sy, frame: Math.floor(clock * 1.8 + u.i * 0.37) }); });
       fx.draw(g, dt, L.width);
       if (held && held.inside) { const y = held.py + L.size * 0.45; F.shadow(g, held.px, y + L.p * 5, L.size, 0.8); G.sprites.draw(g, S.lookOf(char(held.id)), held.px, y - L.p * 4, L.size * 1.08, { tilt: still ? 0 : Math.sin(clock * 9) * 0.05 }); }
     }

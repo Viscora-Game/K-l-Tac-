@@ -19,7 +19,7 @@
     const count = {}; st.enemies.forEach(([id]) => { count[id] = (count[id] || 0) + 1; });
     return h('div.stage-card.panel', null,
       h('div.stage-name', null, h('small', null, KIND[st.kind] && h('span.tag.' + st.kind, null, KIND[st.kind]), T`Bölüm ${i + 1}`, D.events[st.theme] && h('span.tag.event', { title: D.events[st.theme].desc }, D.events[st.theme].name)), h('h2', null, st.name), h('small.need', null, G.odds.need(st), G.odds.tag(st))),
-      h('ul.foes', { 'aria-label': T`Düşmanlar` }, Object.keys(count).map((id) => h('li', { title: D.enemies[id].name }, P.portrait(D.enemies[id].look, 48), h('span', { 'aria-label': `${count[id]} ${D.enemies[id].name}` }, '×' + count[id])))),
+      h('ul.foes', { 'aria-label': T`Düşmanlar` }, Object.keys(count).map((id) => { const met = G.bestiary.met(id), name = met ? D.enemies[id].name : T`Henüz karşılaşmadın`; return h('li', { title: name }, P.portrait(D.enemies[id].look, 48, !met), h('span', { 'aria-label': `${count[id]} ${name}` }, '×' + count[id])); })),
       h('div.prizes', null, h('small.dim', null, first ? T`İlk geçiş ödülü` : T`Ödül`), h('div', null, rewards(st, first || !open))),
       h('button.enter' + (first ? '.primary' : ''), { disabled: !open, onclick: onEnter }, !open && P.ui('lock', 24), !open ? T`Kilitli` : first ? T`Savaşa hazırlan` : T`Tekrar oyna`));
   };

@@ -52,6 +52,7 @@ require('./rules.js')(globalThis.G, assert);
 require('./gear.js')(globalThis.G, assert);
 require('./fixes.js')(globalThis.G, assert);
 require('./backup.js')(globalThis.G, assert);
+require('./bestiary.js')(globalThis.G, assert);
 require('./ads.js')(globalThis.G, assert);
 require('./allies.js')(globalThis.G, assert);
 require('./bonds.js')(globalThis.G, assert);

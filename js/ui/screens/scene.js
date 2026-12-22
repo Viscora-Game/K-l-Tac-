@@ -9,6 +9,7 @@
     const info = (k) => (k === 'hero' ? { name: hero.name, look: S.lookOf(hero), big: 1 } : D.recruits[k] ? { name: D.recruits[k].name, look: S.lookOf({ ...D.recruits[k], id: k }), big: 1 }
       : D.cast[k] ? { big: 1, ...D.cast[k] } : { name: D.enemies[k].name, look: D.enemies[k].look, big: D.enemies[k].big || 1, foe: true });
     const actors = Object.entries(sc.actors).map(([k, a]) => ({ k, ...info(k), tx: a.x, x: a.on ? a.x : 1.2, on: !!a.on, flip: !!a.flip }));
+    G.bestiary.meet(Object.keys(sc.actors).filter((k) => D.enemies[k] && !D.cast[k] && !D.recruits[k]));
     const play = G.stagePlay({ theme: sc.theme, actors, still, fire: sc.fire });
     const canvas = h('canvas', { 'aria-hidden': 'true' }), who = h('b'), text = h('p'), bubble = h('div.bubble', { hidden: true }, who, text), banner = h('div.banner.panel', { hidden: true, role: 'status' }), card = h('div.region-card', { hidden: true, role: 'status' });
     const skip = h('button.skip', { onclick: (e) => { e.stopPropagation(); finish(); } }, T`Sahneyi geç`);

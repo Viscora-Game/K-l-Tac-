@@ -55,7 +55,7 @@ globalThis.G.lang.add({
   'Hasar sayıları': 'Damage numbers',
   'Açılış hikâyesi': 'Opening story', 'İzle': 'Watch', 'Açıldı': 'Turned on', 'Yeniden göster': 'Show again',
   'Müzik': 'Music', 'Efektler': 'Effects', 'Tam ekran': 'Full screen',
-  'Baştan başla': 'Start over', 'Ekip, eşya ve bölümler kalıcı olarak silinir.': 'Team, items and stages are deleted for good.', 'Ana menüye dön': 'Back to main menu', 'Gizlilik politikası': 'Privacy policy', 'Yükleniyor…': 'Loading…', 'Metin açılamadı. İnternet bağlantını kontrol edip yeniden dene.': 'The text could not be opened. Check your connection and try again.', 'Oku': 'Read',
+  'Baştan başla': 'Start over', 'Ekip, eşya ve bölümler kalıcı olarak silinir.': 'Team, items and stages are deleted for good.', 'Ana menüye dön': 'Back to main menu', 'Gizlilik politikası': 'Privacy policy', 'Henüz karşılaşmadın': 'Not met yet', 'Yükleniyor…': 'Loading…', 'Metin açılamadı. İnternet bağlantını kontrol edip yeniden dene.': 'The text could not be opened. Check your connection and try again.', 'Oku': 'Read',
 
   // Mağaza
   'Sandıklar': 'Chests', '{0}: içinde ne var?': '{0}: what’s inside?', 'Elmasın yetmiyor': 'Not enough gems', 'Altının yetmiyor': 'Not enough gold', 'Boss’u ilk kez yen': 'Beat a boss for the first time', 'Önünde {0} boss var': '{0} {0|boss|bosses} ahead', 'Zorlu bölümü ilk kez geç': 'Clear an elite stage for the first time', 'Önünde {0} zorlu bölüm var': '{0} elite {0|stage|stages} ahead', 'Sonsuz nöbette rekor kır': 'Set a record in the endless watch', 'Her {0} dalgada bir, rekorun {1}': 'Every {0} waves, your best is {1}', 'Nöbet': 'Watch', 'Günlük Sandığı aç': 'Open the daily gift', 'Her gün bir kez': 'Once every day',
