@@ -1,5 +1,5 @@
 // Karşılaşılan düşmanlar: savaşta ya da hikâyede ilk kez görülene kadar harita kartında ve dizilimde silüet dururlar.
-// Kayıtta seen listesinde 'm-<kimlik>' olarak tutulur. Geçilmiş bölümlerin düşmanları zaten görülmüştür, yazılmaları gerekmez.
+// Kayıtta seen listesinde 'm-<kimlik>' olarak tutulur. Geçilmiş bölümlerin düşmanları zaten görülmüştür, listeye yazılmaları gerekmez.
 (function () {
   const G = globalThis.G, D = G.data, S = G.state;
   const met = (id) => { const s = S.get(); return (s.seen || []).includes('m-' + id) || D.stages.some((st, i) => i < s.cleared && st.enemies.some((e) => e[0] === id)); };
