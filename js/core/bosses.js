@@ -1,6 +1,7 @@
 // Boss dövüşü kuralları: önceden işaretlenen alan, kaçış emri ve ikinci evre. battle.js her adımda çağırır.
 (function () {
   const G = globalThis.G, D = G.data, E = D.bossRules;
+  const PLAIN = { every: E.every, mult: 1, stun: 1, ward: 1, rage: 1 }, force = (b) => (b.kind === 'boss' ? E.story : PLAIN);
   const inside = (z, x, lane) => z.cells.some((c) => c.x === x && c.lane === lane);
 
   function cellsOf(shape, t) {
@@ -24,11 +25,11 @@
     return true;
   }
   function phase(b, u, n) {
-    const p = n === 2 ? u.boss.phase : u.boss.last, R = G.battle.rules; u.phase = n; R.emit(b, 'phase', { id: u.id, name: p.name });
-    if (p.haste) u.interval *= p.haste;
-    if (p.power) u.atk *= p.power;
-    if (p.shield) { u.shield = Math.max(u.shield, Math.round(u.maxHp * p.shield)); R.emit(b, 'shield', { id: u.id, shield: u.shield }); }
-    if (p.heal) R.mend(b, u, u, u.maxHp * p.heal);
+    const p = n === 2 ? u.boss.phase : u.boss.last, R = G.battle.rules, F = force(b); u.phase = n; R.emit(b, 'phase', { id: u.id, name: p.name });
+    if (p.haste) u.interval *= p.haste ** F.rage;
+    if (p.power) u.atk *= p.power ** F.rage;
+    if (p.shield) { u.shield = Math.max(u.shield, Math.round(u.maxHp * p.shield * F.ward)); R.emit(b, 'shield', { id: u.id, shield: u.shield }); }
+    if (p.heal) R.mend(b, u, u, u.maxHp * p.heal * F.ward);
     if (p.summon) R.summon(b, u, ...p.summon);
   }
   // Boss'un sırası. Alan sayacı boss vururken de işler; büyük hamle hazırlığıyla çakışmaz
@@ -37,7 +38,7 @@
     if (b.zone || u.charge > 0) return;
     u.zoneLeft -= dt; if (u.zoneLeft > 0) return;
     const R = G.battle.rules, list = R.foes(b, u); if (!list.length) return;
-    const t = list[Math.floor(b.rand() * list.length)], z = (u.phase > 1 && u.boss.zone2) || u.boss.zone; u.zoneLeft = E.every;
+    const t = list[Math.floor(b.rand() * list.length)], z = (u.phase > 1 && u.boss.zone2) || u.boss.zone; u.zoneLeft = force(b).every;
     b.zone = { ...z, side: u.side, src: u, cells: cellsOf(z.shape, t), left: E.time, time: E.time, dodged: false };
     R.emit(b, 'zone', { id: u.id, name: z.name });
   }
@@ -46,9 +47,9 @@
     const z = b.zone; if (!z) return; if (z.src.dead) { b.zone = null; return; }
     z.left -= dt; if (b.auto && z.time - z.left >= E.autoDodge) dodge(b);
     if (z.left > 0) return;
-    const R = G.battle.rules, hit = R.foes(b, z.src).filter((f) => inside(z, f.x, f.lane)); b.zone = null;
+    const R = G.battle.rules, hit = R.foes(b, z.src).filter((f) => inside(z, f.x, f.lane)), F = force(b); b.zone = null;
     R.emit(b, 'burst', { id: z.src.id, cells: z.cells, color: z.color });
-    for (const f of hit) { R.hurt(b, z.src, f, R.atkOf(z.src) * z.mult); if (z.stun && !f.dead) { f.stun = Math.max(f.stun, z.stun); R.emit(b, 'stun', { id: f.id }); } }
+    for (const f of hit) { R.hurt(b, z.src, f, R.atkOf(z.src) * z.mult * F.mult); if (z.stun && !f.dead) { f.stun = Math.max(f.stun, z.stun * F.stun); R.emit(b, 'stun', { id: f.id }); } }
   }
   G.bosses = { act, tick, dodge, inside };
 })();

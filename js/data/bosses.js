@@ -4,6 +4,7 @@
   D.bossRules = {
     first: 5, every: 12, time: 2.4, // işaretli alan: ilk an, aralık, patlamadan önceki süre
     autoDodge: 0.8,                 // otomatik mod bu kadar sonra kaçar
+    story: { every: 10, mult: 1.12, stun: 1.2, ward: 1.3, rage: 1.25 }, // hikâye boss'larında etkiler: alan aralığı, alan hasarı, sersemletme, kalkan ve iyileşme, hız ve güç artışı. Nöbetteki boss'lara uygulanmaz
     phaseAt: 0.5, lastAt: 0.2,      // canı bu oranlara inince ikinci evre ve (varsa) son evre
   };
   // zone.shape: row (hat), col (sütun), cross (artı), blast (3×3), twin (iki hat), ring (hedefin çevresi, ortası güvenli)

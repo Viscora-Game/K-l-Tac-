@@ -22,9 +22,9 @@
     };
     b.units.push(u); return u;
   }
-  function enemySource(id, level, hard = 1) {
-    const e = D.enemies[id], R = D.enemyGrowth, m = (k) => 1 + R[k] * (level - 1) + (k === 'def' ? 0 : (k === 'hp' ? R.hpCurve : R.curve) * (level - 1) ** 2);
-    return { ...e, wrath: D.wraths[id], moves: D.bosses[id], hp: e.hp * m('hp') * D.enemyTuning.hp * hard ** D.hardSplit.hp, atk: e.atk * m('atk') * D.enemyTuning.atk * hard ** D.hardSplit.atk, def: e.def * m('def') };
+  function enemySource(id, level, hard = 1, kind) {
+    const e = D.enemies[id], R = D.enemyGrowth, m = (k) => 1 + R[k] * (level - 1) + (k === 'def' ? 0 : (k === 'hp' ? R.hpCurve : R.curve) * (level - 1) ** 2), K = D.kindTuning[kind] || { hp: 1, atk: 1 };
+    return { ...e, wrath: D.wraths[id], moves: D.bosses[id], hp: e.hp * m('hp') * D.enemyTuning.hp * hard ** D.hardSplit.hp * K.hp, atk: e.atk * m('atk') * D.enemyTuning.atk * hard ** D.hardSplit.atk * K.atk, def: e.def * m('def') };
   }
   function charSource(c, theme, bond) {
     const cls = D.classes[c.cls], t = G.state.charStats(c); for (const k of ['hp', 'atk', 'def']) t[k] *= bond; t.atk *= G.bonds.edge(c, theme);
@@ -35,9 +35,9 @@
   // auto: büyük yetenekleri bilgisayar kullanır
   function create(stage, seed, auto = true) {
     const s = G.state.get();
-    const b = { units: [], nextId: 1, time: 0, over: false, win: false, timeout: false, events: [], log: [], rand: rng(seed), zone: null, level: stage.level, hard: stage.hard, auto, event: G.events.start(stage) };
+    const b = { units: [], nextId: 1, time: 0, over: false, win: false, timeout: false, events: [], log: [], rand: rng(seed), zone: null, level: stage.level, hard: stage.hard, kind: stage.kind, auto, event: G.events.start(stage) };
     const bond = G.bonds.mood().mult; for (const id in s.team) makeUnit(b, 'ally', charSource(s.chars[id], stage.theme, bond), s.team[id].depth, s.team[id].lane);
-    for (const [id, depth, lane] of stage.enemies) makeUnit(b, 'enemy', enemySource(id, stage.level, b.hard), depth, lane);
+    for (const [id, depth, lane] of stage.enemies) makeUnit(b, 'enemy', enemySource(id, stage.level, b.hard, b.kind), depth, lane);
     say(b, 'Savaş başladı.');
     return b;
   }
@@ -121,7 +121,7 @@
     for (let depth = 0; depth < D.board.sideDepth && made < count; depth++) for (let lane = 0; lane < D.board.lanes && made < count; lane++) {
       const x = homeX(u.side, depth);
       if (b.units.some((o) => !o.dead && o.x === x && o.lane === lane)) continue;
-      const n = makeUnit(b, u.side, enemySource(id, Math.max(1, b.level - 2), b.hard), depth, lane);
+      const n = makeUnit(b, u.side, enemySource(id, Math.max(1, b.level - 2), b.hard, b.kind), depth, lane);
       emit(b, 'spawn', { id: n.id }); made++;
     }
     return made;

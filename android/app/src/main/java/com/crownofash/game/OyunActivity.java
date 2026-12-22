@@ -41,6 +41,7 @@ public class OyunActivity extends Activity {
   private FrameLayout kutu;
   private WebView web;
   private View hata; // internetsiz ilk açılış ekranı
+  private int tekrar; // hata ekranından önce sessizce yapılan denemeler
   private ValueCallback<Uri[]> secim;
   private String yedek;
   private Hesap hesap;
@@ -105,7 +106,14 @@ public class OyunActivity extends Activity {
       try { startActivity(new Intent(Intent.ACTION_VIEW, r.getUrl()).addCategory(Intent.CATEGORY_BROWSABLE)); } catch (ActivityNotFoundException e) { /* açacak uygulama yok */ }
       return true;
     }
-    @Override public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) { if (r.isForMainFrame()) hataGoster(); }
+    // İnternetsiz ilk yükleme, cihazdaki kopya hazır olmadan hataya düşebiliyor; ikincisi açılıyor. Bu yüzden önce iki kez sessizce yeniden denenir
+    @Override public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
+      if (!r.isForMainFrame() || v != web) return;
+      if (tekrar >= 2) { hataGoster(); return; }
+      tekrar++;
+      v.setVisibility(View.INVISIBLE); // tarayıcının kendi hata sayfası görünmesin
+      v.postDelayed(() -> { if (v != web) return; WebView eski = web; ac(); eski.destroy(); }, 300);
+    }
     // Bellek azalınca sistem sayfayı kapatabilir: oyun son kayıttan yeniden açılır
     @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
       if (v == web) { kutu.removeView(v); v.destroy(); ac(); }
@@ -126,7 +134,7 @@ public class OyunActivity extends Activity {
     t.setGravity(Gravity.CENTER);
     Button d = new Button(this);
     d.setText(R.string.yeniden_dene);
-    d.setOnClickListener(x -> { WebView eski = web; ac(); eski.destroy(); });
+    d.setOnClickListener(x -> { tekrar = 0; WebView eski = web; ac(); eski.destroy(); });
     l.addView(t);
     LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
     p.topMargin = (int) (16 * getResources().getDisplayMetrics().density);

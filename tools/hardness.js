@@ -4,12 +4,13 @@
 // node tools/hardness.js ayarla → yeniden hesaplar (denge değişince; bir iki dakika). Ardından node tools/power.js.
 // node tools/hardness.js duvar  → genel zorluğa dokunmaz; yalnız bir ekibin 20'den çok yenildiği ya da kazanırken süre sınırına dayandığı bölümleri %3'er yumuşatır
 // node tools/hardness.js hedef 20=40 30=35 → yalnız bu bölümleri, ilk denemede kazanma yüzdesi verilen değer olacak biçimde ayarlar
-// Hedef: normal bölümde savaş sonunda kalan can, 5. bölüm ve boss'ta ilk denemede kazanma payı. İlk beş bölüm elle ayarlıdır, değişmez.
+// Hedef: her bölümde ilk denemede kazanma payı. Bölge içinde dalgalanır: girişi soluklanma, 3. ve 9. bölümü dizilim ister; 5. bölüm ve boss en zorudur. İlk beş bölüm elle ayarlıdır, değişmez.
 const fs = require('fs'), path = require('path'), { fork } = require('child_process'), OUT = path.join(__dirname, '../js/data/hardness.js'), FIXED = 5, WORKERS = 12, WALL = 14;
-const goal = (st, i) => { const ramp = i < 10 ? 0.14 : i < 20 ? 0.06 : 0; return st.kind === 'boss' ? 0.67 + ramp : st.kind === 'elite' ? 0.76 + ramp : 0.68 + ramp - 0.012 * (i % 10); }; // bölge içinde can payı yavaşça azalır
+const WAVE = [0.88, 0.76, 0.64, 0.74, 0.52, 0.8, 0.68, 0.74, 0.6, 0.5], FIRST = { 9: 0.75, 19: 0.4, 29: 0.35 }; // ilk üç boss'un payı ayrıca belirlendi
+const goal = (i) => FIRST[i] || Math.min(0.95, WAVE[i % 10] + (i < 10 ? 0.12 : 0));
 
-// Ortalama iyiyken zayıf ekipler duvara çarpmasın: hiç kazanamayan ekip normal bölümde en çok 1, 5. bölüm ve boss'ta en çok 4 ; hiçbir sınıfın ortalaması da %40'ın altına inmez. İlk 60 bölümde toparlanmak kolay, sınır daha gevşek (7 ve %20)
-const fair = (st, r, i) => { const by = {}, [none, low] = i < 60 ? [7, 0.2] : [4, 0.4]; r.forEach((v) => (by[v[2]] = by[v[2]] || []).push(v[0])); return r.filter((v) => !v[0]).length <= (st.kind === 'normal' ? 1 : none) && Object.values(by).every((l) => l.reduce((a, b) => a + b, 0) / l.length >= low); };
+// Ortalama iyiyken zayıf ekipler duvara çarpmasın: hiç kazanamayan ekip sayısı ve en zayıf sınıfın ortalaması sınırlı. İlk 60 bölümde toparlanmak kolay, sınır daha gevşek
+const fair = (r, i) => { const by = {}, [none, low] = i < 60 ? [8, 0.15] : [6, 0.25]; r.forEach((v) => (by[v[2]] = by[v[2]] || []).push(v[0])); return r.filter((v) => !v[0]).length <= none && Object.values(by).every((l) => l.reduce((a, b) => a + b, 0) / l.length >= low); };
 function worker() {
   const box = new Map(); globalThis.localStorage = { getItem: (k) => (box.has(k) ? box.get(k) : null), setItem(k, v) { box.set(k, String(v)); }, removeItem(k) { box.delete(k); } }; // ekipler sırayla yüklenir
   const { data: D, state: S, battle: B } = require('./load')('data', 'core'), teams = [], chests = !process.argv.includes('sandiksiz');
@@ -44,10 +45,10 @@ async function main(tune, walls, aims) {
   const kids = Array.from({ length: WORKERS }, () => fork(__filename, ['isci', ...process.argv.slice(2)])), ask = async (m) => (await Promise.all(kids.map((k, n) => new Promise((ok) => { k.once('message', ok); k.send(m.do === 'start' ? { do: 'start', list: pairs.filter((_, j) => j % WORKERS === n) } : m); })))).flatMap((r) => r || []);
   await ask({ do: 'start' }); const rows = [], bad = [];
   for (let i = 0; i < hard.length; i++) {
-    const st = D.stages[i], key = st.kind === 'normal' ? 1 : 0, want = goal(st, i); await ask({ do: 'ready' });
+    const want = goal(i); await ask({ do: 'ready' });
     if (tune && i >= FIXED) {
-      let lo = Math.log(0.7), hi = Math.log(7); // 6 adım: yüzde 4 hassasiyet
-      for (let k = 0; k < 6; k++) { const m = (lo + hi) / 2, r = await ask({ do: 'test', i, hard: Math.exp(m), seeds: 3 }); if (avg(r.map((v) => v[key])) > want && fair(st, r, i)) lo = m; else hi = m; }
+      let lo = Math.log(0.7), hi = Math.log(7); // 7 adım: yüzde 2 hassasiyet
+      for (let k = 0; k < 7; k++) { const m = (lo + hi) / 2, r = await ask({ do: 'test', i, hard: Math.exp(m), seeds: 6 }); if (avg(r.map((v) => v[0])) > want && fair(r, i)) lo = m; else hi = m; }
       hard[i] = two(Math.exp((lo + hi) / 2));
     }
     if (aims[i + 1]) {
@@ -65,4 +66,4 @@ async function main(tune, walls, aims) {
   for (let b = 0; b < rows.length; b += 10) { const nor = [0, 1, 2, 3, 5, 6, 7, 8].map((k) => rows[b + k]); console.log(`${String(b + 1).padStart(3)}: normal kazanma ${pct(avg(nor.map((r) => r[0])))} can ${pct(avg(nor.map((r) => r[1])))} | 5. bölüm ${pct(rows[b + 4][0])} | boss ${pct(rows[b + 9][0])} | yenilgi ${rows.slice(b, b + 10).reduce((a, r) => a + r[2], 0).toFixed(1)}`); }
   if (tune || walls || Object.keys(aims).length) fs.writeFileSync(OUT, file(hard));
 }
-if (process.argv[2] === 'isci') worker(); else main(process.argv[2] === 'ayarla', process.argv[2] === 'duvar', process.argv[2] === 'hedef' ? Object.fromEntries(process.argv.slice(3).map((a) => a.split('=').map(Number))) : {});
+if (process.argv[2] === 'isci') worker(); else main(process.argv[2] === 'ayarla', ['ayarla', 'duvar'].includes(process.argv[2]), process.argv[2] === 'hedef' ? Object.fromEntries(process.argv.slice(3).map((a) => a.split('=').map(Number))) : {});
