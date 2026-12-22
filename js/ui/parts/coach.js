@@ -35,12 +35,14 @@
 
   G.coach = {
     busy: () => !!now, close,
+    back() { if (now) { if (now.step.tap) close(); else next(); } }, // geri tuşu ve Esc: okunan adımı geçer, dokunma isteyen rehberi sonraya bırakır
     // Dokunma isteyen adımda klavye de geçerli: boşluk ve Enter öğeye basar, savaşta karakterin kendi numarası da olur
     key(e) {
+      if (now && e.key === 'Escape') return G.coach.back();
       if (!now || !now.step.tap || !now.target || now.target.disabled || now.el.contains(document.activeElement)) return;
       const ult = [...document.querySelectorAll('.ults .ult')].indexOf(now.target); if (!e.repeat && (e.key === ' ' || e.key === 'Enter' || (ult >= 0 && +e.key === ult + 1))) { e.preventDefault(); now.target.click(); }
     },
-    enter(name) { close(); screen = name; if (!S.hasGame()) return; const g = find(name, false); if (g) start(g); else { beat = 7; G.coach.cue(name); } },
+    enter(name) { close(); screen = name; if (!S.hasGame() || document.querySelector('.cloud-ask')) return; const g = find(name, false); if (g) start(g); else { beat = 7; G.coach.cue(name); } },
     // Savaş içinde sık çağrılır: beklenen öğe belirdiyse rehber açılır
     cue(name) { if (now || !screen || (beat = (beat + 1) % 8)) return; const g = find(name, true); if (g) start(g); },
     reset() { const s = S.get(); s.seen = (s.seen || []).filter((k) => !k.startsWith('g-')); s.guideAgain = true; S.save(); },

@@ -10,7 +10,7 @@ globalThis.G.lang.add({
   'Karakterini aç': 'Open your hero', 'Geçilen bölüm': 'Stages cleared', 'Takım gücü': 'Team power', 'Geliştirme hazır': 'Upgrade available', 'Ücretsiz sandık hazır': 'Free gift ready',
 
   // Savaş
-  'Kaç!': 'Dodge!', 'İşaretli alandan çık': 'Leave the marked area', 'Vuran bir büyük yetenek hazırlığı bozar': 'A damaging ultimate breaks the charge', 'KIRILDI!': 'BROKEN!',
+  'Kaç!': 'Dodge!', 'İşaretli alandan çık': 'Leave the marked area', 'Bütün ekibe vuracak, dayanın': 'It will hit the whole team, hold on', 'Vuran bir büyük yetenek hazırlığı bozar': 'A damaging ultimate breaks the charge', 'KIRILDI!': 'BROKEN!',
   '{0} toplam canı': '{0}: total health', 'Ekibin': 'Your team', 'Düşmanlar': 'Enemies', 'Durdur': 'Pause', 'Devam': 'Resume', 'Savaş hızı {0} kat': 'Battle speed {0}×', 'Savaş hızı': 'Battle speed', 'Duraklatıldı': 'Paused', 'Devam et': 'Continue', 'Savaştan çekil': 'Leave battle',
   'Oto': 'Auto', 'Büyük yetenekler': 'Ultimates', 'Büyük yetenekleri otomatik kullan': 'Use ultimates automatically', 'Otomatik kullanım {0}. bölümü geçince açılır': 'Auto unlocks after clearing stage {0}', 'Düştü': 'Down', 'Şimdi kır!': 'Break it!', 'Dokun!': 'Tap!', ', hazır': ', ready',
   'Zafer': 'Victory', 'Süre doldu': 'Time’s up', 'Yenilgi': 'Defeat',
@@ -19,7 +19,7 @@ globalThis.G.lang.add({
   'Dalga': 'Wave', 'Bu nöbette kazanılan': 'Earned this watch', 'Dalga {0}': 'Wave {0}', 'Rekor {0}': 'Best {0}', 'İlk nöbet': 'First watch', 'Topla {0}': 'Collect {0}', 'Sandık': 'Chest', 'Dalga {0} geçildi': 'Wave {0} cleared', '+{0} altın, +{1} TP': '+{0} gold, +{1} XP', ', +{0} elmas': ', +{0} {0|gem|gems}', '. {0} seviye atladı': '. {0} leveled up', 'Ekip geri çekildi': 'The team fell back',
   'Kamp sandığı': 'Camp chest', 'Sandık doldu.': 'The chest is full.', '{0} birikti. Sandık {1} saatte dolar.': '{0} gathered. The chest fills in {1} hours.', 'Sandık yüzde {0} dolu': 'Chest {0} percent full', 'Altın, saatte {0}': 'Gold, {0} per hour', 'Tecrübe, saatte {0}': 'Experience, {0} per hour', 'Her {0} saatte bir eşya': 'One item every {0} {0|hour|hours}', 'Henüz yok': 'None yet',
   '{0} yedek nöbette, kazanç +%{1}': '{0} {0|reserve|reserves} on watch, earnings +{1}%', 'Yedekte bekleyen her yoldaş kazancı %10 artırır.': 'Each companion in reserve raises earnings by 10%.', 'Topla': 'Collect', 'Birikiyor': 'Gathering',
-  'Sandık boşaltıldı': 'Chest emptied', 'Bütün ekip tecrübe kazandı': 'The whole team gained experience', 'Seviye atlayanlar': 'Leveled up', 'Dolu!': 'Full!', 'Kamp sandığı, {0} altın birikti': 'Camp chest, {0} gold gathered',
+  'Sandık boşaltıldı': 'Chest emptied', 'Sahadaki ekip tecrübe kazandı': 'The fielded team gained experience', 'Seviye atlayanlar': 'Leveled up', 'Dolu!': 'Full!', 'Kamp sandığı, {0} altın birikti': 'Camp chest, {0} gold gathered',
 
   // Öğretici
   'Anladım': 'Got it', 'Öğreticiyi kapat': 'Turn off tutorial', 'Öğretici': 'Tutorial',
@@ -72,5 +72,5 @@ globalThis.G.lang.add({
   'Altının {0} için seviye almaya yetiyor.': 'You have enough gold to level up {0}.', 'Seviye al': 'Level up', 'Günlük sandığın hazır, ücretsiz.': 'Your free daily chest is ready.', 'Mağazaya git': 'Go to shop', 'Sonsuz nöbet altın, tecrübe ve eşya biriktirir.': 'The endless watch earns gold, experience and items.',
   'Ekip kuşandı: güç {0} → {1}': 'Team equipped: power {0} → {1}', 'Atla': 'Skip', 'Savaşı hemen sonuçlandırır': 'Finishes the battle right away',
   'Boss’lar bölge sonlarında bekler. Geçtiğin bölümleri tekrar oynayabilirsin.': 'Bosses wait at the end of each region. You can replay cleared stages.', 'Sahadaki karakterlerin toplamı. Seviye, yıldız ve eşya artırır.': 'The total of your fielded characters. Levels, stars and items raise it.',
-  'Seviye, yıldız ve sandık için harcanır. Savaşlardan ve nöbetten gelir.': 'Spent on levels, stars and chests. Earned from battles and the watch.', 'Mağazadaki değerli sandıklar içindir. Boss’ları ilk yenişinde ve nöbet rekorlarında kazanırsın.': 'Used for valuable chests in the shop. Earned by beating bosses for the first time and setting watch records.',
+  'Seviye, yıldız ve sandık için harcanır. Savaşlardan ve nöbetten gelir.': 'Spent on levels, stars and chests. Earned from battles and the watch.', 'Mağazadaki değerli sandıklar içindir. Boss ve zorlu bölümlerin ilk geçişinden, nöbet rekorlarından ve günlük sandıktan gelir.': 'Used for valuable chests in the shop. Earned from first clears of boss and elite stages, watch records and the daily chest.',
 });

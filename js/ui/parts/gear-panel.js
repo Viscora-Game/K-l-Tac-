@@ -3,7 +3,7 @@
   const G = globalThis.G, D = G.data, S = G.state, { h } = G.ui, { LABEL } = G.statBar;
   const { low } = G.lang;
 
-  let armed = null; // değerli eşya iki dokunuşla satılır: ilki sorar
+  let armed = null, page = ''; // değerli eşya iki dokunuşla satılır: ilki sorar
 
   // Takılı eşyaya göre artış/azalış
   function diff(it, worn) {
@@ -17,13 +17,15 @@
   }
   // pick(uid): seçim, re(uid): kayıt değişti, onMerge(): hepsini birleştir, onSell(): fazlalıkları sat
   G.gearPanel = function (c, slot, uid, { pick, re, onMerge, onSell }) {
+    if (page !== c.id + slot) { page = c.id + slot; armed = null; } // başka karaktere ya da yuvaya geçince soru unutulur
     const s = S.get(), worth = S.worthFor(c), worn = c.equip[slot] ? S.getItem(c.equip[slot]) : null, now = worn ? worth(worn) : 0;
     const list = s.items.filter((i) => D.items[i.base].slot === slot && (i === worn || S.canEquip(c, i).ok)).sort((a, b) => (b === worn) - (a === worn) || worth(b) - worth(a));
-    const best = list.find((i) => i !== worn && !S.wearerOf(i.uid) && worth(i) > now + 0.01), cur = list.find((i) => i.uid === uid) || best || worn || list[0], spare = G.forge.ready() ? 0 : G.gear.spare().length;
+    const free = (i) => { const o = S.wearerOf(i.uid); return !o || (!!s.team[c.id] && !s.team[o.id]); }; // sahadaki, yedektekinin eşyasını da alabilir
+    const best = list.find((i) => i !== worn && free(i) && worth(i) > now + 0.01), cur = list.find((i) => i.uid === uid) || best || worn || list[0], spare = G.forge.ready() ? 0 : G.gear.spare().length;
     const bulk = G.forge.ready() ? h('button.primary', { 'data-k': 'merge-all', 'data-sfx': 'rare', title: T`Çantadaki bütün üçlüleri birleştirir`, onclick: onMerge }, T`Hepsini birleştir`) : spare > 0 && h('button', { 'data-k': 'sell-all', title: T`İşe yaramayan sıradan eşyaları toplu satar`, onclick: onSell }, T`Sıradanları sat`);
     const shop = () => s.cleared > 0 && h('button', { 'data-k': 'to-shop', onclick: () => G.app.go('shop') }, T`Mağazaya git`);
     if (!cur) return h('div.bag', null, h('div.none-box', null, h('b', null, D.slots[slot]), h('p', null, T`Bu yuva için eşyan yok.`), kinds(c, slot) && h('small.dim', null, T`Takabildiği: ${kinds(c, slot)}`), h('div.row', null, shop(), bulk)));
-    const cell = (i) => { const owner = S.wearerOf(i.uid), up = !owner && worth(i) > now + 0.01;
+    const cell = (i) => { const owner = S.wearerOf(i.uid), up = i !== worn && free(i) && worth(i) > now + 0.01;
       return h('button.gear', { 'data-k': 'i-' + i.uid, 'aria-pressed': String(i === cur), 'aria-label': T`${D.items[i.base].name}, ${D.rarities[i.rarity].name}, seviye ${i.lvl || 1}${up ? T`, takılıdan iyi` : ''}`, onclick: () => { armed = null; pick(i.uid); }, style: `--rarity: ${D.rarities[i.rarity].color}` },
         G.sprites.portraitItem(i, 40), h('small', null, T`Sv ${i.lvl || 1}`), owner && h('i.owner', null, G.sprites.portrait(S.lookOf(owner), 24)), up && h('i.better', { 'aria-hidden': 'true' }, '▲')); };
     const r = D.rarities[cur.rarity], dear = ['epic', 'legend'].includes(cur.rarity), sure = armed === cur.uid, owner = S.wearerOf(cur.uid), mine = cur === worn, m = G.forge.info(cur), can = m && m.have >= m.need;

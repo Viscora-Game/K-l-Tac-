@@ -26,7 +26,7 @@
   function init() {
     const loaded = store.load();
     s = loaded && loaded.version === 1 ? tidy({ ...fresh(), ...loaded }) : fresh();
-    if (s.gems == null) s.gems = D.stages.slice(0, s.cleared).reduce((a, st) => a + (D.gems[st.kind] || 0), 0); // elmastan önceki kayıtlar geçtikleri bölümlerin payını alır
+    if (loaded && loaded.gems == null) s.gems = D.stages.slice(0, s.cleared).reduce((a, st) => a + (D.gems[st.kind] || 0), 0); // elmastan önceki kayıtlar geçtikleri bölümlerin payını alır
     if (s.chars.hero) D.stages.slice(0, s.cleared).forEach((st) => { if (st.recruit) recruit(st.recruit); }); // sonradan eklenen karakterler eski kayda da katılır
     G.bench.lift(s);
     if (loaded && app()) store.save(s); // kopya ile asıl kayıt baştan aynı olsun
@@ -47,7 +47,7 @@
     return s.chars[id];
   }
   function createHero(name, race, cls) {
-    const clean = String(name || '').trim().slice(0, 14) || 'Yolcu';
+    const clean = String(name || '').trim().slice(0, 14) || T`Yolcu`;
     addChar('hero', { name: clean, race, cls });
     recruit('bram');
     save();

@@ -2,7 +2,7 @@
 (function () {
   const G = globalThis.G, D = G.data, S = G.state, B = G.battle, { h, loop } = G.ui, { screens, go } = G.app, num = G.lang.num;
 
-  screens.endless = () => {
+  screens.endless = (arg) => { // arg.chest: sandık penceresi açık gelir
     const canvas = h('canvas', { 'aria-hidden': 'true' }), field = h('div.field', null, canvas), cueBox = h('div.cue-box'), barBox = h('div'), end = h('div.verdict.lose', { role: 'status', hidden: true }), toast = h('div.wave-toast', { role: 'status', hidden: true }), theme = G.endless.info().theme;
     const total = { gold: 0, xp: 0, gems: 0 }; let b = null, view, events, cues, bar, acc = 0, after = 0, shown = 0, over = null, stop = null;
 
@@ -46,7 +46,7 @@
       if (!held && !over) G.coach.cue('fight');
     }
     const fit = () => view.fit(field.clientWidth, field.clientHeight, head.offsetHeight);
-    return { bare: true, music: [theme, 1], el, resize: fit, keys: (e) => !over && !b.over && (cues.keys(e) || bar.keys(e)), back: () => { if (over) over.back(); else go('map'); },
-      mount() { begin(G.endless.retreat(G.endless.info().best)); stop = loop(frame); }, destroy() { shut(); if (stop) stop(); } };
+    return { bare: true, music: [theme, 1], el, resize: fit, keys: (e) => !!b && !over && !b.over && (cues.keys(e) || bar.keys(e)), back: () => { if (over) over.back(); else go('map'); },
+      mount() { begin(G.endless.retreat(G.endless.info().best)); stop = loop(frame); if (arg && arg.chest) openChest(); }, destroy() { shut(); if (stop) stop(); } };
   };
 })();

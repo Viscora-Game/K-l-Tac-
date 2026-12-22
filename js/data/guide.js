@@ -3,6 +3,7 @@
 // screen: hangi ekranda, when: koşul, cue: bu öğe ekranda belirince (savaş içi ya da ekranın bir sekmesi), steps: { at: seçici, text, tap: öğeye dokununca geçer }
 (function () {
   const D = globalThis.G.data, S = () => globalThis.G.state, first = (s) => s.cleared === 0 || s.guideAgain; // guideAgain: ayarlardan yeniden açıldı
+  const byHand = () => !S().autoUlt() && !(S().autoOpen() && document.querySelector('.endless')); // sonsuz nöbette Oto açıksa elle kullanma anlatılmaz
   D.guides = [
     { id: 'map', screen: 'map', when: first, steps: [
       { at: '.stage-card', text: 'Sıradaki bölümün kartı burada: karşına kimler çıkacak, ne kazanacaksın, ne kadar güç gerekiyor.' },
@@ -13,9 +14,9 @@
     { id: 'fight', screen: 'fight', when: first, steps: [
       { at: '.battle-hud', text: 'Ekibin kendi kendine dövüşür. Üstte iki tarafın canı, sağda savaş hızı var.' },
       { at: '.ults', text: 'Ekibin burada. Bir karakter 10. seviyeye gelince büyük yeteneği açılır, onu sen kullanırsın.' }] },
-    { id: 'ult', screen: 'fight', cue: '.ult.ready', when: () => !S().autoUlt(), steps: [{ at: '.ult.ready', text: 'Portre öfkeyle doldu! Büyük yeteneği kullanmak için dokun.', tap: true }] },
-    { id: 'flee', screen: 'fight', cue: '.flee', when: () => !S().autoUlt(), steps: [{ at: '.flee', text: 'Boss yeri işaretledi. Süre dolmadan dokun, ekibin alandan çıksın.', tap: true }] },
-    { id: 'break', screen: 'fight', cue: '.ult.ready.break', when: () => !S().autoUlt(), steps: [{ at: '.ult.ready.break', text: 'Boss güç topluyor. Şimdi vuran bir büyük yetenek hamlesini kırar ve onu sersemletir.', tap: true }] },
+    { id: 'ult', screen: 'fight', cue: '.ult.ready', when: byHand, steps: [{ at: '.ult.ready', text: 'Portre öfkeyle doldu! Büyük yeteneği kullanmak için dokun.', tap: true }] },
+    { id: 'flee', screen: 'fight', cue: '.flee', when: byHand, steps: [{ at: '.flee', text: 'Boss yeri işaretledi. Süre dolmadan dokun, ekibin alandan çıksın.', tap: true }] },
+    { id: 'break', screen: 'fight', cue: '.ult.ready.break', when: byHand, steps: [{ at: '.ult.ready.break', text: 'Boss güç topluyor. Şimdi vuran bir büyük yetenek hamlesini kırar ve onu sersemletir.', tap: true }] },
     { id: 'auto', screen: 'fight', when: () => S().autoOpen() && !!document.querySelector('.ult:not(.shut)'), steps: [{ at: '.auto', text: 'Oto açıldı: istersen büyük yetenekleri buradan otomatiğe alabilirsin. Sonsuz nöbette kendiliğinden açıktır.' }] },
     { id: 'result', screen: 'result', when: (s) => (s.cleared === 1 || s.guideAgain) && !document.querySelector('.result.lose'), slim: true, // yenilgide ödül kutusu yok. Sayılar durunca açılır (result.js)
       steps: [

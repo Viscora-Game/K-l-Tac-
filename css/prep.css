@@ -1,6 +1,6 @@
 /* Dizilim */
 .prep { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) clamp(218px, 25vw, 300px); }
-.field { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.field:where(:not(.members)) { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
 .cell { position: absolute; border: 0; border-image: none; padding: 0; min-height: 0; touch-action: none; cursor: grab; } .cell:active:not(:disabled) { transform: none; }
 .side { display: flex; flex-direction: column; gap: 10px; padding: 6px 8px; overflow: auto; background: #1d1929; border-image-slice: 4 fill; }
 .side > * { flex-shrink: 0; } .hint { min-height: 5.6em; font-size: .92rem; color: var(--dim); }

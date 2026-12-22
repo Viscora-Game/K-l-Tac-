@@ -2,7 +2,7 @@
 (function () {
   const G = globalThis.G, D = G.data, S = G.state, day = (t, h) => new Date(t).setHours(h, 0, 0, 0); // day: o günün başı (0) ya da sonu (24), yerel saat
   const find = (id) => D.shop.find((o) => o.id === id), last = () => D.stages[Math.max(0, S.get().cleared - 1)];
-  const goldOf = (k) => Math.round((last().gold * k) / 10) * 10;
+  const goldOf = (k) => Math.round((last().base.gold * k) / 10) * 10;
   const nameOf = (table, r) => { for (const k in table) { r -= table[k]; if (r <= 0) return k; } return Object.keys(table)[0]; };
 
   // Sandığın kesin eşyası: şans daha iyisini getirdiyse o kalır

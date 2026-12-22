@@ -5,7 +5,7 @@
 .camp-box, .squad-box { width: min(440px, 92vw); max-height: min(96dvh, 77vw); overflow: hidden auto; display: grid; gap: 10px; text-align: left; } .squad-box { width: min(620px, 94vw); } .camp-box h2, .squad-box h2 { color: var(--gold); } .squad-box h3 { font-size: .88rem; color: var(--gold); }
 .big-bar { height: 14px; } .big-bar > i { background: var(--gold); }
 .camp-list { display: grid; gap: 6px; } .camp-list li { display: flex; align-items: center; gap: 8px; } .camp-list b { margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.guards { color: #9af0d4; } .camp-box .row button, .squad-box .row button { flex: 1; min-height: 48px; } .veil .panel b { font: inherit; font-weight: 700; }
+.guards { color: #9af0d4; } .camp-box .row button, .squad-box .row button { flex: 1; min-height: 48px; } .veil .panel b:not(.big) { font: inherit; font-weight: 700; }
 .camp-box .loot { flex-wrap: wrap; justify-content: stretch; min-height: 0; } .camp-box .tile { flex: 1 1 46%; } .camp-box .tile .bar { min-width: 0; } .camp-xp { font-weight: 700; color: #b8e6ff; }
 .ups { display: flex; flex-wrap: wrap; gap: 4px 8px; } .ups li { display: grid; justify-items: center; line-height: 1.1; } .ups small { color: #9af0d4; }
 .faces { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; } .veil .faces b { font-size: .86rem; } .faces small { font-size: .74rem; white-space: nowrap; }

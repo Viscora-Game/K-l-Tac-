@@ -41,6 +41,11 @@ android {
       if (findProperty('adres')) resValue 'string', 'site', findProperty('adres')
     }
     release { resValue 'string', 'reklam_gecis', ads.gecis; resValue 'string', 'reklam_odul', ads.odul; resValue 'bool', 'reklam_deneme', 'false'; resValue 'string', 'reklam_deneme_cihaz', '';  minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'; if (keyFile.exists()) signingConfig signingConfigs.release }
+    prova { // yayın paketi gibi küçültülür, deneme uygulaması olarak kurulur: yalnız küçültülmüş kodda çıkan hataları yakalar (gradlew assembleProva -Padres=…)
+      initWith release; applicationIdSuffix '.deneme'; signingConfig signingConfigs.debug; matchingFallbacks = ['release']
+      resValue 'string', 'reklam_gecis', adsTest.gecis; resValue 'string', 'reklam_odul', adsTest.odul
+      if (findProperty('adres')) resValue 'string', 'site', findProperty('adres')
+    }
   }
   compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }

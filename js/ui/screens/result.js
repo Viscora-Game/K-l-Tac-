@@ -5,7 +5,7 @@
 
   let leaving = false, rate = false; // leaving: reklam ya da puanlama penceresi açıkken ikinci dokunuş sayılmaz. rate: bu sonuçtan çıkarken puan sorulacak
   function buttons(index, res) {
-    const toMap = () => go('map', res.first ? { won: index } : { focus: index }), b = (label, fn, cls = '') => h('button' + cls, { onclick: async (e) => { e.stopPropagation(); if (leaving) return; leaving = true; if (rate) await G.review.ask(); else if (!res.outro) await G.ads.between(); leaving = false; fn(); } }, label), prep = () => go('prep', index);
+    const toMap = () => go('map', res.first ? { won: index } : { focus: index }), b = (label, fn, cls = '') => h('button' + cls, { onclick: async (e) => { e.stopPropagation(); if (leaving) return; leaving = true; try { if (rate) await G.review.ask(); else if (!res.outro) await G.ads.between(); } finally { leaving = false; } fn(); } }, label), prep = () => go('prep', index);
     if (res.outro) return [b(T`Hikâyeye geç`, () => go('scene', { id: res.outro, next: toMap }), '.primary')];
     if (!res.win) return [b(T`Ekibi geliştir`, () => go('roster', { back: index, tab: 'growth' })), b(T`Haritaya dön`, toMap), b(T`Dizilimi değiştir`, prep, '.primary')];
     return [!res.first && b(T`Tekrar oyna`, prep), index + 1 < D.stages.length && b(T`Sonraki bölüm`, () => G.app.enterStage(index + 1)), b(T`Haritaya dön`, toMap, '.primary')].filter(Boolean);
@@ -14,7 +14,7 @@
   // Yenilgide: güçlenmenin en kısa yolu ve bir önceki bölüm
   function loss(index) {
     const a = G.advice.next(), who = !(a && ['gear', 'merge', 'star'].includes(a.id)) && G.advice.helper(); // hazır bekleyen güçlendirme önce gelir
-    return h('li.note', null, h('p', null, T`Ekibin tecrübe kazandı ama henüz yetmedi.`, ' ', who ? who.text : a && a.text), h('div.row', null, a && h('button', { 'data-k': 'advice', onclick: () => a.go(index) }, a.label), index > 0 && h('button', { 'data-k': 'prev', onclick: () => go('prep', index - 1) }, T`Bölüm ${index} tekrar`)));
+    return h('li.note', null, h('p', null, T`Ekibin tecrübe kazandı ama henüz yetmedi.`, ' ', who ? who.text : a && a.text), h('div.row', null, a && !who && h('button', { 'data-k': 'advice', onclick: () => a.go(index) }, a.label), index > 0 && h('button', { 'data-k': 'prev', onclick: () => go('prep', index - 1) }, T`Bölüm ${index} tekrar`)));
   }
 
   screens.result = ({ index, res, units, timeout }) => {

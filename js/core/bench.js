@@ -1,19 +1,23 @@
 // Yedekler tecrübe almaz ama sahaya sürmeye değer: girince ekibin hemen gerisindeki seviyeye çıkar, yerine geçtiğinin eşyalarını devralır;
-// yıldızda da ekibin ortalamasından geri kalmazlar. Aradaki birkaç seviyeyi oynayarak kapatırlar (D.progress.xpBoost).
+// yıldızda da kadrodan geri kalmazlar. Aradaki birkaç seviyeyi oynayarak kapatırlar (D.progress.xpBoost).
 (function () {
   const G = globalThis.G, D = G.data;
 
-  // Yıldızı ekibin ortalamasının altında kalan herkes o yıldıza çıkar (bedava). Ortalama aşağı yuvarlandığı için öndekiler buradan yıldız kazanmaz
+  // Kadronun ölçüsü: bütün karakterlerin en iyi altısından sonuncusu. Kimin sahada durduğuna bağlı değildir ve buradan yükselen kimse ölçüyü
+  // yükseltemez; ortalama alınsaydı tek güçlü karakterin yanına gire çıka herkes bedavaya onun seviyesine yaklaşırdı.
+  function pace(s, key, skip) {
+    const list = s.order.filter((id) => id !== skip).map((id) => s.chars[id][key]).sort((a, b) => b - a); return list[Math.min(D.board.maxTeam, list.length) - 1] || 1;
+  }
+  // Yıldızı kadronun ölçüsünün altında kalan herkes o yıldıza çıkar (bedava)
   function lift(s) {
-    const team = Object.keys(s.team).map((id) => s.chars[id].stars), avg = team.length ? Math.floor(team.reduce((a, b) => a + b, 0) / team.length) : 1, up = [];
-    for (const id of s.order) { const c = s.chars[id]; if (c.stars < avg) { c.stars = avg; up.push(id); } }
+    const star = pace(s, 'stars'), up = [];
+    for (const id of s.order) { const c = s.chars[id]; if (c.stars < star) { c.stars = star; up.push(id); } }
     return up;
   }
-  // Sahaya girince olacağı seviye: ekip ortalamasının joinLag kadar gerisi. Zaten ilerideyse kendi seviyesi, yıldızının tavanını aşmaz
+  // Sahaya girince olacağı seviye: kadronun ölçüsünün joinLag kadar gerisi. Zaten ilerideyse kendi seviyesi, yıldızının tavanını aşmaz
   function levelIn(c, s = G.state.get()) {
-    const lv = Object.keys(s.team).filter((id) => id !== c.id).map((id) => s.chars[id].level); if (!lv.length || s.team[c.id]) return c.level;
-    const mean = lv.reduce((a, b) => a + b, 0) / lv.length, [flat, part] = D.progress.joinLag;
-    return Math.max(c.level, Math.min(D.progress.starCap[c.stars - 1], Math.floor(mean - flat - mean * part)));
+    if (s.team[c.id]) return c.level; const lv = pace(s, 'level', c.id), [flat, part] = D.progress.joinLag;
+    return Math.max(c.level, Math.min(D.progress.starCap[c.stars - 1], Math.floor(lv - flat - lv * part)));
   }
   const enter = (c, s) => { const to = levelIn(c, s); if (to > c.level) { c.level = to; c.xp = 0; } };
   // Kartlarda: sahaya girince nasıl olacak (seviyesi ve çantadan takacakları; devralacağı eşyalar buna eklenir)

@@ -8,7 +8,7 @@
     const canvas = h('canvas', { 'aria-hidden': 'true' }), cells = h('div'), field = h('div.field', null, canvas, cells), side = h('aside.side.panel'), ghost = h('div.ghost', { hidden: true });
     const el = h('section.prep', null, field, side, ghost), actors = {}; // actors: ekrandaki konum ve iniş animasyonu
     let L = null, g = null, sel = null, held = null, note = '', clock = 0, stop = null; // held: { id, px, py, cell, inside }
-    const dark = new Set(st.enemies.map(([e]) => e).filter((e) => !G.bestiary.met(e))), fx = G.fx.create(() => (L ? L.p : 1)), warm = G.sprites.warmer(st.enemies.map(([e]) => D.enemies[e].look)); // savaşın hareket kareleri oyuncu dizilim yaparken hazırlanır, savaşta takılma olmaz
+    const dark = new Set(st.enemies.map(([e]) => e).filter((e) => !G.bestiary.met(e))), fx = G.fx.create(() => (L ? L.p : 1)), warm = G.sprites.warmer([...st.enemies.map(([e]) => D.enemies[e].look), ...Object.keys(S.get().team).map((id) => S.lookOf(char(id)))]); // savaşın hareket kareleri oyuncu dizilim yaparken hazırlanır, savaşta takılma olmaz
 
     const spot = (id) => { const t = S.get().team[id]; return t && L.foot(homeX('ally', t.depth), t.lane); };
     const toCell = (c) => (c && c.x < B.sideDepth ? { depth: B.sideDepth - 1 - c.x, lane: c.lane } : null);
@@ -71,7 +71,7 @@
     function paint() { if (L) buildCells(); panel(); }
 
     function frame(dt) {
-      if (!L) return; if (!still) clock += dt; if (clock > 0.3 || still) warm.step(held ? 1 : 4); // ekran yerine otururken beklenir
+      if (!L) return; if (!still) clock += dt; if (!held && (clock > 0.3 || still)) warm.step(4); // ekran yerine otururken ve sürüklerken beklenir
       const s = S.get(); F.board(g, L, st.theme, clock);
       if (sel || held) for (let x = 0; x < B.sideDepth; x++) for (let lane = 0; lane < B.lanes; lane++) F.mark(g, L, x, lane, '#5fd0bd', still ? 0.16 : 0.13 + Math.sin(clock * 5) * 0.05, 3);
       if (held && held.cell) F.mark(g, L, homeX('ally', held.cell.depth), held.cell.lane, '#ffd98a', 0.4);

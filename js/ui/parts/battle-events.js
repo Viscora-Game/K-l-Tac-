@@ -2,8 +2,8 @@
 (function () {
   const G = globalThis.G, D = G.data, S = G.state;
   const ARROW = new Set(['gobArcher', 'skelArcher', 'sandArcher', 'clockArcher', 'mirrorArcher']);
-  const SPELL = { firebolt: '#ff9a4a', icebolt: '#9fe4ff', darkbolt: '#c08cff', fang: '#b6e05a', spark: '#fff27a', chainbolt: '#fff27a', petals: '#ff9ac0', lull: '#a8c8f0', lullaby: '#c8a8ff', roots: '#a8e05a', dust: '#ffe08c', tidewave: '#7fd8ff', venomwave: '#a8e05a' };
-  const COLOR = { bard: '#ffd27a', shaman: '#8ff0d0', wildFae: '#ffe08c', sandShaman: '#5fe0d0', capShaman: '#9af0d8', rosePiper: '#ffb0c8', springMage: '#7fe8ff', mirrorArcher: '#e6f0ff', sunSinger: '#ffe066', usurer: '#ffe066', mage: '#ff9a4a', cleric: '#ffe9a0', archer: '#c8443c', imp: '#ff9a4a', frostMage: '#9fe4ff', cultist: '#ff8a4a', sporeling: '#b6e05a', gobArcher: '#8fbf4f', skelArcher: '#8f86a8', sandArcher: '#d8a84a', clockArcher: '#e0b050',
+  const SPELL = { frostbreath: '#9fe4ff', firebreath: '#ff9a4a', firewave: '#ff9a4a', sandwave: '#ffe08c', bonewave: '#ded6ba', firebolt: '#ff9a4a', icebolt: '#9fe4ff', darkbolt: '#c08cff', fang: '#b6e05a', spark: '#fff27a', chainbolt: '#fff27a', petals: '#ff9ac0', lull: '#a8c8f0', lullaby: '#c8a8ff', roots: '#a8e05a', dust: '#ffe08c', tidewave: '#7fd8ff', venomwave: '#a8e05a' };
+  const COLOR = { lancer: '#ffe0a0', wraith: '#8fe0d0', bard: '#ffd27a', shaman: '#8ff0d0', wildFae: '#ffe08c', sandShaman: '#5fe0d0', capShaman: '#9af0d8', rosePiper: '#ffb0c8', springMage: '#7fe8ff', mirrorArcher: '#e6f0ff', sunSinger: '#ffe066', usurer: '#ffe066', mage: '#ff9a4a', cleric: '#ffe9a0', archer: '#c8443c', imp: '#ff9a4a', frostMage: '#9fe4ff', cultist: '#ff8a4a', sporeling: '#b6e05a', gobArcher: '#8fbf4f', skelArcher: '#8f86a8', sandArcher: '#d8a84a', clockArcher: '#e0b050',
     tideSpirit: '#7fd8ff', siren: '#a8c8f0', petalMage: '#ff9ac0', stormHawk: '#fff27a', stormSpirit: '#fff27a', stormLord: '#fff27a', bogWitch: '#8fd06a', mirrorMage: '#e6d0ff', mirrorQueen: '#e6d0ff', bloodBat: '#ff5a6a', bloodMage: '#ff5a6a', sunPriest: '#ffe066', ashSeer: '#ff8a4a', ashBat: '#ffb04a', iceSpirit: '#9fe4ff', fireSpirit: '#ff9a4a' };
   const tint = (u, skill) => SPELL[skill] || COLOR[u.look.cls || u.look.kind] || '#c08cff';
 
@@ -88,7 +88,7 @@
       const delay = new Map();
       for (const e of events) {
         if (e.type === 'attack') delay.set(e.id, Math.max(delay.get(e.id) || 0, attack(e)));
-        else if (e.type === 'ult') { const d = ult(e); delay.set(e.id, d); if (e.kind === 'dawn') delay.set('heal', d); }
+        else if (e.type === 'ult') { const d = ult(e); delay.set(e.id, d); if (e.kind === 'dawn' || e.kind === 'pack') delay.set('heal', d); }
         else if (e.type === 'wrath') delay.set(e.id, wrath(e));
         else if (e.type === 'charge') later(0, () => G.sfx('charge'));
         else if (e.type === 'zone') { const a = get(e.id); if (a) { view.act(a, 'cast', 0.4); fx.text(a.x, a.y - view.size(a) * 0.8, e.name, '#ffb0ae', true); } G.sfx('charge'); }

@@ -18,7 +18,7 @@
   // Dalga geçildi: kasaya altın, sahadakilere tecrübe, rekorda elmas
   function reward(n, now = Date.now(), rng = Math.random) {
     const E = D.endless, s = S.get(), w = store(), st = base(); if (w.day !== day(now)) { w.day = day(now); w.count = 0; }
-    const part = (w.count < E.daily ? E.share : E.tired) * (n % E.bossEvery === 0 ? E.bossBonus : 1), res = { wave: n, gold: Math.max(1, Math.round(st.gold * part)), xp: Math.max(1, Math.round(st.xp * part)), gems: 0, items: [], shards: [], levels: [] };
+    const part = (w.count < E.daily ? E.share : E.tired) * (n % E.bossEvery === 0 ? E.bossBonus : 1), res = { wave: n, gold: Math.max(1, Math.round(st.base.gold * part)), xp: Math.max(1, Math.round(st.base.xp * part)), gems: 0, items: [], shards: [], levels: [] };
     const chest = n % E.bossEvery === 0 && w.count < E.daily; w.count++; s.gold += res.gold;
     if (chest) { const keys = Object.keys(D.items); res.items.push(S.addItem(keys[Math.floor(rng() * keys.length)], rng() < E.chest.fine ? 'fine' : 'common', st.level)); S.giveShards(E.chest.shards(st.biome), rng, res); }
     if (n > w.best) { w.best = n; if (n % E.gemEvery === 0) { res.gems = E.gems; s.gems += E.gems; } }

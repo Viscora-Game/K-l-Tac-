@@ -54,7 +54,7 @@
   // p (bir çizim pikselinin boyu) verilirse her çizim pikseline tam sayıda nokta düşer; küçülen tuvalde de pikseller eşit ve keskin kalır. clear: arkası görünen tuval
   const BUDGET = 1.25e6;
   function density(w, h, p) {
-    const d = window.devicePixelRatio || 1, top = Math.sqrt(BUDGET / (w * h)); if (d <= top || !p) return d;
+    const d = window.devicePixelRatio || 1, top = Math.sqrt(BUDGET / (w * h)); if (d <= top) return d; if (!p) return top;
     return Math.min(d, Math.max(1, Math.floor(top * p)) / p);
   }
   function canvas(w, h, c, p, clear) {

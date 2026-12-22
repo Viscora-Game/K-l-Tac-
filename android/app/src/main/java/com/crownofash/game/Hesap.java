@@ -18,7 +18,6 @@ import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
 import com.google.firebase.FirebaseApp;
 import com.google.firebase.auth.AuthCredential;
 import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.FirebaseAuthRecentLoginRequiredException;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.auth.GoogleAuthProvider;
 import java.io.IOException;
@@ -29,7 +28,6 @@ import java.net.URL;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.Scanner;
-import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import org.json.JSONException;
@@ -67,18 +65,8 @@ final class Hesap {
     });
   }
 
-  /** Önce buluttaki kayıt, sonra hesap silinir. Giriş eskiyse Google hesabı bir kez daha sorulur. */
-  void sil() {
-    calis("hesapSil", () -> {
-      kayitSil("");
-      try { Tasks.await(kim().delete()); } catch (ExecutionException e) {
-        if (!(e.getCause() instanceof FirebaseAuthRecentLoginRequiredException)) throw e;
-        googleSor("hesapSil", c -> { Tasks.await(kim().reauthenticate(c)); kayitSil(""); Tasks.await(kim().delete()); cevap.ver("hesapSil", true, "", ""); });
-        return;
-      }
-      cevap.ver("hesapSil", true, "", "");
-    });
-  }
+  /** Google hesabı her silmede yeniden sorulur: onaylanmadan ne kayıt ne hesap silinir. Sonra önce buluttaki kayıt, ardından hesap gider. */
+  void sil() { googleSor("hesapSil", c -> { Tasks.await(kim().reauthenticate(c)); kayitSil(""); Tasks.await(kim().delete()); cevap.ver("hesapSil", true, "", ""); }); }
 
   void oku() {
     calis("bulutOku", () -> {

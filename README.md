@@ -15,7 +15,7 @@ Kural ve denge testi: `node tests/run.js` (tek ırk için `node tests/run.js elf
 
 - 200 bölüm: 20 biyom, her birinde 10 bölüm ve sonda boss. Her bölgenin savaşı değiştiren bir özelliği var (buzda yavaş yürüyüş, lavda can kaybı, kum fırtınası, gelgit gibi).
 - Akış: harita, dizilim (sürükle-bırak), savaş, bölüm sonu, harita.
-- Ekip: 17 karakter. Bram baştan ekiptedir; diğerleri 2, 10, 15, 25, 35, 40, 50, 60, 70, 80, 90, 109, 129, 149 ve 169. bölümlerin sonunda katılır. Sahaya en fazla 6 kişi çıkar, yedekler tecrübenin %60'ını alır.
+- Ekip: 24 karakter. Bram baştan ekiptedir; diğerleri 2, 10, 15, 25, 35, 40, 50, 55, 60, 65, 70, 80, 85, 90, 109, 119, 129, 139, 149, 159, 169 ve 179. bölümlerin sonunda katılır. Sahaya en fazla 6 kişi çıkar. Yedekler tecrübe almaz; sahaya girince kadronun en iyi altısının sonuncusuna göre biraz geriden başlar (`js/core/bench.js`).
 - Büyük yetenek: savaşta her karakterin öfkesi dolar, alttaki portresine dokununca kullanılır. Yetenekler seviyeyle açılır: ilki 1, büyük yetenek 10, ikincisi 30. seviyede. "Oto" düğmesi 20. bölüm geçilince açılır; sonsuz nöbette o andan sonra hep açıktır.
 - Boss'lar 3 saniye hazırlanıp bütün ekibe vurur. O sırada vuran bir büyük yetenek hamleyi bozar ve boss'u sersemletir. Ayrıca yeri işaretler: süre dolmadan "Kaç!" düğmesine basılırsa ekip alandan çıkar. Canı azaldıkça güçlenerek yeni evrelere geçer.
 - Ekip ekranı: Sahada ve Yedek sekmelerinde karakter kartları durur. Karta dokununca karakterin sayfası açılır: Eşya, Gelişim, Yetenek, Özellik.
@@ -24,6 +24,7 @@ Kural ve denge testi: `node tests/run.js` (tek ırk için `node tests/run.js elf
 - Eşya birleştirme: aynı eşyadan üç tanesi bir üst nadirliğe döner. En üst nadirlik Efsanevi.
 - Çanta: "Sıradanları sat" işe yaramayan sıradan eşyaları toplu satar. Destansı ve Efsanevi satışı onay ister.
 - Güçlenme önerisi: bölüm ağır geliyorsa dizilimde ve yenilgide ekibi en çabuk güçlendirecek iş tek düğmeyle önerilir. Üst çubuktaki sayılara dokununca ne oldukları yazar.
+- Mağaza fiyatı, kamp ve nöbet geliri son geçilen bölümün temel altınına bakar (`base`, `js/data/stages.js`): boss geçilince sıçramaz.
 - Elmas ve mağaza: elmas boss'ların ve zorlu bölümlerin ilk geçişinden, nöbet rekorlarından ve günlük sandıktan gelir. Mağaza üç sekmedir: Sandıklar, Altın, Elmas; gerçek para yok. Sekiz sandık var (Android'de reklamlı Gezgin Sandığı ile dokuz); Silah ve Zırh sandıkları yalnız kendi yuvalarının eşyasını, Ejder Sandığı kesin bir Efsanevi verir. Kartta yalnız ad ve fiyat durur, içerik ve oranlar "i" penceresindedir. Günlük hediye her gece yarısı yenilenir.
 - Kayıt: cihazda kendiliğinden tutulur. Android uygulamasında kopyası oyuncunun kendi Google yedeğine girer ve yeniden kurulumda geri gelir. Tarayıcıda elle taşımak için Ayarlar > Diğer > Yedek dosyası.
 - Dil: Türkçe ve İngilizce. Cihazın dili Türkçeyse ya da saat dilimi Türkiye ise Türkçe, değilse İngilizce açılır. Ayarlar > Oyun'dan değiştirilir.

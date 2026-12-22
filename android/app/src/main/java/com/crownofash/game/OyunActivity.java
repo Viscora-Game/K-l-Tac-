@@ -100,6 +100,8 @@ public class OyunActivity extends Activity {
   }
 
   private class Istemci extends WebViewClient {
+    private boolean bozuk;
+    @Override public void onPageFinished(WebView v, String adres) { if (!bozuk && v == web) tekrar = 0; }
     // Oyunun dışına giden bağlantı tarayıcıda açılır; köprü yalnız oyunun sayfalarında kalır
     @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
       if (bizim(r.getUrl())) return false;
@@ -109,10 +111,11 @@ public class OyunActivity extends Activity {
     // İnternetsiz ilk yükleme, cihazdaki kopya hazır olmadan hataya düşebiliyor; ikincisi açılıyor. Bu yüzden önce iki kez sessizce yeniden denenir
     @Override public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
       if (!r.isForMainFrame() || v != web) return;
+      bozuk = true;
       if (tekrar >= 2) { hataGoster(); return; }
       tekrar++;
       v.setVisibility(View.INVISIBLE); // tarayıcının kendi hata sayfası görünmesin
-      v.postDelayed(() -> { if (v != web) return; WebView eski = web; ac(); eski.destroy(); }, 300);
+      v.postDelayed(() -> { if (v != web || isDestroyed()) return; WebView eski = web; ac(); eski.destroy(); }, 300);
     }
     // Bellek azalınca sistem sayfayı kapatabilir: oyun son kayıttan yeniden açılır
     @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {

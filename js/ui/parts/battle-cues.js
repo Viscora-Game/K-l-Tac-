@@ -16,7 +16,7 @@
     function update(real) {
       left = Math.max(0, left - real); if (!left) strip.hidden = true;
       const boss = G.ults.charging(b);
-      if (boss !== shown) { shown = boss; warn.hidden = !boss; if (boss) { name.textContent = boss.wrath.name; tip.textContent = T`Vuran bir büyük yetenek hazırlığı bozar`; } }
+      if (boss !== shown) { shown = boss; warn.hidden = !boss; if (boss) { name.textContent = boss.wrath.name; tip.textContent = b.units.some((u) => u.side === 'ally' && u.ult && !u.dead) ? T`Vuran bir büyük yetenek hazırlığı bozar` : T`Bütün ekibe vuracak, dayanın`; } }
       if (boss) fill.style.width = (1 - boss.charge / D.ultRules.wrath.time) * 100 + '%';
       flee.hidden = !b.zone || b.zone.dodged || b.auto;
       if (slow > 0) { slow -= real; return 0.3; } return 1;

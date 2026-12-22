@@ -7,7 +7,7 @@
     const s = S.get(), E = D.idle;
     if (!s.campAt || s.campAt > now) { s.campAt = now; S.save(); } // eski kayıt ya da geri alınmış saat: sayaç şimdi başlar
     const hours = Math.min(E.capHours, (now - s.campAt) / HOUR), guards = Math.min(E.maxGuards, S.reserves().length), boost = 1 + guards * E.guard;
-    const st = D.stages[s.cleared - 1], goldRate = st ? st.gold * E.goldPerHour * boost : 0, xpRate = st ? st.xp * E.xpPerHour * boost : 0, full = hours >= E.capHours;
+    const st = D.stages[s.cleared - 1], goldRate = st ? st.base.gold * E.goldPerHour * boost : 0, xpRate = st ? st.base.xp * E.xpPerHour * boost : 0, full = hours >= E.capHours;
     return { hours, full, guards, boost, fill: hours / E.capHours, goldRate: Math.round(goldRate), xpRate: Math.round(xpRate), gold: Math.floor(goldRate * hours), xp: Math.floor(xpRate * hours),
       items: st ? Math.floor(hours / E.itemHours) : 0, shards: st && full ? E.fullShards : 0, ready: !!st && hours >= E.minHours };
   }

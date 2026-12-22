@@ -16,7 +16,7 @@
       [...pips.children].forEach((p, k) => { p.className = k < i ? 'on' : k === i ? 'now' : ''; });
     }
     // İlk dokunuş çekimi kararma anına atlatır, ikincisi beklemeden geçer
-    function skip() { if (over) return; const end = list[i].sec - FADE; if (t < end) t = end; else shot(i + 1); }
+    function skip() { if (over || i < 0) return; const end = list[i].sec - FADE; if (t < end) t = end; else shot(i + 1); }
     const keys = (e) => { if (e.key === 'Escape') finish(); else if ((e.key === ' ' || e.key === 'Enter') && e.target.tagName !== 'BUTTON') skip(); else return false; return true; };
     function frame(dt) {
       if (!g || over || G.screenLock.blocked()) return;

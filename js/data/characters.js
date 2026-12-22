@@ -84,7 +84,7 @@
     xpGrace: [0.5, 0.03],  // karakter bölüm seviyesini 0,5 + %3 aşana kadar tam tecrübe alır
     xpSlow: 0.2, xpFloor: 0.05, // sonraki her seviye için kayıp ve en az pay
     xpBoost: 0.2, xpTop: 3,   // geride kalana seviye başına ek ve en çok pay
-    joinLag: [1, 0.1], // sahaya yeni çıkan, ekip ortalamasının en çok 1 + %10 seviye gerisinden başlar
+    joinLag: [1, 0.1], // sahaya yeni çıkan, kadronun ölçüsünün (js/core/bench.js) 1 + %10 seviye gerisinden başlar
     maxLevel: 100, maxStars: 5, starBonus: 0.2,
     xpNeed: (lvl) => 59 + 65 * (lvl - 1),
     trainCost: (lvl) => 28 + 88 * lvl,          // altınla bir seviye atlatma

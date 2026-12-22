@@ -6,7 +6,7 @@
   function plain(node) {
     return [...node.childNodes].map((n) => {
       if (n.nodeType !== 1) return n.textContent; const to = n.getAttribute('href') || '';
-      return n.textContent + (to.startsWith('https:') ? ` (${to.replace(/^https:\/\/(www\.)?/, '')})` : '');
+      return n.textContent + (/^(https:|[\w-]+\.html)/.test(to) ? ` (${new URL(to, location.href).href.replace(/^https?:\/\/(www\.)?/, '')})` : '');
     }).join('');
   }
   // Sayfada önce Türkçe metin, çizgiden sonra lang="en" kutusunda İngilizcesi durur

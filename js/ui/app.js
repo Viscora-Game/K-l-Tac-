@@ -26,11 +26,12 @@
   // Açık pencere: Esc onu kapatır (data-esc düğmesi ya da ekranın back'i), Tab içinde döner, diğer kısayollar bekler
   const dialog = () => [...main().querySelectorAll('[role=dialog], [role=alertdialog]')].filter((n) => n.offsetWidth).pop();
   function cycle(box, e) {
-    const list = [...box.querySelectorAll('button:not(:disabled)')].filter((n) => n.offsetWidth), i = list.indexOf(document.activeElement), end = e.shiftKey ? 0 : list.length - 1;
+    const list = [...box.querySelectorAll('button:not(:disabled), [tabindex="0"]')].filter((n) => n.offsetWidth), i = list.indexOf(document.activeElement), end = e.shiftKey ? 0 : list.length - 1;
     if (list.length && (i < 0 || i === end)) { e.preventDefault(); list[e.shiftKey ? list.length - 1 : 0].focus(); }
   }
   // Esc: geri, 1-4: menü. Ekranın kendi kısayolları (keys) önceliklidir
   function onKey(e) {
+    if (G.keypad.isOpen() && e.key === 'Escape') return G.keypad.close();
     if (G.coach.busy()) return G.screenLock.blocked() ? undefined : G.coach.key(e);
     if (!current || G.screenLock.blocked() || e.ctrlKey || e.metaKey || e.altKey) return;
     const box = dialog(); if (box && e.key === 'Tab') return cycle(box, e);
@@ -41,7 +42,7 @@
   }
   // Telefonun geri tuşu (back-key.js): false dönerse gidecek yer kalmamıştır, ana menüdeyiz
   function back() {
-    if (G.coach.busy() || G.screenLock.blocked() || !current) return true;
+    if (G.screenLock.blocked() || !current) return true; if (G.coach.busy()) { G.coach.back(); return true; }
     if (dialog() || current.back) { document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); return true; }
     if (name === 'title') return false;
     if (TABS.includes(name)) go(name === 'map' ? 'title' : 'map'); // ara sahne ve sonuç ekranında bekler

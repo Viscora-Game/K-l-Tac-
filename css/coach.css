@@ -1,6 +1,7 @@
 /* Öğretici balonu */
 .coach { position: absolute; inset: 0; z-index: 30; pointer-events: none; opacity: 0; } .coach.on { opacity: 1; transition: opacity .15s; }
 .coach > i { position: absolute; background: rgba(11, 8, 18, .72); pointer-events: auto; }
+.coach:not(.on) .tip { pointer-events: none; }
 .ring { position: absolute; pointer-events: none; box-shadow: 0 0 0 3px var(--gold), 0 0 0 6px #17121f; animation: beat .8s steps(4) infinite alternate; } @keyframes beat { to { box-shadow: 0 0 0 5px #fff0b8, 0 0 0 8px #17121f; } }
 .tip { position: absolute; width: min(340px, 60%); pointer-events: auto; display: grid; gap: 8px; line-height: 1.35; } .tip .mute { border: 0; border-image: none; background: none; color: var(--dim); font-size: .84rem; margin-left: auto; text-decoration: underline; }
 @media (max-height: 460px) { .tip { font-size: .9rem; padding: 2px 8px; gap: 4px; } }
