@@ -27,7 +27,7 @@
     if (q.unit === 'free') (s.shopAt = s.shopAt || {})[id] = now; else if (q.unit === 'ad') (s.adBox = s.adBox || {})[id] = { day: day(now, 0), n: taken(id, now) + 1 }; else s[q.unit] -= q.price;
     const res = { gold: 0, gems: o.gems || 0, items: [], shards: [] }, keys = Object.keys(D.items).filter((k) => !o.slots || o.slots.includes(D.items[k].slot)), lv = last().level;
     for (let i = 0; i < o.items; i++) res.items.push(S.addItem(keys[Math.floor(rng() * keys.length)], least(nameOf(o.odds, rng()), i ? null : o.sure), lv));
-    if (o.gold) { res.gold = goldOf(o.gold); s.gold += res.gold; }
+    if (o.gold) { const [lo, hi] = [].concat(o.gold, o.gold); res.gold = goldOf(lo + rng() * (hi - lo)); s.gold += res.gold; }
     if (o.shards) S.giveShards(o.shards[0] + Math.floor(rng() * (o.shards[1] - o.shards[0] + 1)), rng, res);
     s.gems += res.gems; S.save(); return res;
   }

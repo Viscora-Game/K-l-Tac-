@@ -4,10 +4,13 @@
   const KIND = { elite: T`Zorlu`, boss: T`Boss` };
 
   const prize = (icon, text) => h('span.prize', null, icon, text);
+  // Eşya: boss bölümünde adıyla ve resmiyle büyük ödül, diğerlerinde nadirliğinin renginde kapalı kese (ne çıktığı sonuç ekranında görülür)
+  const named = (base, rarity) => { const p = prize(P.icon({ base, rarity }, 30), D.items[base].name); p.style.color = D.rarities[rarity].color; return p; };
+  const sealed = (rarity) => { const icon = P.ui('sack', 30), p = prize(icon, T`${1} eşya`); icon.classList.add('icon'); icon.style.borderColor = D.rarities[rarity].color; p.title = D.rarities[rarity].name; return p; };
   function rewards(st, first) {
     const list = [prize(P.ui('xp', 24), G.lang.num(st.xp)), prize(P.ui('coin', 24), G.lang.num(Math.round(st.gold * (first ? 1 : D.repeatDrop.goldMult))))];
     if (first && D.gems[st.kind]) list.push(prize(P.ui('gem', 24), `${D.gems[st.kind]}`));
-    if (first && st.first.item) { const [base, rarity] = st.first.item; list.push(prize(P.icon({ base, rarity }, 30), D.items[base].name)); }
+    if (first && st.first.item) { const [base, rarity] = st.first.item; list.push(st.kind === 'boss' ? named(base, rarity) : sealed(rarity)); }
     if (first && st.first.shards) list.push(prize(P.ui('plus', 24), T`${st.first.shards} parça`));
     return list;
   }

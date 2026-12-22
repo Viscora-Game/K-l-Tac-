@@ -3,7 +3,7 @@
   const G = globalThis.G, D = G.data, { h } = G.ui, { num, clock } = G.lang, P = G.sprites;
 
   const bit = (icon, text) => h('li', null, P.ui(icon, 24), text);
-  const inside = (o) => h('ul.inside', null, o.items > 0 && bit('chest', T`${o.items} eşya`), o.shards && bit('plus', T`${o.shards.join('-')} karakter parçası`), o.gold && bit('coin', T`${num(G.shop.goldOf(o.gold))} altın`), o.gems && bit('gem', T`${o.gems} elmas`));
+  const inside = (o) => h('ul.inside', null, o.items > 0 && bit('chest', T`${o.items} eşya`), o.shards && bit('plus', T`${o.shards.join('-')} karakter parçası`), o.gold && bit('coin', T`${[].concat(o.gold).map((k) => num(G.shop.goldOf(k))).join('-')} altın`), o.gems && bit('gem', T`${o.gems} elmas`));
   // Oranlar eşya başınadır; kesin çıkan eşya ayrı yazılır
   function odds(o) {
     const keys = Object.keys(o.odds), sure = o.sure && D.rarities[o.sure], pct = (r) => Math.round(o.odds[r] * 100), color = (r) => D.rarities[r].color;

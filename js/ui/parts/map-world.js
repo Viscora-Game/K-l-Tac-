@@ -4,14 +4,14 @@
   const P = G.sprites, themes = D.biomes.map((b) => b.theme), total = D.stages.length;
   const NEAR = 0.6, BUDGET = 4, RUSH = 10; // NEAR: ekranın kaç biyom ötesi hazır tutulur, BUDGET: kare başına çizim süresi (ms), RUSH: ekranda boş yer varken
   const nodeArt = (kind, theme) => P.memo(`node:${kind}:${theme}`, () => P.toCanvas(G.uiArt.node(kind, G.env.THEMES[theme].accent)));
-  const nodeLook = (kind, theme, state) => (state === 'next' ? nodeArt(kind, theme) : P.memo(`node:${kind}:${theme}:${state}`, () => P.tone(nodeArt(kind, theme), state === 'far' ? 0.75 : 0.3, state === 'far' ? 0.6 : 0.72)));
+  const nodeLook = (st, state) => { const boss = st.kind === 'boss', art = () => (boss ? G.mapBoss(st) : nodeArt(st.kind, st.theme)); return state === 'next' ? art() : P.memo(`node:${boss ? st.name : st.kind + ':' + st.theme}:${state}`, () => P.tone(art(), state === 'far' ? 0.75 : 0.3, state === 'far' ? 0.6 : 0.72)); };
 
   // cleared: haritada görünen ilerleme (zafer animasyonu bitene kadar gerçeğin bir gerisinde kalabilir)
   G.mapWorld = function ({ cleared, onPick, onBiome }) {
     const still = calm(), land = h('div.land'), scroller = h('div.scroller', { tabindex: '-1' }, land), sky = h('canvas.sky', { 'aria-hidden': 'true' }), el = h('div.world', null, scroller, sky);
     const heroBox = h('canvas.walker', { 'aria-hidden': 'true' }), look = S.lookOf(S.get().chars.hero);
     let k = 1, H = MAP.h, nodes = [], chunks = [], buttons = [], near = [], jobs = new Map(), viewW = 0, viewH = 0, tick = 0, heroKey = '', hero = { x: 0, y: 0, walk: false, flip: false }, g = null, sg = null, unit = 1, clock = 0, stop = null, biome = -1, selected = -1, dead = false, mover = null, gone = null;
-    const locked = (bi) => bi * MAP.per > cleared, seat = (i) => ({ x: nodes[i].x - 6 - (14 * unit) / k, y: nodes[i].y + 9 });
+    const locked = (bi) => bi * MAP.per > cleared, seat = (i) => ({ x: nodes[i].x - (D.stages[i].kind === 'boss' ? 15 : 6) - (14 * unit) / k, y: nodes[i].y + 9 });
 
     function layer(cls, canvas, bi) { canvas.className = cls; Object.assign(canvas.style, { left: bi * MAP.w * k + 'px', width: MAP.w * k + 'px', height: H * k + 'px' }); land.prepend(canvas); return canvas; }
     const range = () => { const l = scroller.scrollLeft / k / MAP.w; return [l, l + viewW / k / MAP.w]; };
@@ -45,11 +45,12 @@
     const pathOf = (bi) => P.bake(MAP.w, H, (r) => M.mapPath(r, MAP.w, bi, nodes, cleared));
 
     function paintNode(i) {
-      const st = D.stages[i], b = buttons[i], done = i < cleared, next = i === cleared, art = nodeLook(st.kind, st.theme, done ? 'done' : next ? 'next' : 'far');
+      const st = D.stages[i], b = buttons[i], done = i < cleared, next = i === cleared;
       b.className = 'node ' + st.kind + (done ? ' done' : next ? ' next' : ' far') + (i === selected ? ' sel' : '');
       b.hidden = locked(Math.floor(i / MAP.per));
       b.setAttribute('aria-label', T`Bölüm ${i + 1}, ${st.name}: ${done ? T`geçildi` : next ? T`sıradaki` : T`kilitli`}`);
-      b.replaceChildren(P.copy(art, art.width * k, 'px'));
+      if (b.hidden) return; // sisin altındaki durak çizilmez, açılınca yeniden boyanır
+      const art = nodeLook(st, done ? 'done' : next ? 'next' : 'far'); b.replaceChildren(P.copy(art, (st.kind === 'boss' ? G.mapBoss.SIZE : art.width) * k, 'px'));
       if (done) b.append(P.copy(P.memo('cross', () => P.toCanvas(G.uiArt.cross())), 22 * k, 'px cross'));
     }
     function build() {
