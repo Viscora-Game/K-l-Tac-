@@ -1,6 +1,6 @@
 // run.js tarafından çağrılır: boss alanı ve evreleri, bölge olayları, tecrübe payı, mağaza ve sonsuz nöbet kuralları.
 module.exports = ({ data: D, state: S, battle: B, bosses: Q, shop: M, endless: E, events: V }, assert) => {
-  const team = () => { S.reset(); S.createHero('T', 'human', 'warrior'); ['ilyra', 'edda'].forEach(S.recruit); };
+  const team = () => { S.reset(); S.createHero('T', 'human', 'warrior'); ['ilyra', 'edda'].forEach(S.recruit); Object.values(S.get().chars).forEach((c) => { c.level = 10; }); }; // 10: büyük yetenekler açık
   const make = (i, auto, times = 40) => { const b = B.create(D.stages[i], 5, auto); b.units.forEach((u) => { u.hp = u.maxHp *= times; }); return b; };
   const until = (b, f) => { for (let i = 0; i < 9000 && !f(b); i++) B.step(b); assert(f(b)); };
   const had = (type) => (b) => b.events.some((e) => e.type === type), big = (b) => b.units.find((u) => u.boss);
@@ -27,14 +27,23 @@ module.exports = ({ data: D, state: S, battle: B, bosses: Q, shop: M, endless: E
   }
 
   // --- Bölge olayları ---
-  assert(!B.create(D.stages[0], 1).event, 'ilk bölgelerde olay yok');
+  assert(D.biomes.every((x) => D.events[x.theme]), 'her bölgenin bir özelliği var');
   for (const id in D.events) {
-    const i = D.stages.findIndex((s) => s.theme === id); assert(i >= 100, id); const b = make(i, true, 400); until(b, had('event'));
+    const i = D.stages.findIndex((s) => s.theme === id); const b = make(i, true, 400); until(b, had('event'));
     const e = b.events.find((x) => x.type === 'event'); assert.equal(e.name, D.events[id].name); 
     const c = make(i, true), live = c.units; live.forEach((u) => { u.hp = 1; }); c.event.left = 0; V.tick(c, B.DT); assert(live.every((u) => u.hp >= 1 && !u.dead), 'olay kimseyi öldürmez');
   }
 
   { const on = (id) => { const b = make(D.stages.findIndex((s) => s.theme === id), true), fire = () => { b.event.left = 0; V.tick(b, B.DT); }; return { b, fire, us: b.units.filter((u) => u.side === 'ally') }; };
+    { const { b, us } = on('ice'); b.units = [us[0], b.units.find((u) => u.side === 'enemy')]; const u = us[0]; u.style = 'melee'; u.range = 1; u.skills = []; u.x = 0; u.moveLeft = 0; b.units[1].x = 7; b.units[1].stun = 99; const was = u.x; B.step(b); assert(u.x > was && Math.abs(u.moveLeft - 0.8) < 1e-9, 'buzda adım iki kat sürer'); assert(V.pace(b, u) < 1); }
+    { const { b, us } = on('forest'), t = b.units.find((u) => u.side === 'enemy'); us[0].style = 'ranged'; assert.equal(V.force(b, us[0]), D.events.forest.cover); us[0].style = 'melee'; assert.equal(V.force(b, us[0]), 1); assert(t); }
+    { const { b, us } = on('ash'); assert.equal(V.force(b, us[0]), 1); us[0].hp = 1; assert.equal(V.force(b, us[0]), D.events.ash.last[1], 'canı azalan sert vurur'); }
+    { const { b, us } = on('swamp'), u = us[0]; u.maxHp = 1000; u.hp = 1; B.rules.mend(b, u, u, 100); assert.equal(u.hp, 71, 'şifa %30 az'); B.rules.mend(b, null, u, 100); assert.equal(u.hp, 171, 'dinlenme eksilmez'); }
+    { const { b } = on('crypt'), f = b.units.filter((u) => u.side === 'enemy'); for (const x of f.slice(0, 2)) { x.hp = 1; B.rules.hurt(b, b.units[0], x, 1e6); } assert(f.slice(2).every((u) => u.buffs.filter((k) => k.spirit).length === 1), 'ruh gücü üst üste binmez'); }
+    { const { b, fire } = on('desert'); fire(); assert(b.units.every((u) => Math.abs(V.pace(b, u) - 0.7) < 1e-9)); }
+    { const { b, fire } = on('fungal'); fire(); for (const k of ['ally', 'enemy']) assert.equal(b.units.filter((u) => u.side === k && u.stun > 1).length, b.units.some((u) => u.side === k && !u.noStun) ? 1 : 0); }
+    { const { b, us } = on('void'), u = us[0]; u.energy = 0; G.ults.gain(u, 10); assert(Math.abs(u.energy - 13) < 1e-9); }
+    { const { b, fire } = on('volcano'), u = b.units[0]; fire(); fire(); const e = b.events.filter((x) => x.type === 'event'); assert(e[0].name && !e[1].name, 'adı bir kez yazar'); assert(u.hp < u.maxHp); }
     { const { b, fire, us } = on('sunken'); us[0].hp = Math.round(us[0].maxHp / 2); const was = b.units.map((u) => u.hp); fire(); b.units.forEach((u, i) => assert(i === b.units.indexOf(us[0]) ? u.hp < was[i] : u.hp === was[i], 'yalnız canı eksik olan boğulur')); }
     { const { b, fire, us } = on('vault'); fire(); const top = us.reduce((a, u) => (u.atk > a.atk ? u : a)); assert(top.stun > 1 && top.shield > 0 && us.filter((u) => u.shield).length === 1 && !b.units.some((u) => u.noStun && u.stun), 'en sert vuran altına dönüşür'); }
     { const { b, fire } = on('throne'), e = D.events.throne; for (let i = 0; i < 20; i++) { b.units.forEach((u) => { u.hp = u.maxHp; }); fire(); } assert(Math.abs(b.event.share - e.max) < 1e-9 && e.share === 0.02, 'yağmur üst sınırda durur, veri değişmez'); } }

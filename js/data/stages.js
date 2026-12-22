@@ -7,20 +7,23 @@
   const STORY = {
     0:  { enemies: [['goblin', 0, 1], ['goblin', 0, 2]], first: { item: ['sword', 'common'], shards: 3 } },
     1:  { enemies: [['goblin', 0, 1], ['gobArcher', 2, 2]], first: { item: ['bow', 'common'], shards: 3 }, outro: 'ilyraJoins', recruit: 'ilyra' },
+    4:  { outro: 'girlSeen' }, 44: { outro: 'campStories' }, 74: { outro: 'nightVisit' }, 94: { outro: 'eveForge' }, 114: { outro: 'roseGirl' }, 134: { outro: 'marenName' }, 154: { outro: 'mirrorGirl' }, 174: { outro: 'gateWhy' }, 194: { outro: 'lastCamp' },
     9:  { intro: 'ogreIntro', outro: 'eddaJoins', recruit: 'edda' },
-    19: { intro: 'broodIntro' },
+    19: { intro: 'broodIntro', outro: 'broodEnd' },
     171: { enemies: [['sunScorpion', 0, 0], ['sunGuard', 0, 1], ['sunScorpion', 0, 2], ['sunGuard', 0, 3], ['sunPriest', 1, 2], ['sunPriest', 2, 0]] },
     14: { outro: 'naelaJoins', recruit: 'naela' },
     24: { outro: 'gorrakJoins', recruit: 'gorrak' },
-    29: { intro: 'bogIntro' },
+    29: { intro: 'bogIntro', outro: 'bogEnd' },
     34: { outro: 'urgaJoins', recruit: 'urga' },
     39: { intro: 'bossIntro', outro: 'vesperJoins', recruit: 'vesper' },
     49: { intro: 'sandIntro', outro: 'zahirJoins', recruit: 'zahir' }, 59: { intro: 'frostIntro', outro: 'sigrunJoins', recruit: 'sigrun' },
     69: { intro: 'sporeIntro', outro: 'mirelJoins', recruit: 'mirel' }, 79: { intro: 'fireIntro', outro: 'kardukJoins', recruit: 'karduk' }, 89: { intro: 'voidIntro', outro: 'iraJoins', recruit: 'ira' },
     99: { intro: 'smithIntro', outro: 'ending' },
     108: { outro: 'torgrimJoins', recruit: 'torgrim' }, 128: { outro: 'selinJoins', recruit: 'selin' }, 148: { outro: 'noxJoins', recruit: 'nox' }, 168: { outro: 'lioraJoins', recruit: 'liora' },
-    109: { intro: 'tideIntro' }, 119: { intro: 'roseIntro' }, 129: { intro: 'clockIntro' }, 139: { intro: 'stormIntro' }, 149: { intro: 'hydraIntro' },
-    159: { intro: 'mirrorIntro' }, 169: { intro: 'batIntro' }, 179: { intro: 'sunIntro' }, 189: { intro: 'mimicIntro' }, 199: { intro: 'ashIntro', outro: 'ashEnding' },
+    54: { outro: 'borraJoins', recruit: 'borra' }, 64: { outro: 'pipaJoins', recruit: 'pipa' }, 84: { outro: 'azraJoins', recruit: 'azra' }, 118: { outro: 'tilyaJoins', recruit: 'tilya' },
+    138: { outro: 'korvanJoins', recruit: 'korvan' }, 158: { outro: 'ulfaJoins', recruit: 'ulfa' }, 178: { outro: 'cemreJoins', recruit: 'cemre' },
+    109: { intro: 'tideIntro', outro: 'tideEnd' }, 119: { intro: 'roseIntro', outro: 'roseEnd' }, 129: { intro: 'clockIntro', outro: 'clockEnd' }, 139: { intro: 'stormIntro', outro: 'stormEnd' }, 149: { intro: 'hydraIntro', outro: 'hydraEnd' },
+    159: { intro: 'mirrorIntro', outro: 'mirrorEnd' }, 169: { intro: 'batIntro', outro: 'batEnd' }, 179: { intro: 'sunIntro', outro: 'sunEnd' }, 189: { intro: 'mimicIntro', outro: 'mimicEnd' }, 199: { intro: 'ashIntro', outro: 'ashEnding' },
   };
 
   // Tohumlu üretim: aynı bölüm her zaman aynı düşmanları ve ödülü verir
@@ -38,13 +41,13 @@
     for (let n = 0; n < backs; n++) add(choose(b.back, i, 20 + n), 1 + (n % 2), (first + n * 2 + (n > 1 ? 1 : 0)) % 4);
     return out;
   }
-  const LOOT = ['helmM', 'axe', 'armorH', 'mace', 'helmH', 'amulet', 'staff', 'armorM', 'dagger', 'ring', 'bow', 'helmL', 'sword', 'armorL'];
+  const LOOT = ['helmM', 'axe', 'armorH', 'mace', 'spear', 'helmH', 'amulet', 'staff', 'lute', 'armorM', 'dagger', 'ring', 'bow', 'helmL', 'sword', 'armorL'];
   const lootOf = (i) => { const base = LOOT[i % LOOT.length]; return base === 'amulet' && Math.floor(i / LOOT.length) % 2 ? 'brooch' : base; }; // muska ile nişan sırayla gelir
   function makeStage(b, bi, k) {
     const i = bi * D.perBiome + k, kind = k === D.perBiome - 1 ? 'boss' : k === 4 ? 'elite' : 'normal', level = D.stageLevel(i) + (kind === 'elite' ? 1 : 0);
     const rarity = kind === 'boss' ? 'epic' : kind === 'elite' || rnd(i, 5) < 0.3 ? 'fine' : 'common', bonus = kind === 'boss' ? 2.2 : kind === 'elite' ? 1.5 : 1;
     return { name: b.names[k], kind, biome: bi, theme: b.theme, level, gold: Math.round((47 + level * 23.5) * bonus), xp: Math.round((32 + 34 * (level - 1)) * bonus),
-      enemies: formation(b, i, kind), first: { item: [lootOf(i), rarity], shards: Math.round((kind === 'boss' ? 12 : kind === 'elite' ? 5 : 3) * (bi < 4 ? 1 : 1.6)) }, ...STORY[i] };
+      enemies: formation(b, i, kind), first: { item: [lootOf(i), rarity], shards: Math.round((kind === 'boss' ? 12 : kind === 'elite' ? 5 : 3) * (bi < 4 ? 1 : 1.6)) }, ...(bi && !k ? { intro: 'arrive' + bi } : {}), ...STORY[i] };
   }
   D.stages = D.biomes.flatMap((b, bi) => b.names.map((_, k) => makeStage(b, bi, k)));
 

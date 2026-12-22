@@ -22,9 +22,9 @@
       h('div.acts', null, h('span.power', { title: T`Güç` }, G.sprites.ui('power', 24), h('b', null, G.lang.num(S.power(c)))), field),
       statList(c));
     function fit() {
-      W = box.clientWidth; H = box.clientHeight; if (!W || !H) return; p = Math.max(1, Math.floor(Math.min(H / 58, W / 50))); g = F.canvas(W, H, canvas);
+      W = box.clientWidth; H = box.clientHeight; if (!W || !H) return; const d = window.devicePixelRatio || 1; p = Math.max(1, Math.floor(Math.min(H / 52, W / 50) * d) / d); /* karakter sahneyi doldurur, çizim pikseli ekran pikseline oturur */ g = F.canvas(W, H, canvas);
       const w = Math.ceil(W / p), hh = Math.ceil(H / p), f = Math.round(hh * 0.74);
-      back = G.sprites.make(w, hh, (r, x) => { x.drawImage(G.sprites.bake(w, f, (b) => G.env.backdrop(b, w, f, theme)), 0, 0); for (let i = 0; i * 26 < w; i++) G.env.tile(r, i * 26, f, 26, hh - f, theme, i, 0, null); });
+      back = G.sprites.make(w, hh, (r, x) => { x.drawImage(G.sprites.bake(w, f, (b) => G.env.backdrop(b, w, f, theme)), 0, 0); for (let i = 0; i * 26 < w; i++) G.env.tile(r, i * 26, f, 26, hh - f, theme, i, 0, null); G.env.veil(r, x, w, f, theme); G.env.settle(r, x, w, hh, f, theme); });
     }
     function frame(dt) {
       if (!g) return; if (!still) clock += dt; hit = Math.max(0, hit - dt); G.fx.backdrop(g, back, p, { H: Math.round(back.height * 0.74), theme, time: clock });

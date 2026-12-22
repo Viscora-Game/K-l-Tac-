@@ -11,14 +11,6 @@
       const d = devicePixelRatio || 1; p = Math.max(1, Math.round((H / 190) * d) / d); g = G.field.canvas(W, H, canvas, p);
       const w = Math.ceil(W / p), hh = Math.ceil(H / p); back = G.sprites.bake(w, hh, (r) => G.env.backdrop(r, w, hh, 'title'));
     }
-    function fire(x, y) {
-      const beat = Math.floor(clock * 9), box = (dx, dy, w, hh, c) => { g.fillStyle = c; g.fillRect(Math.round(x + dx * p), Math.round(y + dy * p), w * p, hh * p); };
-      box(-9, -2, 18, 3, '#3a2622'); box(-7, -4, 14, 2, '#5c3a2a'); box(-10, 0, 3, 2, '#7a7084'); box(8, 0, 3, 2, '#7a7084');
-      for (let i = 0; i < 7; i++) {
-        const hh = Math.round(Math.max(3, (7 - Math.abs(i - 3) * 2) * 1.6 + ((beat * (i + 3)) % 4))), a = Math.round(hh * 0.65), b = Math.round(hh * 0.32), dx = i * 2 - 7;
-        box(dx, -4 - hh, 2, hh, '#e2562a'); box(dx, -4 - a, 2, a, '#ff9a3a'); if (i > 1 && i < 5) box(dx, -4 - b, 2, b, '#ffe08c');
-      }
-    }
     function glow(g, x, y, r) { const c = g.createRadialGradient(x, y, 0, x, y, r); c.addColorStop(0, 'rgba(255,150,70,.44)'); c.addColorStop(1, 'rgba(255,120,50,0)'); g.fillStyle = c; g.fillRect(0, 0, back.width, back.height); }
     function frame(dt) {
       if (!W) return; if (!still) clock += dt;
@@ -26,7 +18,7 @@
       G.fx.backdrop(g, back, p, { H: back.height, theme: 'title', time: clock, light: (s) => glow(s, x / p, y / p - 8, 48 * 2.1) });
       party.map((look, i) => ({ look, i, x: x + SEATS[i] * z, y: y + (i > 3 ? -15 : i > 1 ? -3 : 2) * p })).sort((a, b) => a.y - b.y)
         .forEach((a) => { G.field.shadow(g, a.x, a.y, z); G.sprites.draw(g, a.look, a.x, a.y, z, { flip: SEATS[a.i] > 0, frame: Math.floor(clock * 1.7 + a.i * 0.6) }); });
-      fire(x, y);
+      G.fx.fire(g, x, y, p, clock);
       if (still) return;
       if (Math.random() < dt * 14) fx.burst(x, y - 12 * p, { n: 1, up: true, colors: ['#ffb35c'], speed: 46, grav: -20, life: 1.6, size: 1 });
       G.fx.ambient(g, W, H, p, 'ash', clock); fx.draw(g, dt, W);

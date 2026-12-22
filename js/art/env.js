@@ -8,12 +8,17 @@
   // Biyom çizimi üç parça: scene (uzak plan), live (hareketli, isteğe bağlı), front (ön silüet, isteğe bağlı)
   function far(r, W, H, theme) { const b = art(theme); G.shapes.skyFill(r, W, H, b.theme.sky); b.scene(r, W, H, b.theme); }
   function backdrop(r, W, H, theme) { const b = art(theme); far(r, W, H, theme); if (b.front) b.front(r, W, H, b.theme); }
+  // Baş hizasındaki pus: arka sıradaki karakterler kalabalık ufka karışmaz. g: r'nin çizdiği tuval
+  function veil(r, g, W, H, theme) {
+    const t = art(theme).theme; if (theme === 'title' || !t.mid) return; const band = Math.round(H * 0.46), c = mix(t.mid, t.sky[Math.min(3, t.sky.length - 1)], 0.35);
+    for (let y = 0; y < band; y += 2) { g.globalAlpha = 0.46 * (y / band) ** 1.3; r(0, H - band + y, W, Math.min(2, band - y), c); } g.globalAlpha = 1;
+  }
 
   function tile(r, X, Y, w, h, theme, cx, cy, zone) {
     const t = THEMES[theme], tint = zone === 'ally' ? '#3fae9c' : zone === 'enemy' ? '#c04452' : null, [a, b, grout] = t.floor;
-    const base = tint ? mix((cx + cy) % 2 ? a : b, tint, 0.17) : dark((cx + cy) % 2 ? a : b, 0.1), hi = light(base, 0.2), lo = dark(base, 0.22), s = cx * 9 + cy * 31;
-    r(X, Y, w, h, dark(grout, theme === 'volcano' || theme === 'void' ? 0 : 0.15)); r(X + 1, Y + 1, w - 2, h - 2, base);
-    r(X + 1, Y + 1, w - 2, 1, hi); r(X + 1, Y + 1, 1, h - 3, hi); r(X + 1, Y + h - 3, w - 2, 2, lo); r(X + w - 2, Y + 1, 1, h - 2, lo);
+    const base = tint ? mix((cx + cy) % 2 ? a : b, tint, 0.12) : dark((cx + cy) % 2 ? a : b, 0.05), hi = light(base, 0.1), lo = dark(base, 0.14), s = cx * 9 + cy * 31;
+    const glow = theme === 'volcano' || theme === 'void'; r(X, Y, w, h, glow ? grout : mix(grout, base, 0.42)); r(X + 1, Y + 1, w - 2, h - 2, base);
+    r(X + 1, Y + 1, w - 2, 1, hi); r(X + 1, Y + 1, 1, h - 3, hi); r(X + 1, Y + h - 2, w - 2, 1, lo);
     const P = (n, f) => { for (let i = 0; i < n; i++) f(X + 3 + Math.floor(hash(s, i) * (w - 9)), Y + 3 + Math.floor(hash(s + 5, i) * (h - 9)), hash(s + 9, i)); };
     P(Math.round(w * h / 90), (x, y, q) => r(x, y, 1 + (q > 0.5), 1, q > 0.5 ? lo : hi));
     const d = t.detail;
@@ -28,5 +33,14 @@
     if (d === 'lava' && hash(s) > 0.45) { let x = X + 3 + Math.floor(hash(s, 7) * w * 0.4), y = Y + 3; for (let i = 0; i < h * 0.7 - 2; i++) { r(x, y + i, 2, 1, '#ff7a2a'); if (i % 3 === 0) r(x, y + i, 1, 1, '#ffd34d'); if (hash(s, i + 20) > 0.4) x += 1; } }
     if (d === 'rune' && hash(s) > 0.6) { const x = X + (w >> 1), y = Y + (h >> 1), c = mix(t.accent, base, 0.45); r(x - 4, y - 3, 8, 1, c); r(x - 4, y + 3, 8, 1, c); r(x - 5, y - 2, 1, 5, c); r(x + 4, y - 2, 1, 5, c); r(x - 1, y - 1, 2, 3, c); }
   }
-  G.env = { THEMES, art, far, backdrop, tile, hash };
+  // Zemin ile ufku birleştirir: ufuk çizgisinde düzensiz geçiş, arkadan öne koyulaşan ışık
+  function settle(r, g, W, H, h0, theme) {
+    const t = THEMES[theme], a = (v) => { g.globalAlpha = v; };
+    for (let x = 0; x < W; x += 2) { const k = 1 + Math.round(hash(x, 41) * 2.4 + hash(x >> 3, 42) * 3); r(x, h0, 2, k, t.near); if (hash(x, 43) > 0.6) { a(0.5); r(x, h0 + k, 2, 1, t.near); a(1); } }
+    const deep = H - h0, haze = t.sky[t.sky.length - 1];
+    for (let y = 0; y < deep; y += 3) { const q = y / deep; a(q < 0.4 ? 0.13 * (1 - q / 0.4) : 0.2 * ((q - 0.4) / 0.6)); r(0, h0 + y, W, 3, q < 0.4 ? haze : t.near); }
+    const side = Math.round(W * 0.14); for (let x = 0; x < side; x += 3) { a(0.2 * (1 - x / side) ** 1.5); r(x, h0, 3, deep, t.near); r(W - x - 3, h0, 3, deep, t.near); }
+    a(1);
+  }
+  G.env = { settle, veil, THEMES, art, far, backdrop, tile, hash };
 })();

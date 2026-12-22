@@ -17,7 +17,7 @@
     function paint() {
       fill(el, preview(), h('div.choices', null,
         h('h2', null, T`Irkını seç`), h('div.picks', null, Object.keys(D.races).map((id) => card('r-' + id, race === id, () => { race = id; if (!S.isClassAllowed(id, cls)) cls = D.races[id].classes[0]; paint(); }, { race: id, cls: D.races[id].classes[0] }, D.races[id]))),
-        h('p.dim', null, D.races[race].desc),
+        h('p.dim', null, D.races[race].desc, ' ', D.origins[D.races[race].origin].desc),
         h('h2', null, T`Sınıfını seç`), h('div.picks', null, D.races[race].classes.map((id) => card('c-' + id, cls === id, () => { cls = id; paint(); }, { race, cls: id, alt: true }, D.classes[id]))),
         h('p.dim', null, T`${D.classes[cls].desc} Yetenekler: ${D.classes[cls].skills.map((k) => D.skills[k].name).join(', ')}.`),
         h('div.row.name-row', null, h('label', { for: 'hero-name' }, T`Adı`), G.keypad.attach(h('input', { id: 'hero-name', maxlength: 14, value: name, placeholder: T`Yolcu`, autocomplete: 'off', oninput: (e) => { name = e.target.value; }, onkeydown: (e) => { if (e.key === 'Enter' && !e.isComposing && !e.repeat) start(); } })),

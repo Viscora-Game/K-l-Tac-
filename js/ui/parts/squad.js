@@ -1,4 +1,4 @@
-// Kadro: soldaki karakter şeridi (sahadakiler üstte, yedekler altta) ve "kimin yerine" seçimi.
+// Kadro: karakter kartı, sahaya alma düğmesi ve "kimin yerine" seçimi.
 (function () {
   const G = globalThis.G, D = G.data, S = G.state, { h } = G.ui;
   const inField = () => S.get().order.filter((id) => S.get().team[id]), full = () => inField().length >= D.board.maxTeam;
@@ -6,14 +6,13 @@
 
   G.squad = {
     order: () => [...inField(), ...S.reserves()],
-    strip(sel, pick) {
-      const s = S.get(), rest = S.reserves();
-      const card = (id) => {
-        const c = s.chars[id];
-        return h('button.card', { 'data-k': 'c-' + id, 'aria-pressed': String(id === sel), onclick: () => pick(id) }, face(c, 48),
-          h('span', null, h('b', null, c.name), h('small', null, T`Sv ${c.level}`)), S.hasUpgrade(id) && h('i.dot', { role: 'img', 'aria-label': T`Geliştirme hazır` }));
-      };
-      return [h('h3', null, T`Sahada ${inField().length}/${D.board.maxTeam}`), ...inField().map(card), ...(rest.length ? [h('h3', null, T`Yedek`), ...rest.map(card)] : [])];
+    field: inField,
+    // Kadro kartı: resim, ad, ırk ve sınıf, yıldız, seviye, güç
+    card(id, open) {
+      const c = S.get().chars[id];
+      return h('button.member.panel', { 'data-k': 'c-' + id, onclick: open }, h('span.pose', null, face(c, 96)),
+        h('span.about', null, h('b', null, c.name), h('small', null, `${D.races[c.race].name} ${D.classes[c.cls].name}`), G.heroPanel.stars(c), h('span.nums', null, h('span', null, T`Sv ${c.level}`), h('span.pow', { title: T`Güç` }, G.sprites.ui('power', 20), G.lang.num(S.power(c))))),
+        S.hasUpgrade(id) && h('i.dot', { role: 'img', 'aria-label': T`Geliştirme hazır` }));
     },
     // Sahaya alma ya da yedeğe çekme düğmesi. ask: takım doluyken yer açacak kişi sorulur
     button(id, ask, done) {

@@ -5,7 +5,7 @@
   // Eşya ikonları: key = D.items anahtarı
   function item(key) {
     const S = pad(24), P = S.put;
-    const diag = { sword: [6, 18], axe: [7.5, 16.5], mace: [6, 18], staff: [7.6, 16.4], dagger: [7.5, 16.5] }[key];
+    const diag = { sword: [6, 18], axe: [7.5, 16.5], mace: [6, 18], staff: [7.6, 16.4], dagger: [7.5, 16.5], spear: [8.4, 15.6], lute: [13.4, 10.6] }[key];
     if (diag) weapon(S, key, ...diag, -45, { long: 0.9, tail: 7 });
     if (key === 'bow') weapon(S, 'bow', 13, 11, -45, { size: 0.8 });
     if (key === 'helmL') { P(S.or(S.el(12, 12, 7.6, 7.6), S.poly([[4.4, 12], [19.6, 12], [21, 21], [15, 19], [9, 19], [3, 21]])), '#b79bd8'); P(S.el(13, 14.4, 4.4, 5), '#3b2b52', { flat: true }); P(S.seg(6, 9, 18, 9, 1.8), GOLD); }

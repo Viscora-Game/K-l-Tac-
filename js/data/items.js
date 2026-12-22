@@ -3,7 +3,7 @@
   const D = globalThis.G.data;
   D.slots = { weapon: 'Silah', helmet: 'Miğfer', armor: 'Zırh', accessory: 'Aksesuar' };
   D.weights = { light: { name: 'Hafif', rank: 1 }, medium: { name: 'Orta', rank: 2 }, heavy: { name: 'Ağır', rank: 3 } };
-  D.weaponTypes = { sword: 'Kılıç', axe: 'Balta', mace: 'Gürz', bow: 'Yay', staff: 'Asa', dagger: 'Hançer' };
+  D.weaponTypes = { sword: 'Kılıç', axe: 'Balta', mace: 'Gürz', bow: 'Yay', staff: 'Asa', dagger: 'Hançer', spear: 'Mızrak', lute: 'Çalgı' };
   D.rarities = {
     common: { name: 'Sıradan', mult: 1,    color: '#aeb6c2' },
     fine:   { name: 'Seçkin',  mult: 1.4,  color: '#63b7e6' },
@@ -20,6 +20,8 @@
     bow:    { name: 'Avcı Yayı',       slot: 'weapon', type: 'bow',    stats: { atk: 6 } },
     staff:  { name: 'Köz Asası',       slot: 'weapon', type: 'staff',  stats: { atk: 6 } },
     dagger: { name: 'Gece Hançeri',    slot: 'weapon', type: 'dagger', stats: { atk: 5, crit: 0.04 } },
+    spear:  { name: 'Sur Mızrağı',     slot: 'weapon', type: 'spear',  stats: { atk: 6, def: 1 } },
+    lute:   { name: 'Yolcu Udu',       slot: 'weapon', type: 'lute',   stats: { atk: 5, hp: 12 } },
     helmL:  { name: 'Keten Başlık',    slot: 'helmet', weight: 'light',  stats: { hp: 14, def: 1 } },
     helmM:  { name: 'Deri Miğfer',     slot: 'helmet', weight: 'medium', stats: { hp: 18, def: 3 } },
     helmH:  { name: 'Çelik Miğfer',    slot: 'helmet', weight: 'heavy',  stats: { hp: 22, def: 6 } },

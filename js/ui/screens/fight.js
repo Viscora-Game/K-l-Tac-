@@ -11,7 +11,7 @@
     function finish() {
       if (done) return; done = true;
       const units = b.units.filter((u) => u.charId).map((u) => ({ id: u.charId, dealt: Math.round(u.dealt), healed: Math.round(u.healed), alive: !u.dead }));
-      G.track('level_end', { level: index + 1, success: b.win ? 1 : 0, first_time: index === S.get().cleared ? 1 : 0, team_power: S.teamPower(), seconds: Math.round(b.time) });
+      G.track('level_end', { level: index + 1, success: b.win ? 1 : 0, first_time: index === S.get().cleared ? 1 : 0, team_power: S.teamPower(st.theme), seconds: Math.round(b.time) });
       go('result', { index, res: S.finishStage(index, b.win), units, time: b.time, timeout: b.timeout });
     }
     function frame(real) {

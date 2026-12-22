@@ -6,6 +6,9 @@ module.exports = ({ data: D, state: S, battle: B, ults: U, idle: I }, assert) =>
   for (const c of Object.values(D.classes)) assert(D.ults[c.ult], c.name);
   for (const st of D.stages.filter((x) => x.kind === 'boss')) assert(st.enemies.some(([id]) => D.wraths[id]), st.name + ' boss hamlesi');
   S.reset(); S.createHero('T', 'human', 'warrior'); ['ilyra', 'edda'].forEach(S.recruit);
+  { const c = S.get().chars.hero, open = () => { const u = B.create(D.stages[0], 1).units.find((x) => x.charId === 'hero'); return [u.skills.length, !!u.ult].join(); };
+    for (const [lv, want] of [[1, '1,false'], [9, '1,false'], [10, '1,true'], [29, '1,true'], [30, '2,true']]) { c.level = lv; assert.equal(open(), want, lv + '. seviyede açık yetenekler'); }
+    assert.deepEqual(S.learns(c).map((k) => k.unlock), [1, 10, 30]); Object.values(S.get().chars).forEach((x) => { x.level = 10; }); }
   const boss = (auto) => { const b = B.create(D.stages[9], 5, auto); b.units.forEach((u) => { u.hp = u.maxHp *= 40; }); return b; };
   const until = (b, f) => { for (let i = 0; i < 9000 && !f(b); i++) B.step(b); assert(f(b)); };
   const hero = (b) => b.units.find((u) => u.charId === 'hero'), big = (b) => b.units.find((u) => u.wrath);

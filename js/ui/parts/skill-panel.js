@@ -1,9 +1,12 @@
-// Yetenek sekmesi: üstte büyük yetenek, altında kendiliğinden kullanılanlar.
+// Yetenek sayfası: karakterin aktif yetenekleri, açılma sırasıyla yan yana kartlarda. Pasifler: traits-panel.js
 (function () {
-  const G = globalThis.G, D = G.data, S = G.state, { h } = G.ui;
-  const card = (id, k, tag, cls = '') => h('li.skill-card' + cls, null, h('span.skill-art', null, G.sprites.ui('skill-' + id, 40), cls === '.off' && G.sprites.ui('lock', 24)), h('div', null, h('b', null, k.name), h('p', null, k.desc)), h('small', null, tag));
-  G.skillPanel = function (c) {
-    const ult = D.classes[c.cls].ult;
-    return h('ul.skills', null, card(ult, D.ults[ult], T`Büyük yetenek`, '.big-skill'), S.skillsOf(c).map((k) => card(k.id, k, k.known ? T`Her ${k.cd} sn` : T`Seviye ${k.unlock}`, k.known ? '' : '.off')));
-  };
+  const G = globalThis.G, S = G.state, { h } = G.ui;
+  const HEALS = ['heal', 'healAll', 'dawn'], HURTS = ['strike', 'lane', 'leap'];
+  // Yeteneğin bu karakterde kaç vurduğu ya da iyileştirdiği (düşman savunması hariç)
+  function now(c, k) {
+    if (!k.mult || !(HEALS.includes(k.kind) || HURTS.includes(k.kind) || k.hits)) return null; const n = G.lang.num(Math.round(S.charStats(c).atk * k.mult));
+    return h('em', null, HEALS.includes(k.kind) ? T`Şu an yaklaşık ${n} şifa` : T`Şu an yaklaşık ${n} hasar`);
+  }
+  const card = (c, k) => h('li.big-card.panel' + (k.ult ? '.ultimate' : '') + (k.known ? '' : '.off'), null, h('span.skill-art', null, G.sprites.ui('skill-' + k.id, 72), !k.known && G.sprites.ui('lock', 24)), h('h3', null, k.name), h('small.when', null, !k.known ? T`${k.unlock}. seviyede açılır` : k.ult ? T`Büyük yetenek` : T`Her ${k.cd} sn`), h('p', null, k.desc), k.known && now(c, k));
+  G.skillPanel = (c) => h('ul.skill-cards', null, S.learns(c).map((k) => card(c, k)));
 })();

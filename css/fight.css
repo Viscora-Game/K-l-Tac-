@@ -1,5 +1,6 @@
 /* Savaş */
 .fight { position: relative; height: 100%; display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); } .arena { position: relative; min-height: 0; overflow: hidden; } .fight .field { height: 100%; }
+.when { white-space: nowrap; } .when .trait { font-size: .8rem; color: #9af0d4; } .when .trait::before { content: "\00b7"; margin: 0 5px; color: var(--dim); }
 .battle-hud { position: absolute; inset: 0 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 6px 8px 8px 14px; background: linear-gradient(#17121f 60%, rgba(23, 18, 31, .75)); box-shadow: 0 3px 0 #0b0812; }
 .team b { font-size: .9rem; } .team.foe { text-align: right; } .meter { position: relative; height: 16px; background: #3a3048; box-shadow: 0 0 0 2px #0b0812, 0 0 0 4px #8a6a4a; margin: 3px 4px 4px; overflow: hidden; } .meter i { position: absolute; inset: 0 auto 0 0; background: #4fc7a9; box-shadow: inset 0 4px 0 #9af0d4; }
 .foe .meter i { inset: 0 0 0 auto; background: #e0525c; box-shadow: inset 0 4px 0 #ff9a98; } .meter .lag { background: #f4ead6 !important; box-shadow: none !important; transition: width .5s ease-out .15s; }

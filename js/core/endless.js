@@ -34,7 +34,7 @@
     b.endless = () => {
       if (!b.gap) { b.gap = 1; b.zone = null; const R = B.rules, res = reward(b.wave); for (const u of b.units) if (!u.dead) R.mend(b, null, u, u.maxHp * D.endless.heal); if (onWave) onWave(res); return; }
       b.gap += B.DT; if (b.gap < 2.2) return; // kısa soluk
-      b.gap = 0; b.wave++; for (const u of b.units) if (!u.dead) { u.x = B.homeX(u.side, u.depth); u.lane = G.state.get().team[u.charId] ? G.state.get().team[u.charId].lane : u.lane; u.targetId = null; }
+      b.gap = 0; b.wave++; for (const u of b.units) if (!u.dead) { u.x = B.homeX(u.side, u.depth); u.lane = u.home; u.targetId = null; }
       for (const u of B.addWave(b, enemiesOf(b.wave, b.rand), levelOf(b.wave))) B.rules.emit(b, 'spawn', { id: u.id });
     };
     return b;

@@ -6,3 +6,13 @@
 .banner { position: absolute; left: 50%; top: 14%; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; padding: 4px 26px 4px 10px; animation: verdict .3s steps(6); transform-origin: top; } .banner b { display: block; font: 700 1.5rem/1.2 var(--title); color: var(--gold); white-space: nowrap; }
 .tapnote { position: absolute; left: 12px; bottom: 8px; font-size: .84rem; color: #f4ead6; text-shadow: 0 2px 0 #17121f; opacity: .8; } .skip { position: absolute; right: 10px; top: 8px; }
 @media (max-height: 460px) { .bubble { font-size: .95rem; padding: 4px 10px 7px; } }
+/* Sinema şeritleri, bölge kartı, külden konuşan */
+.bars { position: absolute; inset: 0; pointer-events: none; } .bars::before, .bars::after { content: ""; position: absolute; left: 0; right: 0; height: 7%; background: #08060c; animation: bars .5s steps(8) both; } .bars::before { top: 0; } .bars::after { bottom: 0; }
+@keyframes bars { from { height: 0; } }
+.region-card { position: absolute; left: 0; right: 0; top: 30%; display: grid; justify-items: center; gap: 2px; padding: 14px 20px 16px; background: linear-gradient(90deg, transparent, rgba(12, 8, 18, .88) 22%, rgba(12, 8, 18, .88) 78%, transparent); animation: region 2.6s both; }
+.region-card::before, .region-card::after { content: ""; position: absolute; left: 50%; width: min(440px, 60%); height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); transform: translateX(-50%); animation: rule 2.6s both; } .region-card::before { top: 0; } .region-card::after { bottom: 0; }
+.region-card small { color: #c9b48a; letter-spacing: .12em; } .region-card b { font: 700 2.3rem/1.15 var(--title); color: var(--gold); text-align: center; } .region-card i { font-size: 1.05rem; color: #f4ead6; text-align: center; }
+@keyframes region { 0% { opacity: 0; transform: translateY(10px); } 14%, 86% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes rule { 0% { width: 0; } 30% { width: min(440px, 60%); } }
+.bubble.spirit { background: #ded8dc; font-style: italic; } .bubble.spirit > b { color: #7a4a5c; font-style: normal; }
+@media (max-height: 460px) { .region-card { top: 26%; padding: 8px 16px 10px; } .region-card b { font-size: 1.7rem; } .region-card i { font-size: .95rem; } }

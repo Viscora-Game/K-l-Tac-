@@ -9,15 +9,16 @@ Yandan görünümlü, yatay ekranda oynanan pixel-art idle RPG. Kurulum, derleme
 Telefonda denemek için (Node.js gerekir): `node tools/serve.js --lan` çalıştır, yazdığı adresi aynı ağdaki telefonda aç.
 Bilgisayardaki sunucu adresi ile çift tıklanan dosyanın kayıtları ayrıdır; yedek indirip yükleyerek taşıyabilirsin.
 
-Kural ve denge testi: `node tests/run.js` (tek ırk için `node tests/run.js elf`). Beş ırkı ayrı ayrı aynı anda çalıştırmak çok daha hızlıdır.
+Kural ve denge testi: `node tests/run.js` (tek ırk için `node tests/run.js elf`). Sekiz ırkı ayrı ayrı aynı anda çalıştırmak çok daha hızlıdır.
 
 ## Oyun
 
-- 200 bölüm: 20 biyom, her birinde 10 bölüm ve sonda boss. 101. bölümden sonra her bölgenin kendi savaş olayı var (gelgit, yıldırım, kızıl ay gibi).
+- 200 bölüm: 20 biyom, her birinde 10 bölüm ve sonda boss. Her bölgenin savaşı değiştiren bir özelliği var (buzda yavaş yürüyüş, lavda can kaybı, kum fırtınası, gelgit gibi).
 - Akış: harita, dizilim (sürükle-bırak), savaş, bölüm sonu, harita.
 - Ekip: 17 karakter. Bram baştan ekiptedir; diğerleri 2, 10, 15, 25, 35, 40, 50, 60, 70, 80, 90, 109, 129, 149 ve 169. bölümlerin sonunda katılır. Sahaya en fazla 6 kişi çıkar, yedekler tecrübenin %60'ını alır.
-- Büyük yetenek: savaşta her karakterin öfkesi dolar, alttaki portresine dokununca kullanılır. "Oto" düğmesi 12. bölüm geçilince açılır; sonsuz nöbette o andan sonra hep açıktır.
+- Büyük yetenek: savaşta her karakterin öfkesi dolar, alttaki portresine dokununca kullanılır. Yetenekler seviyeyle açılır: ilki 1, büyük yetenek 10, ikincisi 30. seviyede. "Oto" düğmesi 20. bölüm geçilince açılır; sonsuz nöbette o andan sonra hep açıktır.
 - Boss'lar 3 saniye hazırlanıp bütün ekibe vurur. O sırada vuran bir büyük yetenek hamleyi bozar ve boss'u sersemletir. Ayrıca yeri işaretler: süre dolmadan "Kaç!" düğmesine basılırsa ekip alandan çıkar. Canı azaldıkça güçlenerek yeni evrelere geçer.
+- Ekip ekranı: Sahada ve Yedek sekmelerinde karakter kartları durur. Karta dokununca karakterin sayfası açılır: Eşya, Gelişim, Yetenek, Özellik.
 - Sonsuz nöbet: haritadaki sandığa dokununca açılır. Ekip bitmeyen dalgalarla savaşır, onuncu dalgalarda boss gelir. Ekip savaş sürerken değiştirilebilir.
 - Kamp sandığı: oyun kapalıyken de altın, tecrübe ve eşya birikir. Sandık 8 saatte dolar, yedekteki her karakter kazancı %10 artırır (en çok %50).
 - Eşya birleştirme: aynı eşyadan üç tanesi bir üst nadirliğe döner. En üst nadirlik Efsanevi.
@@ -53,7 +54,8 @@ Yeni dosya eklersen `index.html` içindeki listeye de ekle. Sıra önemlidir: bi
 - **Irk, sınıf, yetenek:** `js/data/characters.js`
 - **Büyük yetenekler, öfke hızı, Oto'nun açıldığı bölüm:** `js/data/ults.js`
 - **Boss alanları ve evreleri:** `js/data/bosses.js`
-- **Bölge olayları:** `js/data/events.js`
+- **Bölge özellikleri:** `js/data/events.js`
+- **Irk geçimi ve köken (pasifler):** `js/data/bonds.js`
 - **Sonsuz nöbet:** `js/data/endless.js`
 - **Mağaza ve elmas:** `js/data/shop.js`
 - **İngilizce metinler:** `js/i18n/en-*.js`. Kodda görünen her metin T`…` ile yazılır; eksik kalanları `node tests/lang.js` bulur
@@ -65,10 +67,12 @@ Yeni dosya eklersen `index.html` içindeki listeye de ekle. Sıra önemlidir: bi
 - **Ses efektleri ve ezgiler:** `js/audio/sfx.js`, `js/audio/songs.js`
 - **Eşya:** `js/data/items.js`
 - **Bölüm, düşman, ödül, zorluk:** `js/data/stages.js`
-- **Diyalog ve oyunun adı:** `js/data/story.js`; 101. bölümden sonrası `js/data/story-2.js`
-- **101-200. bölümlerin düşmanları:** `js/data/enemies-2.js`
+- **Diyalog ve oyunun adı:** `js/data/story.js`; 101. bölümden sonrası `js/data/story-2.js`; varışlar `story-road.js`, kamp ateşi `story-camp.js`, yeni yoldaşların katılması `story-allies.js`, ortak sahne adımları `story-kit.js`. Hangi sahnenin hangi bölüme bağlı olduğu `js/data/stages.js` içinde; bağı kopuk sahneyi `tests/story.js` yakalar
+- **Sahne oynatıcı:** `js/ui/parts/stage-play.js` (yürüme, jest, duygu balonu, küle dönüşme)
+- **Kurtkan, Ejderkan, Peri ve Mızrakçı, Ozan, Ruh Çağıran:** `js/data/characters-2.js`; kuyruk, kanat ve boynuzları `js/art/races.js`
+- **101-200. bölümlerin düşmanları:** `js/data/enemies-2.js`; yeni ırk ve sınıflardan düşmanlar `js/data/enemies-3.js`
 - **Açılış hikâyesi:** metin ve süreler `js/data/intro.js`, çizimler `js/art/cinema/`
-- **Yol arkadaşlarının görünümü:** `js/art/persons.js`
+- **Yol arkadaşlarının görünümü:** `js/art/persons.js`, `js/art/persons-2.js`
 - **Bosslar:** `js/art/bosses/` (120×120 tuval; ortak parçalar `kit.js`). Ekrandaki boyları `js/data/enemies.js` içindeki `big` değeri
 - **Vuruş, büyü ve ölüm hareketleri:** `js/art/motion/` (`motion.js` kare sırası, `death.js` ölüm türleri, `tween.js` ara kare üretimi)
 - **Merminin çıktığı nokta:** `js/art/anchors.js`

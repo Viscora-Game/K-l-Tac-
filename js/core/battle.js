@@ -12,12 +12,12 @@
   function makeUnit(b, side, src, depth, lane) {
     const row = D.rows[depth][src.style];
     const u = {
-      id: b.nextId++, side, depth, lane, x: homeX(side, depth), name: src.name, look: src.look, big: src.big || 1, charId: src.charId || null,
+      id: b.nextId++, side, depth, lane, x: homeX(side, depth), name: src.name, look: src.look, big: src.big || 1, charId: src.charId || null, home: lane, owner: src.owner || null, // owner: çağrılan yoldaşın sahibi, hasarı onun hanesine yazılır
       style: src.style, range: src.range, targeting: src.targeting, interval: src.interval, crit: src.crit, noStun: !!src.noStun,
       maxHp: Math.round(src.hp), hp: Math.round(src.hp), atk: src.atk * row.atk, def: src.def * row.def,
       skills: src.skills.map((id) => ({ id, ...D.skills[id], left: D.skills[id].first })),
       attackLeft: 0.4 + b.rand() * 0.4, moveLeft: 0.3, stun: 0, taunt: 0, shield: 0, buffs: [], dots: [], targetId: null, dead: false, dealt: 0, healed: 0,
-      ult: src.ult || null, energy: D.ultRules.start, full: 0, order: false, charge: 0, wrath: src.wrath ? { name: src.wrath, left: D.ultRules.wrath.first } : null, // büyük yetenek: core/ults.js
+      flow: G.events.factor(b, 'energy'), ult: src.ult || null, energy: D.ultRules.start, full: 0, order: false, charge: 0, wrath: src.wrath ? { name: src.wrath, left: D.ultRules.wrath.first } : null, // büyük yetenek: core/ults.js
       boss: src.moves || null, phase: 1, zoneLeft: D.bossRules.first, // işaretli alan ve evre: core/bosses.js
     };
     b.units.push(u); return u;
@@ -26,9 +26,9 @@
     const e = D.enemies[id], R = D.enemyGrowth, m = (k) => 1 + R[k] * (level - 1) + (k === 'def' ? 0 : (k === 'hp' ? R.hpCurve : R.curve) * (level - 1) ** 2);
     return { ...e, wrath: D.wraths[id], moves: D.bosses[id], hp: e.hp * m('hp') * D.enemyTuning.hp * hard ** D.hardSplit.hp, atk: e.atk * m('atk') * D.enemyTuning.atk * hard ** D.hardSplit.atk, def: e.def * m('def') };
   }
-  function charSource(c) {
-    const cls = D.classes[c.cls], t = G.state.charStats(c);
-    return { name: c.name, look: G.state.lookOf(c), charId: c.id, style: cls.style, range: cls.range, targeting: cls.targeting, ult: cls.ult, ...t,
+  function charSource(c, theme, bond) {
+    const cls = D.classes[c.cls], t = G.state.charStats(c); for (const k of ['hp', 'atk', 'def']) t[k] *= bond; t.atk *= G.bonds.edge(c, theme);
+    return { name: c.name, look: G.state.lookOf(c), charId: c.id, style: cls.style, range: cls.range, targeting: cls.targeting, ult: G.state.ultOf(c).known ? cls.ult : null, ...t,
       skills: G.state.skillsOf(c).filter((k) => k.known).map((k) => k.id) };
   }
 
@@ -36,7 +36,7 @@
   function create(stage, seed, auto = true) {
     const s = G.state.get();
     const b = { units: [], nextId: 1, time: 0, over: false, win: false, timeout: false, events: [], log: [], rand: rng(seed), zone: null, level: stage.level, hard: D.hardness[stage.biome], auto, event: G.events.start(stage) };
-    for (const id in s.team) makeUnit(b, 'ally', charSource(s.chars[id]), s.team[id].depth, s.team[id].lane);
+    const bond = G.bonds.mood().mult; for (const id in s.team) makeUnit(b, 'ally', charSource(s.chars[id], stage.theme, bond), s.team[id].depth, s.team[id].lane);
     for (const [id, depth, lane] of stage.enemies) makeUnit(b, 'enemy', enemySource(id, stage.level, b.hard), depth, lane);
     say(b, 'Savaş başladı.');
     return b;
@@ -99,18 +99,18 @@
   function hurt(b, src, t, raw, o = {}) {
     if (t.dead) return;
     const crit = !o.dot && b.rand() < src.crit;
-    let n = raw * (o.dot ? 1 : (60 / (60 + t.def)) * (0.9 + b.rand() * 0.2)) * (crit ? 1.6 : 1);
+    let n = raw * (o.dot ? 1 : (60 / (60 + t.def)) * (0.9 + b.rand() * 0.2)) * (crit ? 1.6 * G.events.factor(b, 'crit') : 1) * G.events.force(b, src);
     n = Math.max(1, Math.round(n));
     const soak = Math.min(t.shield, n);
     t.shield -= soak;
     const loss = Math.min(t.hp, n - soak);
-    t.hp -= loss; src.dealt += loss + soak; G.ults.onHurt(t, loss + soak);
+    t.hp -= loss; (src.owner || src).dealt += loss + soak; G.ults.onHurt(t, loss + soak);
     emit(b, 'hit', { id: t.id, src: src.id, n, crit, dot: !!o.dot, hp: t.hp, shield: t.shield });
-    if (t.hp <= 0) { t.dead = true; emit(b, 'death', { id: t.id, src: src.id, dot: !!o.dot }); say(b, `${t.name} düştü.`, t.side); }
+    if (t.hp <= 0) { t.dead = true; emit(b, 'death', { id: t.id, src: src.id, dot: !!o.dot }); say(b, `${t.name} düştü.`, t.side); G.events.fell(b, t); }
   }
   // src null ise şifa kimsenin hanesine yazılmaz (bölge olayı, dalga arası dinlenme)
   function mend(b, src, t, n) {
-    n = Math.min(Math.round(n), t.maxHp - t.hp);
+    n = Math.min(Math.round(src ? n * G.events.factor(b, 'heal') : n), t.maxHp - t.hp);
     if (n <= 0) return;
     t.hp += n; if (src) src.healed += n; emit(b, 'heal', { id: t.id, n, hp: t.hp });
   }
@@ -125,6 +125,17 @@
       emit(b, 'spawn', { id: n.id }); made++;
     }
     return made;
+  }
+
+  // Çağıranın gücüyle ölçeklenen yoldaş. Kimsenin savaş başındaki yerine gelmez (dalga arasında herkes yerine döner)
+  function call(b, u, k) {
+    if (b.units.some((o) => !o.dead && o.owner === u)) return false;
+    const a = k.ally; b.units = b.units.filter((o) => o.owner !== u);
+    for (let depth = 0; depth < D.board.sideDepth; depth++) for (const lane of [u.lane, 1, 2, 0, 3]) {
+      const x = homeX(u.side, depth); if (b.units.some((o) => !o.dead && ((o.x === x && o.lane === lane) || (o.side === u.side && o.depth === depth && o.home === lane)))) continue;
+      const n = makeUnit(b, u.side, { ...a, hp: u.maxHp * a.hp, atk: u.atk * a.atk, def: u.def * a.def, skills: [], owner: u }, depth, lane); emit(b, 'spawn', { id: n.id }); return true;
+    }
+    return false;
   }
 
   // Yeteneği kullanır; koşul uygun değilse false döner ve bekler.
@@ -171,6 +182,7 @@
         if (!summon(b, u, k.enemy, k.count)) return false;
         announce(); return true;
       }
+      case 'call': if (!call(b, u, k)) return false; announce(); return true;
     }
     return false;
   }
@@ -185,7 +197,7 @@
     if (u.stun > 0) { u.stun = Math.max(0, u.stun - DT); return; }
     if (u.boss) G.bosses.act(b, u, DT);
     if (G.ults.act(b, u, DT)) return;
-    u.attackLeft -= DT; u.moveLeft -= DT;
+    u.attackLeft -= DT * G.events.pace(b, u); u.moveLeft -= DT;
     for (const k of u.skills) k.left -= DT;
     for (const k of u.skills) if (k.left <= 0 && cast(b, u, k)) { k.left = k.cd; u.attackLeft = Math.max(u.attackLeft, 0.5); G.ults.onHit(u); return; }
 
@@ -194,7 +206,7 @@
     if (dist(u, t) > u.range) {
       if (u.moveLeft <= 0) {
         const step = stepToward(b, u, t);
-        if (step) { u.x = step.x; u.lane = step.lane; u.moveLeft = MOVE_TIME; return; }
+        if (step) { u.x = step.x; u.lane = step.lane; u.moveLeft = MOVE_TIME * G.events.factor(b, 'move'); return; }
       }
       // Yol kapalıysa menzildeki en yakın düşmana vur
       if (u.moveLeft > 0) return;

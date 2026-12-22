@@ -24,13 +24,13 @@
       const p = L.p, W = Math.ceil(L.width / p), H = Math.ceil(L.height / p), q = (v) => Math.round(v / p), h0 = q(L.head), side = Math.ceil(L.ox / L.tw);
       still = { key, img: G.sprites.make(W, H, (r, g) => {
         g.drawImage(G.sprites.bake(W, h0, (b) => G.env.backdrop(b, W, h0, theme)), 0, 0);
-        r(0, h0, W, H - h0, G.env.THEMES[theme].near);
+        G.env.veil(r, g, W, h0, theme); r(0, h0, W, H - h0, G.env.THEMES[theme].near);
         for (let lane = 0; lane < ROWS; lane++) for (let x = -side; x < COLS + side; x++) {
           const c = L.cell(x, lane), X = q(c.x), Y = q(c.y), out = x < 0 || x >= COLS;
           G.env.tile(r, X, Y, q(c.x + c.w) - X, q(c.y + c.h) - Y, theme, x, lane, out ? null : x < D.board.sideDepth ? 'ally' : x < D.board.sideDepth + D.board.neutral ? 'mid' : 'enemy');
           if (out) { g.globalAlpha = 0.5; r(X, Y, q(c.x + c.w) - X, q(c.y + c.h) - Y, '#17121f'); g.globalAlpha = 1; }
         }
-        g.globalAlpha = 0.3; r(0, h0, W, 2, '#17121f'); g.globalAlpha = 1;
+        G.env.settle(r, g, W, H, h0, theme);
       }) };
     }
     return still.img;

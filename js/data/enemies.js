@@ -67,10 +67,10 @@
     guardcall:   { name: 'Muhafızlar!', unlock: 1, cd: 15, first: 7, kind: 'summon', enemy: 'crownGuard', count: 1 },
   });
 
-  D.enemyGrowth = { hp: 0.25, atk: 0.485, def: 0.176, curve: 0.00649, hpCurve: 0.00238 }; // seviye başına artış; curve (saldırı) ve hpCurve (can) ileri bölümleri sertleştirir
-  D.enemyTuning = { hp: 2.3, atk: 1.5 };   // genel zorluk
-  D.hardness = [1.25, 1.9, 2.24, 2.24, 2.4, 2.46, 1.9, 2.4, 2.84, 2.49,
-    2.9, 1.88, 2.81, 2.84, 1.78, 2.9, 2.68, 1.82, 2.18, 2.44]; // biyom başına düşman canı ve saldırısı çarpanı
-  D.hardSplit = { hp: 0.8, atk: 1.15 }; // zorluk canı daha az, saldırıyı daha çok artırır: dövüş uzamaz, tehlikesi büyür
+  D.enemyGrowth = { hp: 0.25, atk: 0.485, def: 0.176, curve: 0.00649, hpCurve: 0.0014 }; // seviye başına artış; curve (saldırı) ve hpCurve (can) ileri bölümleri sertleştirir
+  D.enemyTuning = { hp: 2.02, atk: 1.59 };   // genel zorluk
+  D.hardness = [1.03, 1.59, 1.93, 1.83, 2.1, 2.7, 2.37, 2.42, 3.12, 2.56,
+    3.18, 2.06, 2.84, 2.86, 1.75, 3.24, 3.16, 1.93, 2.66, 2.87]; // biyom başına düşman canı ve saldırısı çarpanı
+  D.hardSplit = { hp: 0.62, atk: 1.15 }; // zorluk canı daha az, saldırıyı daha çok artırır: dövüş uzamaz, tehlikesi büyür
   D.stageLevel = (i) => 1 + Math.floor(i * 0.442); // bölüm numarasından düşman seviyesi
 })();

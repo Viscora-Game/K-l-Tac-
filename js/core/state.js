@@ -71,9 +71,12 @@
     for (const k of ['hp', 'atk', 'def']) out[k] = Math.round(out[k]);
     return out;
   }
-  const power = (c) => { const t = charStats(c); return Math.round(t.hp * 0.35 + (t.atk * (1 + t.crit) * 3.2) / t.interval + t.def * 2.2); };
-  const teamPower = () => Object.keys(s.team).reduce((a, id) => a + power(s.chars[id]), 0);
+  const power = (c, edge = 1) => { const t = charStats(c); return Math.round(t.hp * 0.35 + (t.atk * edge * (1 + t.crit) * 3.2) / t.interval + t.def * 2.2); };
+  // Irk geçimi takım gücüne işler; theme verilirse karakterlerin o bölgedeki yatkınlığı da
+  const teamPower = (theme) => Math.round(Object.keys(s.team).reduce((a, id) => a + power(s.chars[id], theme ? G.bonds.edge(s.chars[id], theme) : 1), 0) * G.bonds.mood().mult);
   const skillsOf = (c) => D.classes[c.cls].skills.map((id) => ({ id, ...D.skills[id], known: c.level >= D.skills[id].unlock }));
+  const ultOf = (c) => ({ id: D.classes[c.cls].ult, ...D.ults[D.classes[c.cls].ult], ult: true, unlock: D.ultRules.unlock, known: c.level >= D.ultRules.unlock });
+  const learns = (c) => [...skillsOf(c), ultOf(c)].sort((a, b) => a.unlock - b.unlock); // karakterin üç yeteneği, açılma sırasıyla
 
   // Yıldız sayısı seviyeye tavan koyar. Tavandaki karakter tecrübe almaz: yıldızı yükselt ya da yedekten birini oynat
   const levelCap = (c) => D.progress.starCap[c.stars - 1];
@@ -229,7 +232,7 @@
   G.state = {
     lookOf, firstView,
     init, reset, restore, save, get: () => s, hasGame: () => !!(s && s.chars.hero),
-    isClassAllowed, createHero, recruit, charStats, power, teamPower, skillsOf, train, starUp,
+    isClassAllowed, createHero, recruit, charStats, power, teamPower, skillsOf, ultOf, learns, train, starUp,
     at, place, unplace, autoPlace, swap, reserves, trainCost, levelCap, worthFor, betterItems, equipBest, getItem, addItem, itemStats, wearerOf, canEquip, equip, unequip, sell, addXp, finishStage, giveShards, shardRoom, upgrades, hasUpgrade, opt, setOpt, xpFor, autoOpen, autoUlt,
   };
 })();

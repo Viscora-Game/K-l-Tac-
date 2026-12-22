@@ -17,6 +17,7 @@ for (const st of D.stages) {
   st.enemies.forEach((e) => assert(D.enemies[e[0]]));
   [st.intro, st.outro].filter(Boolean).forEach((id) => assert(D.scenes[id], id));
 }
+require('./story')(D);
 assert.equal((D.board.sideDepth * 2 + D.board.neutral) * D.board.lanes, 32);
 
 // Kurallar
@@ -52,6 +53,8 @@ require('./gear.js')(globalThis.G, assert);
 require('./fixes.js')(globalThis.G, assert);
 require('./backup.js')(globalThis.G, assert);
 require('./ads.js')(globalThis.G, assert);
+require('./allies.js')(globalThis.G, assert);
+require('./bonds.js')(globalThis.G, assert);
 
 // Denge: her ırk/sınıfla rota kaç denemede bitiyor?
 function equipAll() {

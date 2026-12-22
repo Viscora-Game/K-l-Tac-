@@ -4,7 +4,7 @@
 (function () {
   const G = globalThis.G = globalThis.G || {}, cache = new Map();
   const MUZZLE = { // sınıf ya da düşman türü → merminin çıktığı nokta
-    archer: [0.79, 0.62], mage: [0.87, 0.3], cleric: [0.9, 0.6], gobArcher: [0.7, 0.74], skelArcher: [0.79, 0.62], sandArcher: [0.79, 0.62],
+    archer: [0.79, 0.62], mage: [0.87, 0.3], cleric: [0.9, 0.6], bard: [0.84, 0.5], shaman: [0.87, 0.3], wildFae: [0.8, 0.45], sandShaman: [0.87, 0.3], capShaman: [0.83, 0.4], rosePiper: [0.84, 0.5], springMage: [0.87, 0.3], mirrorArcher: [0.79, 0.62], sunSinger: [0.84, 0.5], usurer: [0.87, 0.3], gobArcher: [0.7, 0.74], skelArcher: [0.79, 0.62], sandArcher: [0.79, 0.62],
     cultist: [0.87, 0.3], frostMage: [0.87, 0.3], imp: [0.83, 0.4], voidEye: [0.72, 0.48], ashBat: [0.66, 0.5], stormHawk: [0.66, 0.5], bloodBat: [0.66, 0.5], voidLord: [0.62, 0.45], sporeling: [0.62, 0.62], frostWyrm: [0.85, 0.32], fireWyrm: [0.85, 0.32], hydra: [0.75, 0.25],
     wraith: [0.8, 0.45], iceSpirit: [0.78, 0.4], fireSpirit: [0.78, 0.4], voidWraith: [0.8, 0.45], tideSpirit: [0.78, 0.4], siren: [0.87, 0.3], petalMage: [0.87, 0.3], clockArcher: [0.79, 0.62], stormSpirit: [0.78, 0.4], stormLord: [0.8, 0.2], bogWitch: [0.83, 0.4], mirrorMage: [0.87, 0.3], mirrorQueen: [0.7, 0.12], bloodMage: [0.87, 0.3], sunPriest: [0.87, 0.3], ashSeer: [0.8, 0.45],
   };

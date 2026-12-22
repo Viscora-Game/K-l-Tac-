@@ -6,7 +6,7 @@
     const at = (t) => [b[0] + (c[0] - b[0]) * t, b[1] + (c[1] - b[1]) * t], fore = o.w * 0.88;
     S.put(S.or(S.seg(...a, ...b, o.w), S.seg(...b, ...at(0.8), fore)), o.sleeve);
     if (o.cuff) S.put(S.seg(...at(0.62), ...at(0.8), fore + 0.5), o.cuff, { line: false });
-    S.put(S.el(...c, o.hand), o.skin);
+    S.put(S.el(...c, o.hand), o.skin, { skin: true });
   }
   // Bacakların ayak yeri: { far, near } → [x kayması, yerden yükseklik]. Yürürken ayaklar gerçekten yer değiştirir
   const STANCE = {
@@ -24,12 +24,12 @@
   }
   // Silahı tutan el: [omuzdan x, omuzdan y, silah açısı]. Hazırlanırken kol başın önüne değil yanına kalkar
   const HOLD = {
-    idle: { sword: [4, 6, -63], axe: [4, 7, -63], mace: [4, 6, -63], dagger: [4, 6, -30], staff: [5, 6, -90], hammer: [4, 5, -50], spear: [5, 6, -84] },
-    windup: { sword: [5, -7, -104], axe: [5, -7, -100], mace: [5, -7, -100], dagger: [1, 3, -12], staff: [6, 1, -100], hammer: [5, -7, -110], spear: [0, 3, -8] },
-    attack: { sword: [7, 3, 34], axe: [7, 4, 40], mace: [7, 4, 34], dagger: [8, 2, 0], staff: [8, 1, -58], hammer: [7, 0, 0], spear: [9, 2, 0] },
-    recover: { sword: [3, 6, -46], axe: [3, 6, -52], mace: [3, 6, -46], dagger: [5, 5, -14], staff: [6, 4, -76], hammer: [5, 2, -24], spear: [5, 4, -26] },
-    cast: { sword: [6, -4, -90], axe: [6, -4, -90], mace: [6, -4, -90], dagger: [6, -2, -90], staff: [7, -1, -90], hammer: [6, -4, -90], spear: [6, -1, -90] },
-    hurt: { sword: [2, 8, -45], axe: [2, 8, -45], mace: [2, 8, -45], dagger: [2, 8, -30], staff: [5, 7, -80], hammer: [2, 8, -45], spear: [4, 7, -70] },
+    idle: { sword: [4, 6, -63], axe: [4, 7, -63], mace: [4, 6, -63], dagger: [4, 6, -30], staff: [5, 6, -90], hammer: [4, 5, -50], spear: [5, 6, -84], lute: [5, 2, -36] },
+    windup: { sword: [5, -7, -104], axe: [5, -7, -100], mace: [5, -7, -100], dagger: [1, 3, -12], staff: [6, 1, -100], hammer: [5, -7, -110], spear: [0, 3, -8], lute: [4, 1, -46] },
+    attack: { sword: [7, 3, 34], axe: [7, 4, 40], mace: [7, 4, 34], dagger: [8, 2, 0], staff: [8, 1, -58], hammer: [7, 0, 0], spear: [9, 2, 0], lute: [6, 1, -26] },
+    recover: { sword: [3, 6, -46], axe: [3, 6, -52], mace: [3, 6, -46], dagger: [5, 5, -14], staff: [6, 4, -76], hammer: [5, 2, -24], spear: [5, 4, -26], lute: [5, 2, -32] },
+    cast: { sword: [6, -4, -90], axe: [6, -4, -90], mace: [6, -4, -90], dagger: [6, -2, -90], staff: [7, -1, -90], hammer: [6, -4, -90], spear: [6, -1, -90], lute: [5, -1, -52] },
+    hurt: { sword: [2, 8, -45], axe: [2, 8, -45], mace: [2, 8, -45], dagger: [2, 8, -30], staff: [5, 7, -80], hammer: [2, 8, -45], spear: [4, 7, -70], lute: [4, 4, -22] },
   };
   const hold = (pose, type) => (HOLD[pose] || HOLD.idle)[type];
   // Yaratık kolu: omuz yuvarlağı, dirsekte kırılan üst ve ön kol. Ön kol açık tonda, gövdeden ayrı okunur

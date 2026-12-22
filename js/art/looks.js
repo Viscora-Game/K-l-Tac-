@@ -37,10 +37,21 @@
     goldMimic: of(mimic, ['#a83a44', '#5f2434', '#ffe066']), coinGolem: of(golem, ['#e0b04a', '#a0702c', '#fff6b8']), thief: human('elf', 'rogue', 'dagger', { pal: ['#4f4a6c', '#2f2a44', '#e0b04a'], hair: '#d0c0a0' }), mimicKing: of(mimic, ['#7a3f9a', '#432460', '#8ff0ff'], true),
     ashKnight: human('undead', 'warrior', 'sword', { pal: ['#4a4450', '#2c2834', '#ff7a3c'], skin: '#6a6470' }), ashSeer: of(wraith, ['#4a4450', '#2c2834', '#ff8a4a']), cinderWolf: of(wolf, ['#5a4a50', '#2c2430', '#ff7a3c']), ashKing: human('bone', 'king', 'axe', { pal: ['#2c2834', '#a02f2c', '#ffb04a'], skin: '#8a8088' }),
   };
+  // enemies-3.js: ek düşmanlar ve ruh kurdu
+  Object.assign(KINDS, {
+    spiritWolf: of(wolf, ['#8fe0e0', '#4a86a8', '#ffffff']),
+    wildFae: human('fae', 'rogue', 'dagger', { pal: ['#5a8a4a', '#3a5a34', '#c8d86a'], wing: ['#5a7a34', '#d2e08a', '#fff6c0'] }), sandShaman: human('human', 'shaman', 'staff', { pal: ['#c9975a', '#8a3f36', '#5fe0d0'], skin: '#b97c50', hair: '#3a2a26', orb: '#5fe0d0' }),
+    frostBrute: of(golem, ['#a8d0e8', '#6a92b8', '#ffffff']), capShaman: human('goblin', 'shaman', 'staff', { pal: ['#a8456e', '#5a3a5c', '#9af0d8'], skin: '#d2d8c8', orb: '#9af0d8' }),
+    drakeling: human('drake', 'guardian', 'mace', { pal: ['#5d4a55', '#7a2f28', '#ffb04a'], skin: '#d0603a' }), voidLancer: human('undead', 'lancer', 'spear', { pal: ['#5a4a90', '#38246a', '#e6a8ff'], skin: '#b8b0d8', hair: '#e9e2f4' }),
+    rosePiper: human('fae', 'bard', 'lute', { wing: ['#7a2440', '#e07a94', '#ffd0e0'], eye: '#c03a5c', pal: ['#a03f5c', '#4a2438', '#ffd0e0'], hair: '#ffb0c8' }), springMage: human('human', 'cult', 'staff', { pal: ['#a8763c', '#5a4634', '#7fe8ff'], orb: '#7fe8ff' }),
+    mirrorArcher: human('elf', 'archer', 'bow', { pal: ['#b8c4e0', '#6a7ab0', '#ffffff'], skin: '#dfe8f4' }), moonWolf: human('wolfkin', 'warrior', 'axe', { pal: ['#6a2a3c', '#3a1828', '#ffd34d'], skin: '#5f5670', hat: false }),
+    sunSinger: human('human', 'bard', 'lute', { pal: ['#e8c878', '#b8503a', '#fff0b8'], skin: '#b97c50' }), usurer: human('dwarf', 'mage', 'staff', { pal: ['#5a3f7a', '#3a2850', '#ffe066'], orb: '#ffe066' }),
+    emberLancer: human('drake', 'lancer', 'spear', { pal: ['#4a4450', '#8e2c30', '#ff8a4a'], skin: '#6a5058' }),
+  });
   // Boss'lar büyük tuvalde çizilir; js/art/bosses/ içindeki süsler tabana eklenir
   for (const kind in G.regalia) { const f = KINDS[kind], deco = G.regalia[kind]; KINDS[kind] = Object.assign((p) => G.pix.pad.giant(() => (deco.draw || f)(p), { back: deco.back && ((S) => deco.back(S, p)), front: deco.front && ((S) => deco.front(S, p)) }), { body: deco.body || f.body, giant: true }); }
   const POSES = ['idle0', 'idle1', 'walk0', 'pass', 'walk1', 'windup', 'attack', 'recover', 'cast', 'hurt'];
-  const character = (look, pose = 'idle0') => (look.kind ? KINDS[look.kind](pose) : humanoid(look.race, look.cls, ARM[look.cls], pose, { alt: look.alt, ...PERSONS[look.id] }));
+  const character = (look, pose = 'idle0') => (look.kind ? KINDS[look.kind](pose) : humanoid(look.race, look.cls, (PERSONS[look.id] || {}).arm || ARM[look.cls], pose, { alt: look.alt, ...PERSONS[look.id] }));
   const unit = (look) => (look.kind && KINDS[look.kind].giant ? 120 : 48); // kare boyu: bosslar büyük tuvalde
   G.art = { character, unit, POSES, KINDS: Object.keys(KINDS), BODY: Object.fromEntries(Object.entries(KINDS).map(([k, f]) => [k, f.body])), pad: G.pix.pad };
 })();

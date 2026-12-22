@@ -18,9 +18,9 @@
   .region { left: 4px; transform: none; gap: 2px; } .region > div { min-width: 0; width: 176px; padding-inline: 4px; } .region h2 { font-size: 1rem; } .camp-chest { right: 4px; } .region-event { font-size: .76rem; }
 
   /* Ekip */
-  .roster { grid-template-columns: 62px 194px minmax(0, 1fr); gap: 4px; padding: 4px; }
-  .left-foot button { font-size: .74rem; line-height: 1.1; padding-inline: 0; } .body { padding-inline: 3px; }
-  .chooser:not(.report) { font-size: .9rem; padding: 4px 2px; } .chooser:not(.report) > div { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; } .hero-panel .stand-in { font-size: .84rem; } .hero-panel .stand-in small { white-space: nowrap; }
+  .roster { gap: 4px; padding: 4px; } .roster .tabbar button { font-size: .78rem; } .roster .tabbar .who { flex-basis: 118px; } .roster .tabbar .suit, .roster .tabbar .leave { padding-inline: 4px; }
+  .body { padding-inline: 3px; }
+  .chooser:not(.report) { font-size: .9rem; padding: 4px 2px; } .hero-panel .stand-in { font-size: .84rem; } .hero-panel .stand-in small { white-space: nowrap; }
   .title-row { gap: 0 6px; } .title-row .stars { font-size: .95rem; }
 
   /* Büyük yetenek düğmeleri: ad sığsın diye yetenek adı gizlenir; parlama hazır olduğunu gösterir */
@@ -33,7 +33,8 @@
   .result .work { grid-area: work; } .result .work small { font-size: .68rem; white-space: nowrap; letter-spacing: -.3px; } .result header p { font-size: .84rem; }
 
   /* Karakter oluşturma */
-  .create { grid-template-columns: 164px minmax(0, 1fr); gap: 8px; padding-inline: 6px; } .pick { font-size: .74rem; padding-inline: 0; } .name-row input { width: 140px; } .hero h2 { font-size: 1.1rem; }
+  .picks { gap: 3px; } .pick b { letter-spacing: -.4px; }
+  .create { grid-template-columns: 164px minmax(0, 1fr); gap: 8px; padding-inline: 6px; } .pick { font-size: .66rem; padding-inline: 0; } .name-row input { width: 140px; } .hero h2 { font-size: 1.1rem; }
 
   /* Ayarlar: sekmeler üstte yan yana */
   .settings { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 5px 8px; height: auto; } .tabs { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; } .tabs button { padding-inline: 2px; font-size: .88rem; }

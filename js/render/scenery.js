@@ -5,7 +5,7 @@
     const key = [theme, W, H].join(); let v = cache.get(key);
     if (!v) {
       const art = G.env.art(theme), t = art.theme; if (cache.size > 5) cache.delete(cache.keys().next().value);
-      cache.set(key, v = { art, t, back: G.sprites.bake(W, H, (r) => G.env.far(r, W, H, theme)), front: art.front && G.sprites.make(W, H, (r) => art.front(r, W, H, t)) });
+      cache.set(key, v = { art, t, back: G.sprites.bake(W, H, (r) => G.env.far(r, W, H, theme)), front: G.sprites.make(W, H, (r, g) => { if (art.front) art.front(r, W, H, t); G.env.veil(r, g, W, H, theme); }) });
     }
     return v;
   }

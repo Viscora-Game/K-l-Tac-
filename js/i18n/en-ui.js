@@ -47,7 +47,7 @@ globalThis.G.lang.add({
   'Takım dolu ({0}). Önce birini yedeğe al.': 'Team is full ({0}). Bench someone first.', 'Sahada en az bir karakter kalmalı.': 'At least one hero must stay on the field.', '{0}, hat {1}: {2}': '{0}, lane {1}: {2}', '{0} için bir karo seç.': 'Pick a tile for {0}.', 'Karakterini tutup istediğin karoya sürükle.': 'Drag a hero to any tile.', 'Yedekler': 'Reserves', 'Geliştir': 'Upgrade', 'Savaş': 'Fight',
 
   // Oluşturma, hikâye, ana menü
-  'Irkını seç': 'Choose your race', 'Sınıfını seç': 'Choose your class', '{0} Yetenekler: {1}.': '{0} Skills: {1}.', 'Adı': 'Name', 'Yolcu': 'Traveler', 'Yola çık': 'Set out', 'Geç': 'Skip', 'Sahneyi geç': 'Skip scene', 'Hızlı geçmek için dokun': 'Tap to speed up', '{0} ekibe katıldı': '{0} joined the team',
+  'Irkını seç': 'Choose your race', 'Sınıfını seç': 'Choose your class', '{0} Yetenekler: {1}.': '{0} Skills: {1}.', 'Adı': 'Name', 'Yolcu': 'Traveler', 'Yola çık': 'Set out', 'Geç': 'Skip', '{0}. bölge': 'Region {0}', 'Sahneyi geç': 'Skip scene', 'Hızlı geçmek için dokun': 'Tap to speed up', '{0} ekibe katıldı': '{0} joined the team',
   'Yeni oyun': 'New game', 'Yeni oyuna başlansın mı?': 'Start a new game?', '{0} ve ekibinin ilerlemesi silinecek.': 'The progress of {0} and the team will be deleted.', 'Sil ve başla': 'Delete and start', 'Bölüm {0}, {1}': 'Stage {0}, {1}', '{0}, seviye {1}': '{0}, level {1}',
 
   // Ayarlar
@@ -55,7 +55,7 @@ globalThis.G.lang.add({
   'Hasar sayıları': 'Damage numbers',
   'Açılış hikâyesi': 'Opening story', 'İzle': 'Watch', 'Açıldı': 'Turned on', 'Yeniden göster': 'Show again',
   'Müzik': 'Music', 'Efektler': 'Effects', 'Tam ekran': 'Full screen',
-  'Baştan başla': 'Start over', 'Ekip, eşya ve bölümler kalıcı olarak silinir.': 'Team, items and stages are deleted for good.', 'Ana menüye dön': 'Back to main menu', 'Gizlilik politikası': 'Privacy policy', 'Oku': 'Read',
+  'Baştan başla': 'Start over', 'Ekip, eşya ve bölümler kalıcı olarak silinir.': 'Team, items and stages are deleted for good.', 'Ana menüye dön': 'Back to main menu', 'Gizlilik politikası': 'Privacy policy', 'Yükleniyor…': 'Loading…', 'Metin açılamadı. İnternet bağlantını kontrol edip yeniden dene.': 'The text could not be opened. Check your connection and try again.', 'Oku': 'Read',
 
   // Mağaza
   'Sandıklar': 'Chests', '{0}: içinde ne var?': '{0}: what’s inside?', 'Elmasın yetmiyor': 'Not enough gems', 'Altının yetmiyor': 'Not enough gold', 'Boss’u ilk kez yen': 'Beat a boss for the first time', 'Önünde {0} boss var': '{0} {0|boss|bosses} ahead', 'Zorlu bölümü ilk kez geç': 'Clear an elite stage for the first time', 'Önünde {0} zorlu bölüm var': '{0} elite {0|stage|stages} ahead', 'Sonsuz nöbette rekor kır': 'Set a record in the endless watch', 'Her {0} dalgada bir, rekorun {1}': 'Every {0} waves, your best is {1}', 'Nöbet': 'Watch', 'Günlük Sandığı aç': 'Open the daily gift', 'Her gün bir kez': 'Once every day',

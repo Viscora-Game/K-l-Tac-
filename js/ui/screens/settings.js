@@ -30,7 +30,7 @@
       more: () => [S.hasGame() && line(T`Öğretici`, null, h('button', { disabled: taught, onclick: () => { G.coach.reset(); taught = true; paint(); } }, taught ? T`Açıldı` : T`Yeniden göster`)),
         line(T`Açılış hikâyesi`, null, h('button', { onclick: () => go('cinema', { next: () => go('settings', arg) }) }, T`İzle`)),
         !G.cloud.app() && fileRow(), S.hasGame() && line(T`Baştan başla`, T`Ekip, eşya ve bölümler kalıcı olarak silinir.`, wipe()),
-        line(T`Gizlilik politikası`, null, h('button', { 'data-k': 'privacy', onclick: () => { location.href = 'gizlilik.html' + (G.lang.now === 'tr' ? '' : '#en'); } }, T`Oku`))],
+        line(T`Gizlilik politikası`, null, h('button', { 'data-k': 'privacy', onclick: () => G.privacy(el.parentNode) }, T`Oku`))],
     };
     function paint() {
       fill(el, h('div.tabs', { role: 'tablist' }, Object.keys(TABS).filter((k) => k !== 'account' || G.cloud.app()).map((k) => h('button', { role: 'tab', 'data-k': 't-' + k, 'aria-selected': String(k === tab), onclick: () => { tab = k; armed = false; G.cloudBox.calm(); found = null; note = ''; paint(); } }, TABS[k])), h('button.back', { 'data-k': 'home', 'aria-label': T`Ana menüye dön`, title: T`Ana menüye dön`, onclick: () => go('title') }, '◀')),

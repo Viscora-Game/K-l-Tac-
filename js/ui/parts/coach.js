@@ -25,7 +25,10 @@
     const set = (n, l, tp, ww, h2) => Object.assign(n.style, { left: l + 'px', top: tp + 'px', width: Math.max(0, ww) + 'px', height: Math.max(0, h2) + 'px' });
     set(now.holes[0], 0, 0, W, y); set(now.holes[1], 0, y + hh, W, H - y - hh); set(now.holes[2], 0, y, x, hh); set(now.holes[3], x + w, y, W - x - w, hh); set(now.ring, x, y, w, hh);
     const b = now.bubble, bw = b.offsetWidth, bh = b.offsetHeight, g = 14, clamp = (v, m) => Math.max(8, Math.min(m - 8, v)); let bx, by;
-    if (now.step.dock) { bx = W / 2 - bw / 2; by = now.step.dock === 'top' ? 0 : H; } else if (y + hh + g + bh < H) { bx = x + w / 2 - bw / 2; by = y + hh + g; } else if (y - g - bh > 0) { bx = x + w / 2 - bw / 2; by = y - g - bh; } else if (x + w + g + bw < W) { bx = x + w + g; by = y + hh / 2 - bh / 2; } else if (x - g - bw > 0) { bx = x - g - bw; by = y + hh / 2 - bh / 2; } else { bx = W / 2 - bw / 2; by = H / 2 - bh / 2; }
+    if (now.step.dock) { bx = W / 2 - bw / 2; by = now.step.dock === 'top' ? 0 : H; } else if (y + hh + g + bh < H) { bx = x + w / 2 - bw / 2; by = y + hh + g; } else if (y - g - bh > 0) { bx = x + w / 2 - bw / 2; by = y - g - bh; } else if (x + w + g + bw < W) { bx = x + w + g; by = y + hh / 2 - bh / 2; } else if (x - g - bw > 0) { bx = x - g - bw; by = y + hh / 2 - bh / 2; } else { // hiçbir yana sığmıyorsa öğeyi en az örten kenar
+      const over = ([l, t2]) => { const p = clamp(l, W - bw), q = clamp(t2, H - bh); return Math.max(0, Math.min(p + bw, x + w) - Math.max(p, x)) * Math.max(0, Math.min(q + bh, y + hh) - Math.max(q, y)); };
+      [bx, by] = [[0, H / 2 - bh / 2], [W, H / 2 - bh / 2], [W / 2 - bw / 2, H], [W / 2 - bw / 2, 0]].reduce((a, c) => (over(c) < over(a) ? c : a));
+    }
     b.style.left = clamp(bx, W - bw) + 'px'; b.style.top = clamp(by, H - bh) + 'px'; now.el.classList.add('on');
   }
   const find = (name, cued) => D.guides.find((g) => g.screen === name && !!g.cue === cued && !seen(g) && g.when(S.get()) && (!cued || document.querySelector(g.cue + ':not([hidden])')));

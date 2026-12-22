@@ -11,6 +11,13 @@
     return ramps.get(hex);
   }
 
+  // Ten: gölge griye değil sıcak kızıla döner; yeşil, mavi ve gri tenlerde kendi renginin koyusu
+  const tans = new Map();
+  function tan(hex) {
+    if (!tans.has(hex)) { const c = rgb(hex), deep = c[0] > c[1] && c[1] > c[2] ? [142, 54, 50] : c.map((v) => v * 0.3); tans.set(hex, { hi: mix(c, [255, 244, 208], 0.28), base: c, lo: mix(c, deep, 0.32), mid: mix(c, deep, 0.13) }); }
+    return tans.get(hex);
+  }
+
   // Her maske kendi sınır kutusunu (m.b) taşır: yalnız o kutu taranır, boş pikseller gezilmez
   let recorder = null, giant = null;
   const GIANT = 120; // boss tuvali: 48'lik ölçüyle çizilen her şey 2,5 kat ayrıntıyla basılır
@@ -45,13 +52,14 @@
     }); };
     const or = (...ms) => { const m = new Uint8Array(N * N), b = m.b = [N, N, -1, -1]; for (const { b: a } of ms) { b[0] = Math.min(b[0], a[0]); b[1] = Math.min(b[1], a[1]); b[2] = Math.max(b[2], a[2]); b[3] = Math.max(b[3], a[3]); } for (const a of ms) for (let y = a.b[1]; y <= a.b[3]; y++) for (let i = y * N + a.b[0]; i <= y * N + a.b[2]; i++) m[i] |= a[i]; return m; };
     const cut = (a, b) => { const m = new Uint8Array(N * N); m.b = a.b; for (let y = a.b[1]; y <= a.b[3]; y++) for (let i = y * N + a.b[0]; i <= y * N + a.b[2]; i++) m[i] = a[i] && !b[i] ? 1 : 0; return m; };
-    // Parçayı gölgeleyip boyar. o.flat: gölgesiz, o.line=false: altındaki parçaya kenar çizgisi çekmez
+    // Parçayı gölgeleyip boyar. o.flat: gölgesiz, o.line=false: altındaki parçaya kenar çizgisi çekmez, o.skin: küçük parça ve ten için tek piksellik yumuşak gölge
     function put(m, hex, o = {}) {
       if (vol && !o.flat) return volume(m, hex, o);
-      const c = ramp(hex), at = (x, y) => inside(x, y) && m[y * N + x], [x0, y0, x1, y1] = m.b;
+      const c = o.skin ? tan(hex) : ramp(hex), at = (x, y) => inside(x, y) && m[y * N + x], [x0, y0, x1, y1] = m.b;
       if (o.line !== false) for (let y = Math.max(0, y0 - 1); y <= Math.min(N - 1, y1 + 1); y++) for (let x = Math.max(0, x0 - 1); x <= Math.min(N - 1, x1 + 1); x++) if (px[y * N + x] && !at(x, y) && (at(x - 1, y) || at(x + 1, y) || at(x, y - 1) || at(x, y + 1))) px[y * N + x] = c.line;
       for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (m[y * N + x]) {
         if (o.flat) { px[y * N + x] = c.base; continue; }
+        if (o.skin) { px[y * N + x] = !at(x, y + 1) || !at(x - 1, y) ? c.lo : !at(x, y - 1) && at(x, y + 3) ? c.hi : !at(x - 1, y + 1) || !at(x - 2, y) ? c.mid : c.base; continue; }
         const dark = !at(x - 2, y) || !at(x - 1, y + 1) || !at(x, y + 2), light = (!at(x, y - 1) || !at(x + 1, y - 1)) && at(x - 1, y);
         const wide = at(x - 3, y) && at(x + 3, y), shine = light && !at(x, y - 1) && wide && at(x, y + 4), half = !dark && (!at(x - 4, y) || !at(x - 1, y + 4) || (!at(x - 5, y + 1) && (x + y) % 2 === 0));
         px[y * N + x] = shine ? c.top : light ? c.hi : dark ? c.lo : half ? c.mid : c.base;

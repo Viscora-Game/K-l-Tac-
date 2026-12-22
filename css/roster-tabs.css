@@ -1,7 +1,7 @@
-/* Ekip ekranının sekmeleri: Eşya, Gelişim, Yetenek */
+/* Karakter sayfaları: Eşya, Gelişim, Yetenek, Özellik */
 .up { color: #8ee89a; } .down { color: var(--foe); } .warn { color: var(--gold); } .none { color: var(--dim); }
 .head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-.item-card, .growth section, .skill-card { background: var(--deep); padding: 12px; }
+.item-card, .growth section { background: var(--deep); padding: 12px; }
 
 /* Eşya: seçilenin kartı, altında yuvaya uyanlar */
 .bag { min-height: 100%; display: grid; grid-template-rows: auto auto minmax(0, 1fr); gap: 10px; }
@@ -20,15 +20,30 @@
 .pair { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; } .growth button { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 10px; padding-inline: 4px; min-height: 52px; line-height: 1.1; white-space: nowrap; }
 .cost { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; } .cost.short { color: var(--foe); } .gains .cap-up { color: #ffd98a; } .cap-note { display: flex; align-items: center; gap: 8px; margin: 0; } .cap-note canvas { flex: none; }
 
-/* Yetenek: simgeli satırlar */
-.skills { display: grid; gap: 10px; } .skill-card { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 14px; align-items: center; position: relative; }
+/* Yetenek simgesi */
 .skill-art { position: relative; display: grid; place-items: center; width: 60px; height: 60px; background: #2c2440; } .skill-art canvas + canvas { position: absolute; right: -6px; bottom: -6px; }
-.skill-card > div { padding-top: 0; } .skill-card b { font-size: 1.08rem; padding-right: 92px; display: block; } .skill-card p { margin: 3px 0 0; color: var(--dim); font-size: .92rem; line-height: 1.3; } .skill-card > small { position: absolute; right: 12px; top: 12px; color: var(--dim); }
-.big-skill { box-shadow: inset 4px 0 0 var(--gold); } .big-skill b, .big-skill > small { color: var(--gold); } .big-skill .skill-art { background: radial-gradient(closest-side, rgba(240, 184, 64, .45), #2c2440); } .skill-card.off .skill-art canvas:first-child { filter: grayscale(1) brightness(.6); } .skill-card.off b { color: var(--dim); }
 
 @media (max-width: 900px), (max-height: 460px) {
-  .item-card, .growth section, .skill-card { padding: 7px 8px; } .bag, .growth, .skills { gap: 6px; } .item-card { gap: 5px 8px; } .item-art { width: 54px; height: 54px; } .item-art canvas { width: 44px !important; height: 44px !important; } .item-text { line-height: 1.15; } .item-text b { font-size: .98rem; } .item-text small { font-size: .78rem; } .item-card .stat-chips .stat { font-size: .86rem; } .item-card .row button { font-size: .86rem; padding-inline: 2px; }
+  .item-card, .growth section { padding: 7px 8px; } .bag, .growth { gap: 6px; } .item-card { gap: 5px 8px; } .item-art { width: 54px; height: 54px; } .item-art canvas { width: 44px !important; height: 44px !important; } .item-text { line-height: 1.15; } .item-text b { font-size: .98rem; } .item-text small { font-size: .78rem; } .item-card .stat-chips .stat { font-size: .86rem; } .item-card .row button { font-size: .86rem; padding-inline: 2px; }
   .bag-top button { font-size: .82rem; } .growth section { gap: 6px; } .growth h3 { font-size: 1rem; } .growth .bar { height: 10px; } .growth .part { height: 18px; } .gains { gap: 0 12px; } .gains li { font-size: .8rem; } .gains b { font-size: .9rem; } .growth button { min-height: 46px; font-size: .86rem; } .none-box { min-height: 60px; font-size: .86rem; }
-  .skill-card { gap: 0 9px; } .skill-art { width: 44px; height: 44px; } .skill-art canvas:first-child { width: 32px !important; height: 32px !important; } .skill-card b { font-size: .92rem; padding-right: 74px; } .skill-card p { font-size: .8rem; margin-top: 1px; } .skill-card > small { right: 8px; top: 7px; font-size: .74rem; }
 }
-@media (max-height: 460px) { .growth { gap: 4px; } .growth section { gap: 4px; padding: 4px 8px; } .growth .part { height: 16px; } .growth button { min-height: 44px; } .gains { gap: 0 9px; line-height: 1.2; } }
+@media (max-height: 460px) { .growth { gap: 3px; } .growth section { gap: 2px; padding: 2px 8px; } .growth .part { height: 15px; } .growth .bar:not(.part) { height: 7px; } .growth button { min-height: 44px; padding-block: 0; line-height: 1; } .growth .cost canvas { width: 18px !important; height: 18px !important; } .gains { gap: 0 9px; line-height: 1.1; } }
+
+/* Yetenek ve Özellik sayfaları: mağazadaki gibi yan yana kartlar */
+.skill-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .trait-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.big-card { display: grid; justify-items: center; align-content: start; gap: 10px; padding: 18px 12px 14px; text-align: center; } .big-card.off { filter: saturate(.5); } .big-card .skill-art { width: 96px; height: 96px; } .big-card h3 { font-size: 1.2rem; } .big-card .when { position: static; color: var(--dim); } .big-card p { margin: 0; line-height: 1.4; } .big-card em { font-style: normal; color: #8ee89a; font-weight: 700; padding: 5px 10px; background: var(--deep); }
+.big-card.ultimate { border-image-source: var(--f-chosen); } .big-card.ultimate h3, .big-card.ultimate .when { color: var(--gold); } .ultimate .skill-art { background: radial-gradient(closest-side, rgba(240, 184, 64, .45), #2c2440); } .big-card.off .skill-art canvas:first-child { filter: grayscale(1) brightness(.6); }
+.trait-card { display: grid; align-content: start; gap: 10px; padding: 12px 10px; } .trait-card header { display: flex; align-items: center; gap: 10px; min-height: 52px; line-height: 1.15; } .trait-card header canvas { flex: none; } .trait-card header small { color: var(--dim); } .trait-card h3 { font-size: 1.15rem; color: var(--gold); } .trait-card p { margin: 0; color: var(--dim); font-size: .92rem; line-height: 1.35; }
+.facts { margin: 0; display: grid; } .facts > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; padding: 8px 2px; border-top: 2px solid #3a3150; } .facts dt { color: var(--dim); } .facts dd { margin: 0; font-weight: 700; } .facts dd.up { color: #8ee89a; } .facts dd.down { color: var(--foe); }
+.lands { display: grid; gap: 5px; } .lands h4 { display: grid; margin: 0; padding-top: 8px; border-top: 2px solid #3a3150; font-size: .92rem; line-height: 1.25; } .lands ul { display: grid; gap: 4px; } .lands li { display: flex; align-items: center; gap: 8px; background: var(--deep); font-size: .88rem; line-height: 1.1; } .lands canvas { flex: none; }
+.ties { display: grid; gap: 8px; } .ties li { display: grid; gap: 4px; grid-template-columns: 40px minmax(0, 1fr); align-items: center; padding: 8px; background: var(--deep); box-shadow: inset 0 3px 0 var(--foe); } .ties .friend { box-shadow: inset 0 3px 0 #8ee89a; } .ties li > div > * { display: block; line-height: 1.2; } .ties li > p, .ties li > small { grid-column: 1 / -1; } .ties p { font-size: .86rem; } .ties small { color: var(--dim); } .ties small.up { color: #8ee89a; } .ties small.down { color: var(--foe); }
+@media (max-width: 900px), (max-height: 460px) {
+  .skill-cards, .trait-cards { gap: 5px; }
+  .trait-card { padding: 3px 4px; gap: 4px; } .trait-card header { gap: 5px; min-height: 36px; } .trait-card header canvas { width: 32px !important; height: auto !important; } .trait-card header small { font-size: .7rem; } .trait-card h3 { font-size: .9rem; } .trait-card p { font-size: .75rem; line-height: 1.22; } .facts > div { padding: 3px 0; font-size: .78rem; line-height: 1.2; }
+  .lands { gap: 2px; } .lands h4 { font-size: .75rem; padding-top: 3px; } .lands ul { gap: 2px; } .lands li { font-size: .74rem; gap: 5px; } .lands canvas { width: 26px !important; height: auto !important; }
+  .ties { gap: 4px; } .ties li { padding: 4px 5px 3px; gap: 1px 5px; grid-template-columns: 28px minmax(0, 1fr); font-size: .78rem; } .ties canvas { width: 28px !important; height: 28px !important; } .ties p { font-size: .72rem; } .ties small { font-size: .7rem; }
+}
+@media (max-height: 460px) {
+  .big-card { padding: 6px 6px; gap: 4px; } .big-card .skill-art { width: 60px; height: 60px; } .big-card .skill-art canvas:first-child { width: 48px !important; height: 48px !important; } .big-card h3 { font-size: 1rem; } .big-card p { font-size: .84rem; line-height: 1.3; } .big-card em { font-size: .82rem; padding: 2px 6px; } .big-card .when { font-size: .78rem; }
+  .trait-card { padding: 0 3px; gap: 2px; } .trait-card header { min-height: 32px; } .trait-card p { line-height: 1.16; } .lands { gap: 1px; } .lands ul { gap: 1px; } .lands h4 { padding-top: 0; line-height: 1.1; } .lands li { font-size: .72rem; } .lands canvas { width: 22px !important; } .ties { gap: 3px; } .ties li { padding: 3px 4px 1px; } .ties li > div > * { line-height: 1.1; }
+}

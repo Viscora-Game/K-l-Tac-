@@ -1,9 +1,9 @@
 // Simülasyon olaylarını efektlere çevirir. Mermili vuruşun hasarı, mermi hedefe ulaşınca görünür.
 (function () {
   const G = globalThis.G, D = G.data, S = G.state;
-  const ARROW = new Set(['gobArcher', 'skelArcher', 'sandArcher', 'clockArcher']);
-  const SPELL = { firebolt: '#ff9a4a', icebolt: '#9fe4ff', darkbolt: '#c08cff', fang: '#b6e05a', spark: '#fff27a', chainbolt: '#fff27a', petals: '#ff9ac0', lull: '#a8c8f0', tidewave: '#7fd8ff', venomwave: '#a8e05a' };
-  const COLOR = { mage: '#ff9a4a', cleric: '#ffe9a0', archer: '#c8443c', imp: '#ff9a4a', frostMage: '#9fe4ff', cultist: '#ff8a4a', sporeling: '#b6e05a', gobArcher: '#8fbf4f', skelArcher: '#8f86a8', sandArcher: '#d8a84a', clockArcher: '#e0b050',
+  const ARROW = new Set(['gobArcher', 'skelArcher', 'sandArcher', 'clockArcher', 'mirrorArcher']);
+  const SPELL = { firebolt: '#ff9a4a', icebolt: '#9fe4ff', darkbolt: '#c08cff', fang: '#b6e05a', spark: '#fff27a', chainbolt: '#fff27a', petals: '#ff9ac0', lull: '#a8c8f0', lullaby: '#c8a8ff', roots: '#a8e05a', dust: '#ffe08c', tidewave: '#7fd8ff', venomwave: '#a8e05a' };
+  const COLOR = { bard: '#ffd27a', shaman: '#8ff0d0', wildFae: '#ffe08c', sandShaman: '#5fe0d0', capShaman: '#9af0d8', rosePiper: '#ffb0c8', springMage: '#7fe8ff', mirrorArcher: '#e6f0ff', sunSinger: '#ffe066', usurer: '#ffe066', mage: '#ff9a4a', cleric: '#ffe9a0', archer: '#c8443c', imp: '#ff9a4a', frostMage: '#9fe4ff', cultist: '#ff8a4a', sporeling: '#b6e05a', gobArcher: '#8fbf4f', skelArcher: '#8f86a8', sandArcher: '#d8a84a', clockArcher: '#e0b050',
     tideSpirit: '#7fd8ff', siren: '#a8c8f0', petalMage: '#ff9ac0', stormHawk: '#fff27a', stormSpirit: '#fff27a', stormLord: '#fff27a', bogWitch: '#8fd06a', mirrorMage: '#e6d0ff', mirrorQueen: '#e6d0ff', bloodBat: '#ff5a6a', bloodMage: '#ff5a6a', sunPriest: '#ffe066', ashSeer: '#ff8a4a', ashBat: '#ffb04a', iceSpirit: '#9fe4ff', fireSpirit: '#ff9a4a' };
   const tint = (u, skill) => SPELL[skill] || COLOR[u.look.cls || u.look.kind] || '#c08cff';
 
@@ -27,8 +27,8 @@
     function hit(e) {
       const a = get(e.id); if (!a) return; const c = view.chest(a), p = view.unit();
       a.hp = e.hp; a.shield = e.shield; if (!e.dot) { const src = get(e.src), d = src && Math.hypot(a.x - src.x, a.y - src.y); a.hurt = 0.16; a.from = d ? { x: (a.x - src.x) / d, y: (a.y - src.y) / d } : null; } // darbenin geldiği yönden geri savrulur
-      if (!view.still) fx.burst(c.x, c.y, { n: e.crit ? 14 : e.dot ? 3 : 6, colors: e.dot ? ['#b6e05a', '#7fae3a'] : e.crit ? ['#fff0b8', '#ffb35c', '#e2562a'] : ['#ffffff', '#ffd98a'], speed: e.crit ? 90 : 55, life: 0.4 });
-      if (numbers) fx.text(c.x + (Math.random() - 0.5) * 14 * p, c.y - view.size(a) * 0.3, e.crit ? e.n + '!' : String(e.n), e.dot ? '#c6ef6a' : e.crit ? '#ffd24a' : a.u.side === 'ally' ? '#ff9a98' : '#ffffff', false, e.crit);
+      if (!view.still) fx.burst(c.x, c.y, { n: e.crit ? 14 : e.dot ? 3 : 6, colors: e.color ? [e.color, '#ffffff'] : e.dot ? ['#b6e05a', '#7fae3a'] : e.crit ? ['#fff0b8', '#ffb35c', '#e2562a'] : ['#ffffff', '#ffd98a'], speed: e.crit ? 90 : 55, life: 0.4 });
+      if (numbers) fx.text(c.x + (Math.random() - 0.5) * 14 * p, c.y - view.size(a) * 0.3, e.crit ? e.n + '!' : String(e.n), e.color || (e.dot ? '#c6ef6a' : '') || (e.crit ? '#ffd24a' : a.u.side === 'ally' ? '#ff9a98' : '#ffffff'), false, e.crit);
       if (e.crit) view.shake(4); if (!e.dot) G.sfx(e.crit ? 'crit' : 'hit');
     }
     function death(e) {
@@ -38,8 +38,8 @@
     function skill(e) {
       const a = get(e.id); if (!a) return; if (e.kind === 'leap') view.blink(a); G.sfx(e.kind === 'taunt' ? 'shield' : 'skill'); const c = view.chest(a);
       fx.text(a.x, a.y - view.size(a) * 0.8, e.name, a.u.side === 'ally' ? '#9af0d4' : '#ffb0ae', true);
-      if (['taunt', 'buff', 'heal', 'healAll', 'summon'].includes(e.kind)) {
-        view.act(a, 'cast', 0.35); fx.ring(a.x, a.y, view.size(a) * (e.kind === 'heal' ? 0.5 : 0.95), { taunt: '#bfe0ff', buff: '#ffb35c', summon: '#c08cff' }[e.kind] || '#9af0a4', 0.5);
+      if (['taunt', 'buff', 'heal', 'healAll', 'summon', 'call'].includes(e.kind)) {
+        view.act(a, 'cast', 0.35); fx.ring(a.x, a.y, view.size(a) * (e.kind === 'heal' ? 0.5 : 0.95), { taunt: '#bfe0ff', buff: '#ffb35c', summon: '#c08cff', call: '#8ff0e8' }[e.kind] || '#9af0a4', 0.5);
         if (!view.still) fx.burst(c.x, c.y, { n: 12, up: true, grav: -30, colors: e.kind.startsWith('heal') ? ['#eaffd8', '#8ee89a'] : ['#ffe9a0', '#ffb35c'], speed: 50, life: 0.7, spread: view.size(a) * 0.25 });
       }
     }
@@ -50,7 +50,7 @@
     }
     // Büyük yetenek: sahne kararır, vuruş kısa bir hazırlıktan sonra iner
     function ult(e) {
-      const a = get(e.id); if (!a) return 0; if (e.kind === 'whirl' || e.kind === 'execute') view.blink(a);
+      const a = get(e.id); if (!a) return 0; if (['whirl', 'execute', 'dive'].includes(e.kind)) view.blink(a);
       const t = e.target != null && get(e.target), z = view.size(a), p = view.unit(), all = e.targets.map(get).filter(Boolean); if (t) view.aimAt(a, t); view.dim(); onUlt(a.u); G.sfx('ult');
       view.act(a, t && a.u.style === 'melee' ? 'attack' : 'cast', 0.4); fx.ring(a.x, a.y, z, '#ffd98a', 0.45);
       const blast = (c, r, colors, n = 40) => { fx.ring(c.x, c.y + r * 0.4, r * 1.5, colors[0], 0.5); if (!view.still) fx.burst(c.x, c.y, { n, colors, speed: 120, life: 0.7, spread: r * 0.4 }); };
@@ -58,6 +58,9 @@
       if (e.kind === 'execute' && t) { later(0.12, () => { const c = view.chest(t); fx.slash(c.x, c.y, z * 0.7, 0.7, '#c08cff', true); fx.slash(c.x, c.y, z * 0.7, 2.4, '#ffffff', true); blast(c, z * 0.4, ['#c08cff', '#5b4a78', '#ffffff'], 26); view.shake(6); G.sfx('crit'); }); return 0.18; }
       if (e.kind === 'rain') { all.forEach((o, i) => { for (let k = 0; k < 4; k++) later(0.05 * k + (i % 3) * 0.03, () => { const c = view.chest(o), dx = (Math.random() - 0.5) * z * 0.5; fx.shot(c.x + dx - 70 * p, c.y - 130 * p, c.x + dx, c.y, { life: 0.26, arrow: true, color: '#ffd24a' }); }); }); later(0.32, () => { view.shake(5); G.sfx('crit'); }); return 0.32; }
       if (e.kind === 'comet' && t) { const c = view.chest(t); fx.shot(c.x - 90 * p, c.y - 150 * p, c.x, c.y, { life: 0.42, r: 7, color: '#ff7a3c', aim: () => view.chest(t) }); later(0.42, () => { blast(view.chest(t), view.tile(), ['#ff9a4a', '#fff0b8', '#e2562a'], 60); view.shake(11); G.sfx('boom'); }); return 0.42; }
+      if (e.kind === 'dive' && t) { later(0.14, () => { const c = view.chest(t); fx.shot(c.x, c.y - 170 * p, c.x, c.y, { life: 0.16, r: 5, color: '#fff0b8' }); }); later(0.3, () => { for (const o of all) { const c = view.chest(o); fx.slash(c.x, c.y, z * 0.55, 1.57, '#ffe08c', true); blast(c, z * 0.35, ['#ffe08c', '#bfe8ff', '#ffffff'], 16); } fx.lane(a.x, view.width(), t.y, '#ffe08c'); view.shake(9); G.sfx('boom'); }); return 0.3; }
+      if (e.kind === 'pack') { for (let i = 0; i < 6; i++) later(i * 0.05, () => { const y = view.cell(0, i % 4).y + view.tile() * 0.7; fx.shot(0, y, view.width(), y - 6 * p, { life: 0.42, r: 5, color: i % 2 ? '#8ff0e8' : '#d8fff8' }); }); later(0.28, () => { for (const o of all) blast(view.chest(o), z * 0.3, ['#8ff0e8', '#4a86a8', '#ffffff'], 12); view.shake(6); G.sfx('boom'); }); return 0.28; }
+      if (e.kind === 'encore') { G.sfx('heal'); for (const o of all) for (let i = 0; i < 2; i++) later(0.1 + i * 0.16, () => { fx.ring(o.x, o.y, z * (0.45 + i * 0.25), i ? '#ffd27a' : '#ff9ac0', 0.6); if (!view.still) fx.burst(o.x, o.y, { n: 8, up: true, grav: -30, colors: ['#ffd27a', '#ff9ac0', '#ffffff'], speed: 60, life: 0.8, spread: z * 0.3 }); }); return 0.15; }
       later(0.12, () => G.sfx(e.kind === 'dawn' ? 'heal' : 'shield')); for (const o of all) later(0.12, () => { fx.ring(o.x, o.y, z * 0.6, e.kind === 'dawn' ? '#fff0b8' : '#bfe0ff', 0.6); if (!view.still) fx.burst(o.x, o.y, { n: 14, up: true, grav: -40, colors: e.kind === 'dawn' ? ['#fff6d8', '#ffe08c', '#9af0a4'] : ['#eef6ff', '#bfe0ff'], speed: 60, life: 0.9, spread: z * 0.25 }); });
       return 0.15;
     }
@@ -70,13 +73,14 @@
     function phase(e) { const a = get(e.id); if (!a) return; const z = view.size(a), c = view.chest(a); view.act(a, 'cast', 0.5); view.dim(0.7); view.shake(10); G.sfx('charge'); fx.text(a.x, a.y - z * 0.85, e.name + '!', '#ff9a4a', true); fx.ring(a.x, a.y, z * 1.2, '#ff5a3c', 0.7); if (!view.still) fx.burst(c.x, c.y, { n: 40, up: true, grav: -40, colors: ['#ff5a3c', '#ffd24a', '#ffffff'], speed: 110, life: 0.9, spread: z * 0.3 }); }
     // Bölge olayı: adı ortada yazar, etkilenen herkesin üstünde kendi rengiyle belirir
     function regional(e) {
-      const all = e.targets.map(get).filter((a) => a && a.fall < 0), p = view.unit(), mid = view.cell(3, 0); G.sfx({ heal: 'heal', shield: 'shield', gild: 'shield', stun: 'crack' }[e.kind] || 'charge'); fx.text(mid.x + mid.w, mid.y, e.name, e.color, true);
+      const all = e.targets.map(get).filter((a) => a && a.fall < 0), p = view.unit(), mid = view.cell(3, 0); if (e.name) G.sfx({ heal: 'heal', shield: 'shield', gild: 'shield', stun: 'crack', spirit: 'skill', sleep: 'skill' }[e.kind] || 'charge'); if (e.name) fx.text(mid.x + mid.w, mid.y, e.name, e.color, true);
       if (e.kind === 'lane') { const c = view.cell(0, e.lane); fx.lane(0, view.width(), c.y + c.h * 0.8, e.color); }
       for (const a of all) {
         const c = view.chest(a), z = view.size(a); fx.ring(a.x, a.y, z * 0.55, e.color, 0.5); if (view.still) continue;
         if (e.kind === 'strongest' || e.kind === 'back') for (let y = c.y - 170 * p, x = c.x; y < c.y; y += 14 * p) { const nx = c.x + (Math.random() - 0.5) * 16 * p; fx.shot(x, y, nx, y + 14 * p, { life: 0.16, color: e.color, r: 1 }); x = nx; }
         fx.burst(c.x, c.y, { n: 10, up: e.kind !== 'all', grav: e.kind === 'heal' ? -40 : 30, colors: [e.color, '#ffffff'], speed: 60, life: 0.7, spread: z * 0.3 });
       }
+      if (e.kind === 'slow' && !view.still) for (let i = 0; i < 14; i++) later(i * 0.05, () => { const y = view.cell(0, 0).y + Math.random() * view.tile() * 4; fx.shot(view.width(), y, 0, y + 10 * p, { life: 0.5, r: 1 + (i % 3), color: i % 2 ? e.color : '#e8b870' }); }); // kum sahayı boydan boya geçer
       if (e.kind === 'strongest') view.shake(5);
     }
     // Aynı adımda gelen vuruşlar, onları başlatan saldırının gecikmesini paylaşır

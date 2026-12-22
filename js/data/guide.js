@@ -1,6 +1,6 @@
 // Öğretici adımları. Her rehber bir kez gösterilir ve kayda "g-ad" olarak yazılır.
 // slim: ekranı kapatmayan ince şerit, adımlarında dock: 'top' | 'bottom'.
-// screen: hangi ekranda, when: koşul, cue: bu öğe ekranda belirince (savaş içi), steps: { at: seçici, text, tap: öğeye dokununca geçer }
+// screen: hangi ekranda, when: koşul, cue: bu öğe ekranda belirince (savaş içi ya da ekranın bir sekmesi), steps: { at: seçici, text, tap: öğeye dokununca geçer }
 (function () {
   const D = globalThis.G.data, S = () => globalThis.G.state, first = (s) => s.cleared === 0 || s.guideAgain; // guideAgain: ayarlardan yeniden açıldı
   D.guides = [
@@ -12,11 +12,11 @@
       { at: '.go .primary', text: 'Dizilim tamamsa savaşı başlat.', tap: true }] },
     { id: 'fight', screen: 'fight', when: first, steps: [
       { at: '.battle-hud', text: 'Ekibin kendi kendine dövüşür. Üstte iki tarafın canı, sağda savaş hızı var.' },
-      { at: '.ults', text: 'Portreler savaştıkça öfkeyle dolar. Dolunca büyük yeteneği sen kullanırsın.' }] },
-    { id: 'ult', screen: 'fight', cue: '.ult.ready', when: (s) => (s.cleared < 12 || s.guideAgain) && !S().autoUlt(), steps: [{ at: '.ult.ready', text: 'Öfke doldu! Büyük yeteneği kullanmak için dokun.', tap: true }] },
+      { at: '.ults', text: 'Ekibin burada. Bir karakter 10. seviyeye gelince büyük yeteneği açılır, onu sen kullanırsın.' }] },
+    { id: 'ult', screen: 'fight', cue: '.ult.ready', when: () => !S().autoUlt(), steps: [{ at: '.ult.ready', text: 'Portre öfkeyle doldu! Büyük yeteneği kullanmak için dokun.', tap: true }] },
     { id: 'flee', screen: 'fight', cue: '.flee', when: () => !S().autoUlt(), steps: [{ at: '.flee', text: 'Boss yeri işaretledi. Süre dolmadan dokun, ekibin alandan çıksın.', tap: true }] },
     { id: 'break', screen: 'fight', cue: '.ult.ready.break', when: () => !S().autoUlt(), steps: [{ at: '.ult.ready.break', text: 'Boss güç topluyor. Şimdi vuran bir büyük yetenek hamlesini kırar ve onu sersemletir.', tap: true }] },
-    { id: 'auto', screen: 'fight', when: () => S().autoOpen(), steps: [{ at: '.auto', text: 'Oto açıldı: istersen büyük yetenekleri buradan otomatiğe alabilirsin. Sonsuz nöbette kendiliğinden açıktır.' }] },
+    { id: 'auto', screen: 'fight', when: () => S().autoOpen() && !!document.querySelector('.ult:not(.shut)'), steps: [{ at: '.auto', text: 'Oto açıldı: istersen büyük yetenekleri buradan otomatiğe alabilirsin. Sonsuz nöbette kendiliğinden açıktır.' }] },
     { id: 'result', screen: 'result', when: (s) => (s.cleared === 1 || s.guideAgain) && !document.querySelector('.result.lose'), slim: true, // yenilgide ödül kutusu yok. Sayılar durunca açılır (result.js)
       steps: [
       { at: '.xp-card', dock: 'bottom', text: 'Savaşan herkes tecrübe kazanır. Mavi çubuk dolunca seviye atlar.' },
@@ -28,11 +28,26 @@
       { at: '[data-k=take]', text: 'Biriken sandığı buradan toplarsın.' },
       { at: '[data-k=squad]', text: 'Kimin savaşacağını buradan değiştir. Ekip düşerse nöbet birkaç dalga geriden sürer.' }] },
     { id: 'team', screen: 'map', when: (s) => s.cleared >= 2, steps: [{ at: '#nav [data-k=roster]', text: 'Yeni eşya ve altının var. Ekibini güçlendirme zamanı.', tap: true }] },
-    { id: 'roster', screen: 'roster', when: () => true, steps: [
-      { at: '.hero-panel', text: 'Yuvalara dokunup eşya seç. Karakterin gücü ve özellikleri altta yazar.' },
-      { at: '.tabbar', text: 'Gelişim sekmesinde altınla seviye, parçayla yıldız yükselir. Yıldız, seviye sınırını da açar.' },
-      { at: '.left-foot button', text: 'Tek dokunuşla herkese çantadaki en iyi eşyayı takar.' }] },
+    // Ekip: kadro kartları, sonra karakterin her sayfası ilk açılışında kendini anlatır
+    { id: 'kadro', screen: 'roster', cue: '.members', when: () => true, steps: [
+      { at: '.suit', text: 'Tek dokunuşla herkese çantadaki en iyi eşyayı takar.' },
+      { at: '.member', text: 'Karakterlerin burada. Sayfasını açmak için birine dokun.', tap: true }] },
+    { id: 'bench', screen: 'roster', cue: '.members', when: () => S().reserves().length > 0, steps: [
+      { at: '[data-k=t-bench]', text: 'Sahaya en fazla 6 kişi çıkar. Diğerleri Yedek sekmesinde bekler, onlar da tecrübe alır.' }] },
+    { id: 'gear', screen: 'roster', cue: '.bag', when: () => true, steps: [
+      { at: '.stage-row', text: 'Karakterin dört eşya yuvası var. Bir yuvaya dokununca ona uyan eşyalar yanda çıkar.' },
+      { at: '.bag', text: 'Eşyaya dokunup takılı olanla karşılaştır, sonra tak. ▲ işareti daha iyisini gösterir.' },
+      { at: '[data-k=t-growth]', text: 'Seviye ve yıldız Gelişim sekmesinde yükselir. Dokun.', tap: true }] },
+    { id: 'growth', screen: 'roster', cue: '.growth', when: () => true, steps: [
+      { at: '.growth', text: 'Altınla seviye, parçayla yıldız yükselir. Yıldız, seviye sınırını da açar.' }] },
+    { id: 'skills', screen: 'roster', cue: '.skill-cards', when: () => true, slim: true, steps: [
+      { at: '.skill-cards', dock: 'bottom', text: 'Her karakterin üç yeteneği var: ilki baştan açık, büyük yetenek 10, sonuncusu 30. seviyede açılır.' }] },
+    { id: 'traits', screen: 'roster', cue: '.trait-cards', when: () => true, slim: true, steps: [
+      { at: '.trait-cards', dock: 'bottom', text: 'Irk ve sınıf dövüşünü, köken hangi bölgede güçlü olduğunu belirler. Anlaşan ırklar sahada birlikteyken takım güçlenir.' }] },
     { id: 'shop', screen: 'map', when: (s) => s.cleared >= 3 && globalThis.G.shop.ready(), steps: [{ at: '#nav [data-k=shop]', text: 'Mağaza açık. Her gün ücretsiz bir sandığın var. Elmasını ise iyi sakla.', tap: true }] },
-    { id: 'event', screen: 'prep', cue: '.region-event', when: (s) => s.cleared >= 100, steps: [{ at: '.region-event', text: 'Bu bölgenin kendi olayı var. Dizilimini buna göre kur.' }] },
+    { id: 'chests', screen: 'shop', cue: '.offers.chest', when: () => true, steps: [
+      { at: '.offer .i-mark', text: 'Sandıktan ne çıkabileceğini görmek için i işaretine dokun.' },
+      { at: '.shop-tabs', text: 'Altın ve elmas kendi sekmelerinde.' }] },
+    { id: 'event', screen: 'prep', cue: '.region-event', when: (s) => s.cleared >= 10, steps: [{ at: '.region-event', text: 'Her bölgenin savaşı değiştiren bir özelliği var. Dizilimini buna göre kur.' }] },
   ];
 })();

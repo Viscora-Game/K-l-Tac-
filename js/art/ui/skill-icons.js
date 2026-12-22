@@ -9,7 +9,19 @@
   const drop = (S, x, y, k, c) => S.put(S.or(S.el(x, y, 2.6 * k, 2.6 * k), S.poly([[x - 2.4 * k, y - k], [x, y - 5 * k], [x + 2.4 * k, y - k]])), c);
   const rays = (S, x, y, a, b, n, c, from = 0, span = Math.PI * 2) => { for (let i = 0; i < n; i++) { const t = from + (span * i) / n; S.put(S.seg(x + Math.cos(t) * a, y + Math.sin(t) * a, x + Math.cos(t) * b, y + Math.sin(t) * b, 1.8), c); } };
   const cross = (S, x, y, k, c) => S.put(S.or(S.box(x - k, y - k * 3, k * 2, k * 6), S.box(x - k * 3, y - k, k * 6, k * 2)), c);
+  const note = (S, x, y, k, c) => S.put(S.or(S.el(x, y, 2.4 * k, 1.9 * k), S.box(x + 1.2 * k, y - 8 * k, 1.5 * k, 8 * k), S.poly([[x + 1.2 * k, y - 8 * k], [x + 5.4 * k, y - 5.6 * k], [x + 5 * k, y - 3 * k], [x + 2.4 * k, y - 5 * k]])), c);
+  const spear = (S, x0, y0, x1, y1) => { const m = Math.hypot(x1 - x0, y1 - y0), u = (x1 - x0) / m, v = (y1 - y0) / m; S.put(S.seg(x0, y0, x1, y1, 1.8), '#b98a55'); S.put(S.poly([[x1 + u * 4, y1 + v * 4], [x1 - v * 2.6, y1 + u * 2.6], [x1 - u * 2.4, y1 - v * 2.4], [x1 + v * 2.6, y1 - u * 2.6]]), STEEL); };
+  const paw = (S, x, y, k, c) => { S.put(S.el(x, y + 2 * k, 3.6 * k, 3 * k), c); for (const [a, b] of [[-4, -1.6], [-1.5, -4], [1.7, -4], [4.2, -1.6]]) S.put(S.el(x + a * k, y + b * k, 1.4 * k, 1.7 * k), c); };
   const DRAW = {
+    skewer(S) { spear(S, 2, 18, 15, 5); S.put(S.or(S.seg(3, 10, 8, 5, 1.4), S.seg(10, 17, 15, 12, 1.4)), GLOW, flat); },
+    spearwall(S) { for (const x of [4, 10, 16]) spear(S, x, 18, x, 6); S.put(S.box(1, 12, 18, 2.6), '#8a5a34'); },
+    march(S) { S.put(S.el(10, 13, 7.4, 5), '#c0453a'); S.put(S.el(10, 9.6, 7.4, 3), '#f4ead6'); S.put(S.or(S.seg(3, 2, 9, 9, 1.6), S.seg(17, 2, 11, 9, 1.6)), '#b98a55'); },
+    lullaby(S) { arc(S, 8, 11, 7, GLOW, 3.6, -2.4); note(S, 13, 15, 0.9, '#c8a8ff'); },
+    spiritcall(S) { rays(S, 10, 10, 7, 9.4, 8, '#4a86a8'); paw(S, 10, 10, 1.25, '#8fe0e0'); },
+    roots(S) { S.put(S.or(S.seg(3, 18, 7, 11, 2.6), S.seg(7, 11, 4, 4, 2), S.seg(10, 18, 10, 8, 2.6), S.seg(10, 8, 13, 3, 2), S.seg(17, 18, 14, 12, 2.6), S.seg(14, 12, 17, 7, 2)), '#7a5a3c'); for (const [x, y] of [[5, 7], [12, 6], [16, 10]]) S.put(S.el(x, y, 1.8, 1.4), TOXIC, flat); },
+    dive(S) { spear(S, 13, 2, 9, 12); S.put(S.poly([[1, 18], [5, 13], [8, 16], [10, 14], [13, 16], [16, 12], [19, 18]]), FIRE); S.put(S.or(S.seg(5, 2, 4, 9, 1.4), S.seg(17, 5, 16, 10, 1.4)), GLOW, flat); },
+    encore(S) { rays(S, 10, 10, 6, 9.4, 8, GLOW); note(S, 7, 14, 1.15, '#ff9ac0'); },
+    pack(S) { paw(S, 7, 7, 0.95, '#8fe0e0'); paw(S, 13.4, 13.6, 0.95, '#d8fff8'); },
     cleave(S) { arc(S, 11, 9, 8, '#e8edf2', -4, 3.4); sword(S, 3, 17, 13, 6); },
     warcry(S) { S.put(S.poly([[2, 8], [6, 7.4], [13, 3], [13, 17], [6, 12.6], [2, 12]]), GOLD); S.put(S.el(13, 10, 2, 7), '#8a5a34'); for (const y of [5, 10, 15]) S.put(S.seg(16.4, y, 19, y + (y - 10) * 0.3, 1.6), FIRE, flat); },
     taunt(S) { shield(S, 10, 10, 1.05, '#c0453a'); S.put(S.box(8.8, 5, 2.6, 6), '#fff0b8', flat); S.put(S.box(8.8, 12.4, 2.6, 2.4), '#fff0b8', flat); },

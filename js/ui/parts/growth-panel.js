@@ -6,11 +6,11 @@
   const gains = (c, change, extra) => { const now = S.charStats(c), next = S.charStats({ ...c, ...change }); return h('ul.gains', null, Object.keys(LABEL).filter((k) => Math.round(next[k]) > Math.round(now[k])).map((k) => h('li.stat-' + k, null, h('b', null, '+' + fmt(k, next[k] - now[k])), LABEL[k])), extra); };
 
   function levelBox(c, re) {
-    const gold = S.get().gold, need = P.xpNeed(c.level), cap = S.levelCap(c), top = c.level >= P.maxLevel, wait = !top && c.level >= cap, open = !top && !wait, steps = [1, Math.min(5, cap - c.level)].filter((n, i) => n > i);
+    const gold = S.get().gold, need = P.xpNeed(c.level), cap = S.levelCap(c), top = c.level >= P.maxLevel, wait = !top && c.level >= cap, next = S.learns(c).find((k) => !k.known), open = !top && !wait, steps = [1, Math.min(5, cap - c.level)].filter((n, i) => n > i);
     return h('section', null, h('div.head', null, h('h3', null, T`Seviye ${c.level}`), h('small.dim', null, top ? T`En yüksek seviye` : wait ? T`Seviye sınırında` : T`${G.lang.num(c.xp)}/${G.lang.num(need)} TP`)),
       h('div.bar.xp', null, h('i', { style: { width: (open ? (c.xp / need) * 100 : 100) + '%' } })),
       wait && h('p.cap-note', null, G.sprites.ui('lock', 24), T`Devam etmek için yıldızını yükselt.`),
-      open && gains(c, { level: c.level + 1 }),
+      open && gains(c, { level: c.level + 1 }, next && h('li.cap-up', null, T`${next.unlock}. seviyede: ${next.name}`)),
       open && h('div.pair', null, steps.map((n) => { const sum = S.trainCost(c, n), ok = gold >= sum; return h('button' + (ok && n === 1 ? '.primary' : ''), { 'data-sfx': 'level', 'data-k': 'lv' + n, disabled: !ok, onclick: () => { S.train(c.id, n); re('level'); } }, h('span', null, T`+${n} seviye`), price(sum, ok)); })));
   }
   function starBox(c, re) {

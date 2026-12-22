@@ -27,6 +27,7 @@
       S.put(ball(17.5, 0, 3.4), o.orb || '#f0843a'); S.put(ball(18, 0.6, 1.3), '#ffe9ae', { flat: true, line: false });
     }
     if (type === 'spear') { S.put(seg(-14, 13, 2), WOOD); S.put(poly([12, -2.6], [15, -2.8], [22, 0], [15, 2.8], [12, 2.6]), steel); S.put(seg(11, 12.6, 3), GOLD); }
+    if (type === 'lute') { S.put(seg(-5, 7, 2.2), WOOD); S.put(poly([6, -1.4], [10.6, -3.6], [11.4, -1.2], [7.6, 1.6]), '#5a3524'); S.put(S.or(ball(-10.4, 0, 5.6), ball(-5.4, 0, 3.8)), o.wood || '#d08a42', { skin: true }); S.put(ball(-7.4, 0, 1.5), '#4a2a20', { flat: true, line: false }); S.put(seg(-13.4, -12.8, 3.4), '#5a3524', { flat: true, line: false }); S.put(seg(-12, 7, 0.6), '#fff0c4', { flat: true, line: false }); } // el sapta, gövdesi karna yaslı
     if (type === 'bow') { // yön: okun gittiği taraf
       const q0 = o.size || 1, pts = []; for (let i = -10; i <= 10; i++) pts.push([3.5 - (i / 10) ** 2 * 7 * q0, i * 1.35 * q0]);
       const pull = o.pull || 0, tx = 3.8 - 7 * q0, tipA = P(tx, -13 * q0), tipB = P(tx, 13 * q0), mid = P(tx - pull, 0);

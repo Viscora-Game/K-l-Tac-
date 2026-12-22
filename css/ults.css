@@ -4,7 +4,7 @@
 .ult { position: relative; overflow: hidden; display: flex; align-items: center; gap: 4px; min-height: 58px; padding: 0 6px 0 0; text-align: left; line-height: 1.15; isolation: isolate; }
 .ult span { min-width: 0; } .ult b, .ult small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ult small { color: var(--dim); }
 .ult .rage { position: absolute; inset: 0; z-index: -1; transform-origin: bottom; background: linear-gradient(#e8823a, #7a2f2c); opacity: .6; }
-.ult:disabled { filter: none; cursor: default; } .ult.dead { filter: grayscale(1) brightness(.55); }
+.ult:disabled { filter: none; cursor: default; } .ult.dead { filter: grayscale(1) brightness(.55); } .ult.shut > canvas:not(:nth-of-type(1)) { opacity: .75; } .ult.shut > canvas:first-of-type { position: absolute; left: 0; bottom: 0; z-index: 1; width: 20px !important; height: 20px !important; margin: 0; }
 .ult.ready { border-image-source: var(--f-primary); animation: rage .7s steps(5) infinite alternate; } .ult.ready .rage { opacity: 0; } .ult.ready b { color: #2a1408; text-shadow: none; } .ult.ready small { color: #4a220c; font-weight: 700; text-shadow: none; }
 @keyframes rage { to { transform: translateY(-3px); filter: brightness(1.18); } }
 .ult.break { border-image-source: var(--f-danger); } .ult.ready.break b, .ult.ready.break small { color: #fff0b8; } .ult.queued { border-image-source: var(--f-chosen); }
@@ -14,7 +14,6 @@
 .cut-in small, .cut-in b { display: block; } .cut-in b { font: 700 clamp(1.4rem, 5vh, 2.4rem)/1.1 var(--title); color: var(--gold); text-shadow: 0 3px 0 #5a2a28; } .cut-in canvas { margin-block: -6px; }
 .wrath { position: absolute; left: 50%; top: 74px; transform: translateX(-50%); width: min(460px, 60%); padding: 3px 10px; display: grid; grid-template-columns: auto minmax(60px, 1fr); align-items: center; gap: 0 10px; line-height: 1.2; background: rgba(48, 12, 20, .92); box-shadow: 0 0 0 2px #0b0812, 0 0 0 4px #c25a62; pointer-events: none; }
 .wrath b { font: 700 1.15rem var(--title); color: #ffb0a4; } .wrath .meter i { background: #ff5a3c; box-shadow: inset 0 4px 0 #ffd24a; } .wrath small { grid-column: 1 / -1; text-align: center; color: #ffe3c0; }
-.big-skill b { color: var(--gold); }
 @media (max-width: 900px) { .ults { gap: 5px; padding-inline: 5px; } .ult-row { gap: 3px; } .ult canvas { width: 36px !important; height: 36px !important; } .ult small { font-size: .7rem; } .ult b { font-size: .84rem; } .auto { min-width: 60px; padding-inline: 2px; } }
 @media (max-height: 460px) { .ults { padding-block: 2px 3px; } .ult { min-height: 44px; } .cut-in canvas { width: 60px !important; height: 60px !important; } .wrath { top: 50px; padding-block: 1px 3px; } .wrath b { font-size: 1rem; } .wrath small { display: none; } }
 /* Boss alanından kaçma düğmesi, kilitli otomatik */

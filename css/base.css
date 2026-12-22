@@ -5,8 +5,8 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
-html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
-body { background: #0b0812; color: var(--ink); font: 16px/1.4 "Trebuchet MS", "Segoe UI", sans-serif; display: grid; place-items: center; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; touch-action: pan-x pan-y; /* çift parmakla yakınlaşma yok */ }
+body { background: #0b0812; color: var(--ink); font: 16px/1.4 "Trebuchet MS", "Segoe UI", sans-serif; display: grid; place-items: center; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 input, textarea { -webkit-user-select: text; user-select: text; }
 [hidden] { display: none !important; }
 

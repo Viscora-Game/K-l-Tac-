@@ -35,3 +35,7 @@
 .level input { appearance: none; min-height: 0; padding: 0; border: 0; width: clamp(120px, 24vw, 220px); height: 44px; background: none; cursor: pointer; }
 .level input::-webkit-slider-runnable-track { height: 12px; background: var(--deep); box-shadow: 0 0 0 2px #0b0812, 0 0 0 4px #8a6a4a; } .level input::-moz-range-track { height: 12px; background: var(--deep); box-shadow: 0 0 0 2px #0b0812, 0 0 0 4px #8a6a4a; }
 .level input::-webkit-slider-thumb { appearance: none; width: 20px; height: 28px; margin-top: -8px; background: var(--gold); box-shadow: 0 0 0 2px #0b0812, inset 0 4px 0 #fff6d0, inset 0 -4px 0 #c9853a; } .level input::-moz-range-thumb { width: 20px; height: 28px; border: 0; border-radius: 0; background: var(--gold); box-shadow: 0 0 0 2px #0b0812, inset 0 4px 0 #fff6d0, inset 0 -4px 0 #c9853a; }
+
+/* Gizlilik politikası penceresi: başlık ve Kapat yerinde kalır, metin kayar */
+.veil.privacy { position: fixed; z-index: 10; text-align: left; } .privacy .panel { width: min(720px, 94vw); height: min(620px, 92dvh); display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 8px; }
+.privacy header { display: flex; align-items: center; justify-content: space-between; gap: 10px; } .privacy h2 { margin: 0; } .privacy-text { overflow: hidden auto; padding-right: 10px; overflow-wrap: anywhere; line-height: 1.5; } .privacy-text h3 { margin: 14px 0 4px; } .privacy-text p { margin: 0 0 8px; }

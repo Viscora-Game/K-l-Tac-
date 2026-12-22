@@ -25,7 +25,7 @@ module.exports = (G, assert) => {
     for (let i = 0; i < 6000 && !f.over; i++) { G.battle.step(f); const ch = f.units.some((u) => !u.dead && u.charge > 0); assert(!(ch && f.zone), 'alan ve hazırlık çakıştı'); zones += !!f.zone; charges += ch; } assert(zones && charges); }
 
   // Bölge olayı: kalkan hasarı emer, şifa kimsenin istatistiğine yazılmaz
-  { const st = D.stages.find((x) => D.events[x.theme] && !['heal', 'shield', 'rage', 'stun', 'gild'].includes(D.events[x.theme].kind)), f = G.battle.create(st, 3, false); f.units.forEach((u) => { u.shield = 1e6; }); const hp = f.units.map((u) => u.hp);
+  { const st = D.stages.find((x) => D.events[x.theme] && ['lane', 'all', 'strongest'].includes(D.events[x.theme].kind)), f = G.battle.create(st, 3, false); f.units.forEach((u) => { u.shield = 1e6; }); const hp = f.units.map((u) => u.hp);
     f.event.left = 0; G.events.tick(f, 0.1); assert.deepEqual(f.units.map((u) => u.hp), hp); assert(f.units.some((u) => u.shield < 1e6)); }
   { const st = D.stages.find((x) => D.events[x.theme] && D.events[x.theme].kind === 'heal'), f = G.battle.create(st, 3, false); f.units.forEach((u) => { u.hp = Math.round(u.maxHp / 2); }); const u0 = f.units[0], was = u0.hp;
     f.event.left = 0; G.events.tick(f, 0.1); assert(u0.hp > was); assert.equal(u0.healed, 0); }
