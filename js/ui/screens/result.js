@@ -26,7 +26,7 @@
     const tiles = G.lootTiles(res);
 
     const el = h('section.result' + (res.win ? '' : '.lose'), { onclick: () => { t = 99; } }, back,
-      h('header', null, h('h1', null, res.win ? T`Zafer` : timeout ? T`Süre doldu` : T`Yenilgi`), h('p', null, T`Bölüm ${index + 1}, ${st.name}${res.bench && res.bench.length ? T`. Yedekler +${G.lang.num(res.benchXp)} TP aldı` : ''}`)),
+      h('header', null, h('h1', null, res.win ? T`Zafer` : timeout ? T`Süre doldu` : T`Yenilgi`), h('p', null, T`Bölüm ${index + 1}, ${st.name}`)),
       h('ul.xp-cards', { 'aria-label': T`Karakterlerin kazandığı tecrübe` }, cards.map((c) => c.el)),
       h('ul.loot', { 'aria-label': T`Ödüller` }, tiles.length ? tiles.map((x) => x.el) : loss(index)),
       h('footer', null, buttons(index, res)), front);

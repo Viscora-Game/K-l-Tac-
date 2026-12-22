@@ -16,8 +16,8 @@ module.exports = (G, assert) => {
   const b = E.create(3, 7, true, null, new Map([['hero', 0.25], ['bram', 0]])), of = (id) => b.units.find((u) => u.charId === id);
   assert.equal(of('hero').hp, Math.round(of('hero').maxHp * 0.25)); assert(!of('bram')); assert.equal(of('ilyra').hp, of('ilyra').maxHp);
 
-  // Yedekler sonsuz nöbette de payını alır; günlük hak yerel gece yarısında yenilenir
-  S.unplace('ilyra'); const il = s.chars.ilyra; il.xp = 0; c.xp = 0; const noon = new Date(2026, 0, 5, 12).getTime(); s.wave = undefined; E.reward(1, noon); assert(il.xp > 0 || il.level > 1);
+  // Yedekler sonsuz nöbette de tecrübe almaz; günlük hak yerel gece yarısında yenilenir
+  S.unplace('ilyra'); const il = s.chars.ilyra; il.xp = 0; c.xp = 0; const noon = new Date(2026, 0, 5, 12).getTime(); s.wave = undefined; E.reward(1, noon); assert(il.xp === 0);
   E.reward(2, new Date(2026, 0, 5, 23, 59).getTime()); assert.equal(s.wave.count, 2); E.reward(3, new Date(2026, 0, 6, 0, 1).getTime()); assert.equal(s.wave.count, 1);
 
   // İşaretli alan ile boss'un büyük hazırlığı üst üste binmez

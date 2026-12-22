@@ -2,6 +2,7 @@
 (function () {
   const G = globalThis.G, D = G.data;
   D.perBiome = 10;
+  D.xpRate = 0.85; // bütün tecrübe kazançlarının katı: nöbet ve kamp da bölümün tecrübesinden pay alır
 
   // Belirli bölümlere bağlı hikâye ve elle verilmiş ayarlar (0'dan başlayan bölüm numarası)
   const STORY = {
@@ -46,7 +47,7 @@
   function makeStage(b, bi, k) {
     const i = bi * D.perBiome + k, kind = k === D.perBiome - 1 ? 'boss' : k === 4 ? 'elite' : 'normal', level = D.stageLevel(i) + (kind === 'elite' ? 1 : 0);
     const rarity = kind === 'boss' ? 'epic' : kind === 'elite' || rnd(i, 5) < 0.3 ? 'fine' : 'common', bonus = kind === 'boss' ? 2.2 : kind === 'elite' ? 1.5 : 1;
-    return { name: b.names[k], kind, biome: bi, theme: b.theme, level, gold: Math.round((47 + level * 23.5) * bonus), xp: Math.round((32 + 34 * (level - 1)) * bonus),
+    return { name: b.names[k], kind, biome: bi, theme: b.theme, level, gold: Math.round((47 + level * 23.5) * bonus), xp: Math.round((32 + 34 * (level - 1)) * bonus * D.xpRate),
       enemies: formation(b, i, kind), first: { item: [lootOf(i), rarity], shards: Math.round((kind === 'boss' ? 12 : kind === 'elite' ? 5 : 3) * (bi < 4 ? 1 : 1.6)) }, ...(bi && !k ? { intro: 'arrive' + bi } : {}), ...STORY[i] };
   }
   D.stages = D.biomes.flatMap((b, bi) => b.names.map((_, k) => makeStage(b, bi, k)));

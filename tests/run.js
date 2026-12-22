@@ -32,7 +32,7 @@ S.unequip('hero', 'helmet'); assert.equal(S.charStats(S.get().chars.hero).hp, hp
 ['ilyra', 'edda', 'gorrak', 'vesper', 'zahir', 'sigrun'].forEach(S.recruit);
 assert.deepEqual(S.reserves(), ['zahir', 'sigrun'], '6 kişiden sonrası yedekte bekler');
 assert(S.swap('zahir', 'bram') && S.get().team.zahir && !S.get().team.bram && !S.swap('zahir', 'edda'), 'yedek sahadakinin yerine geçer');
-{ const x = S.get().chars.bram.xp, lv = S.get().chars.bram.level; S.finishStage(0, false); assert(S.get().chars.bram.xp > x || S.get().chars.bram.level > lv, 'yedek de tecrübe alır'); }
+{ const x = S.get().chars.bram.xp, lv = S.get().chars.bram.level; S.finishStage(0, true); assert(S.get().chars.bram.xp === x && S.get().chars.bram.level === lv, 'yedek tecrübe almaz'); }
 S.get().chars.extra = { ...S.get().chars.hero, id: 'extra' };
 assert.equal(Object.keys(S.get().team).length, 6); 
 const free = [0, 1, 2].flatMap((d) => [0, 1, 2, 3].map((l) => [d, l])).find(([d, l]) => !S.at(d, l));
@@ -56,24 +56,16 @@ require('./bestiary.js')(globalThis.G, assert);
 require('./ads.js')(globalThis.G, assert);
 require('./allies.js')(globalThis.G, assert);
 require('./bonds.js')(globalThis.G, assert);
+require('./bench.js')(globalThis.G, assert);
 
 // Denge: her ırk/sınıfla rota kaç denemede bitiyor?
-function equipAll() {
-  const s = S.get(), worth = (it) => { const st = S.itemStats(it); return (st.hp || 0) * 0.35 + (st.atk || 0) * 2.8 + (st.def || 0) * 2.2 + (st.crit || 0) * 100; };
-  const squad = Object.keys(s.team); // kaynak yalnızca sahadakilere harcanır
-  for (const it of [...s.items].sort((x, y) => worth(y) - worth(x))) if (!S.wearerOf(it.uid)) for (const id of squad) {
-    const slot = D.items[it.base].slot, cur = s.chars[id].equip[slot];
-    if ((!cur || worth(S.getItem(cur)) < worth(it)) && S.equip(id, it.uid)) break;
-  }
-  for (const it of [...s.items]) S.sell(it.uid);
-  for (let go = true; go;) { go = false; for (const id of squad) S.starUp(id); const open = squad.filter((id) => s.chars[id].level < S.levelCap(s.chars[id])); if (!open.length) break; go = S.train(open.reduce((x, y) => (s.chars[y].level < s.chars[x].level ? y : x))); }
-}
+const play = require('../tools/player')(globalThis.G); // günlük sandığı ve kazandığını kullanan oyuncu
 const only = process.argv.slice(2).filter((a) => D.races[a]); // ırk adı verilirse denge yalnızca onun için denenir (paralel koşu için)
 for (const race of only.length ? only : Object.keys(D.races)) for (const cls of D.races[race].classes) {
   const tries = D.stages.map(() => 0), times = [], starAt = []; let n = 0;
   S.reset(); S.createHero('T', race, cls);
   while (S.get().cleared < D.stages.length && n < 1500) {
-    const i = S.get().cleared; equipAll(); { const k = Math.min(...Object.keys(S.get().team).map((id) => S.get().chars[id].stars)); while (starAt.length < k - 1) starAt.push(i + 1); }
+    const i = S.get().cleared; play(); { const k = Math.min(...Object.keys(S.get().team).map((id) => S.get().chars[id].stars)); while (starAt.length < k - 1) starAt.push(i + 1); }
     const b = B.runToEnd(B.create(D.stages[i], 100 + n++)); tries[i]++;
     S.finishStage(i, b.win, () => ((n * 37) % 100) / 100);
     if (b.win) times.push(Math.round(b.time)); else if (i) { const p = B.runToEnd(B.create(D.stages[i - 1], n)); S.finishStage(i - 1, p.win, () => ((n * 53) % 100) / 100); }

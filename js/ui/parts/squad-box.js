@@ -5,7 +5,7 @@
   G.squadBox = function ({ onClose, onRoster }) {
     const box = h('div.squad-box.panel', { role: 'dialog', 'aria-label': T`Ekibi değiştir` }), before = JSON.stringify(S.get().team); let sel = null; const done = () => onClose(before !== JSON.stringify(S.get().team));
     const inField = () => S.get().order.filter((id) => S.get().team[id]);
-    const card = (id, on, act) => { const c = S.get().chars[id]; return h('button.stand-in', { 'data-k': 's-' + id, 'aria-pressed': String(on), onclick: act }, G.sprites.portrait(S.lookOf(c), 48), h('b', null, c.name), h('small.dim', null, T`Güç ${G.lang.num(S.power(c))}`)); };
+    const card = (id, on, act) => { const c = S.get().chars[id]; return h('button.stand-in', { 'data-k': 's-' + id, 'aria-pressed': String(on), onclick: act }, G.sprites.portrait(S.lookOf(c), 48), h('b', null, c.name), h('small.dim', null, T`Güç ${G.lang.num(S.power(G.bench.preview(c)))}`)); };
     function paint() {
       const field = inField(), rest = S.reserves(), full = field.length >= D.board.maxTeam;
       G.ui.fill(box, h('h2', null, T`Ekibi değiştir`),

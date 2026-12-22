@@ -28,7 +28,7 @@ module.exports = ({ data: D, state: S, battle: B, gear, forge }, assert) => {
   // Yıldız seviyeye tavan koyar: para ve tecrübe tavanı geçirmez, tavandaki karakter tecrübe almaz, yıldızdan sonra yeniden alır
   party(); { const c = S.get().chars.hero, cap = S.levelCap(c); S.get().gold = 1e6; c.level = cap - 1; assert(!S.train('hero', 5) && S.train('hero', 1) && !S.train('hero', 1)); S.addXp(c, D.progress.xpNeed(cap) * 2.5); assert(c.level === cap && c.xp === 0 && S.xpFor(c, 500, cap) === 0);
     assert(!S.starUp('hero'), 'parçasız yıldız olmaz'); c.shards = D.progress.starCost(1).shards; assert(S.starUp('hero') && c.stars === 2 && c.level === cap && S.levelCap(c) > cap && S.xpFor(c, 500, cap) > 0); }
-  party(); Object.keys(S.get().team).forEach((id) => { S.get().chars[id].level = 60; }); S.recruit('liora'); { const c = S.get().chars.liora; assert(c.level === 60 && c.stars === 4, 'geç katılan, seviyesine yeten yıldızla gelir'); }
+  party(); Object.keys(S.get().team).forEach((id) => { S.get().chars[id].level = 60; }); S.recruit('liora'); { const c = S.get().chars.liora; assert(c.level === 53 && c.stars === 4, 'geç katılan biraz geriden, seviyesine yeten yıldızla gelir'); }
 
   // Önerilen güç her bölümde var; altında kalan ekip zorlanır, üstündeki kazanır
   D.stages.forEach((st) => assert(st.power > 0, st.name)); assert(D.stages[99].power > D.stages[49].power && D.stages[49].power > D.stages[9].power);

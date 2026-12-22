@@ -35,7 +35,7 @@ module.exports = ({ data: D, state: S, battle: B, ults: U, idle: I }, assert) =>
   assert.equal(I.peek(t0 + 8 * H).gold, I.peek(t0 + 90 * H).gold, 'sandık dolunca artmaz');
   const base = I.peek(t0 + 4 * H).gold; ['ilyra', 'edda', 'gorrak', 'vesper', 'zahir'].forEach(S.recruit); assert.equal(S.reserves().length, 1); near(I.peek(t0 + 4 * H).gold, base * 1.1, 'yedek nöbetçi');
   const gold = S.get().gold, bag = S.get().items.length, r = I.collect(t0 + 8 * H, () => 0.5);
-  assert.equal(S.get().gold, gold + r.gold); assert.equal(S.get().items.length, bag + 2); assert.equal(r.shards.length, 1); assert(r.xp > 0 && r.chars.length === 7);
+  assert.equal(S.get().gold, gold + r.gold); assert.equal(S.get().items.length, bag + 2); assert.equal(r.shards.length, 1); assert(r.xp > 0 && r.chars.length === 6);
   assert.equal(I.collect(t0 + 8 * H), null, 'iki kez toplanmaz');
   assert.equal(I.peek(t0 + 3 * H).gold, 0, 'saat geri alınırsa kazanç yok'); assert.equal(S.get().campAt, t0 + 3 * H);
 };

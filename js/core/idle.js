@@ -20,7 +20,7 @@
     s.campAt = now; s.gold += res.gold;
     for (let i = 0; i < p.items; i++) res.items.push(S.addItem(keys[Math.floor(rng() * keys.length)], rng() < D.idle.fineChance ? 'fine' : 'common', lv));
     if (p.shards) S.giveShards(p.shards, rng, res);
-    for (const id of s.order) { const c = s.chars[id], from = c.level; S.addXp(c, S.xpFor(c, s.team[id] ? p.xp : p.xp * D.progress.benchXp, lv)); res.chars.push({ id, from, to: c.level }); }
+    for (const id of Object.keys(s.team)) { const c = s.chars[id], from = c.level; S.addXp(c, S.xpFor(c, p.xp, lv)); res.chars.push({ id, from, to: c.level }); }
     S.save(); return res;
   }
   G.idle = { peek, collect };

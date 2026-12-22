@@ -6,11 +6,10 @@ const HEROES = ['human/warrior', 'elf/archer', 'human/mage', 'dwarf/guardian'], 
 // Bir kahramanla: ekibin, otomatik savaşta denemelerin en az %80'ini kazandığı en düşük takım gücü
 function measure(race, cls) {
   globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
-  const { data: D, state: S, battle: B, gear } = require('./load')('data', 'core'), out = [];
+  const { data: D, state: S, battle: B } = require('./load')('data', 'core'), out = [], play = require('./player')(globalThis.G);
   S.init(); S.createHero('T', race, cls);
   D.stages.forEach((st, i) => {
-    gear.equipTeam(); const s = S.get(), ids = Object.keys(s.team), lv = ids.map((id) => s.chars[id].level);
-    ids.forEach((id) => { while (S.starUp(id)); }); [...s.items].forEach((it) => S.sell(it.uid)); // takılı olan satılmaz
+    play(); const s = S.get(), ids = Object.keys(s.team), lv = ids.map((id) => s.chars[id].level);
     const wins = (d) => { ids.forEach((id, k) => { s.chars[id].level = Math.max(1, lv[k] + d); }); let w = 0; for (let k = 0; k < 6; k++) w += B.runToEnd(B.create(st, k * 7 + 3)).win; return w / 6; };
     let lo = -100, hi = 60; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (wins(m) >= 0.8) hi = m; else lo = m; }
     wins(hi); out.push(S.teamPower(st.theme)); ids.forEach((id, k) => { s.chars[id].level = lv[k]; });

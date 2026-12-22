@@ -28,6 +28,7 @@
     s = loaded && loaded.version === 1 ? tidy({ ...fresh(), ...loaded }) : fresh();
     if (s.gems == null) s.gems = D.stages.slice(0, s.cleared).reduce((a, st) => a + (D.gems[st.kind] || 0), 0); // elmastan önceki kayıtlar geçtikleri bölümlerin payını alır
     if (s.chars.hero) D.stages.slice(0, s.cleared).forEach((st) => { if (st.recruit) recruit(st.recruit); }); // sonradan eklenen karakterler eski kayda da katılır
+    G.bench.lift(s);
     if (loaded && app()) store.save(s); // kopya ile asıl kayıt baştan aynı olsun
   }
   // Yedekten gelen (js/core/backup.js'in süzdüğü) kaydı yerine koyar
@@ -42,7 +43,7 @@
     if (!isClassAllowed(def.race, def.cls)) throw new Error('Bu ırk bu sınıfı seçemez');
     s.chars[id] = { id, name: def.name, race: def.race, cls: def.cls, level: def.level || 1, xp: 0, stars: 1, shards: 0, equip: {} };
     s.order.push(id);
-    autoPlace(id);
+    autoPlace(id, true); G.bench.lift(s);
     return s.chars[id];
   }
   function createHero(name, race, cls) {
@@ -53,10 +54,9 @@
   }
   function recruit(id) {
     if (s.chars[id]) return;
-    // Geç katılan karakter geride kalmasın diye ekip ortalamasından başlar.
-    const lv = Object.keys(s.team).map((k) => s.chars[k].level); // sahadakilerin ortalaması: yıldız bekleyen yedekler yeni geleni geri çekmesin
-    const avg = lv.length ? Math.floor(lv.reduce((a, b) => a + b, 0) / lv.length) : 1;
-    addChar(id, { ...D.recruits[id], level: avg }).stars = D.progress.starCap.findIndex((cap) => avg < cap) + 1 || D.progress.maxStars; // seviyesine yeten yıldızla katılır
+    // Sahadakilerin biraz gerisinden başlar: ekip bir anda güçlenmesin, ama yeni gelen de işe yarasın
+    const avg = G.bench.preview({ ...D.recruits[id], id, level: 1, stars: D.progress.maxStars }).level;
+    const c = addChar(id, { ...D.recruits[id], level: avg }); c.stars = Math.max(c.stars, D.progress.starCap.findIndex((cap) => avg < cap) + 1 || D.progress.maxStars); // seviyesine yeten yıldızla katılır
   }
 
   function charStats(c) {
@@ -103,7 +103,7 @@
     const c = s.chars[id]; if (c.stars >= D.progress.maxStars) return false;
     const cost = D.progress.starCost(c.stars);
     if (c.shards < cost.shards || s.gold < cost.gold) return false;
-    c.shards -= cost.shards; s.gold -= cost.gold; c.stars++; save(); return true;
+    c.shards -= cost.shards; s.gold -= cost.gold; c.stars++; G.bench.lift(s); save(); return true;
   }
 
   // Bütün yıldızlar için gereken parçadan kaç tane eksik
@@ -116,22 +116,23 @@
 
   // --- Takım dizilimi ---
   const at = (depth, lane) => Object.keys(s.team).find((id) => s.team[id].depth === depth && s.team[id].lane === lane) || null;
-  function place(id, depth, lane) {
+  function place(id, depth, lane, fresh) { // fresh: hikâyede yeni katılan, eşyasını oyuncu takar
     if (!s.chars[id] || depth < 0 || depth >= D.board.sideDepth || lane < 0 || lane >= D.board.lanes) return false;
     const other = at(depth, lane), old = s.team[id];
     if (other === id) return true;
     if (!old && !other && Object.keys(s.team).length >= D.board.maxTeam) return false;
-    if (other) { if (old) s.team[other] = old; else delete s.team[other]; }
-    s.team[id] = { depth, lane };
+    if (other) { if (old) s.team[other] = old; else { delete s.team[other]; G.bench.handOver(s.chars[id], s.chars[other]); } }
+    if (!old) G.bench.enter(s.chars[id], s);
+    s.team[id] = { depth, lane }; if (!old && !fresh) { G.bench.lift(s); equipBest(id); } // yedekten giren, çantadaki uygun eşyaları da takar
     save(); return true;
   }
   // Yedekteki incoming, sahadaki outgoing'in yerine geçer
   const swap = (incoming, outgoing) => { const t = s.team[outgoing]; return !!t && !s.team[incoming] && place(incoming, t.depth, t.lane); };
   const reserves = () => s.order.filter((id) => !s.team[id]);
   function unplace(id) { delete s.team[id]; save(); }
-  function autoPlace(id) {
+  function autoPlace(id, fresh) {
     const pref = D.classes[s.chars[id].cls].prefRow;
-    for (const depth of [pref, 1, 0, 2]) for (const lane of [1, 2, 0, 3]) if (!at(depth, lane)) return place(id, depth, lane);
+    for (const depth of [pref, 1, 0, 2]) for (const lane of [1, 2, 0, 3]) if (!at(depth, lane)) return place(id, depth, lane, fresh);
     return false;
   }
 
@@ -139,7 +140,7 @@
   const getItem = (uid) => s.items.find((i) => i.uid === uid);
   function itemStats(item) {
     const m = D.rarities[item.rarity].mult, grow = 1 + D.itemLevelGrowth * ((item.lvl || 1) - 1), out = {}, base = D.items[item.base].stats;
-    for (const k in base) out[k] = k === 'crit' ? Math.round(base[k] * m * 100) / 100 : Math.round(base[k] * m * grow);
+    for (const k in base) out[k] = k === 'crit' ? Math.round(base[k] * m * 100) / 100 : Math.round(base[k] * m * grow * D.itemPower);
     return out;
   }
   function addItem(base, rarity, lvl = 1) { const it = { uid: s.nextUid++, base, rarity, lvl }; s.items.push(it); return it; }
@@ -162,9 +163,9 @@
     const t = charStats({ ...c, equip: {} }), hit = 3.2 / t.interval, w = { hp: 0.35, atk: hit * (1 + t.crit), def: 2.2, crit: hit * t.atk };
     return (it) => Object.entries(itemStats(it)).reduce((a, [k, v]) => a + v * w[k], 0);
   }
-  // Her yuva için çantadaki (kimsenin takmadığı) en iyi eşya; yalnızca takılıdan iyiyse
+  // Her yuva için çantadaki (kimsenin takmadığı) en iyi eşya; sahadaki, yedektekinin üstündekini de alabilir; yalnızca takılıdan iyiyse
   function betterItems(id) {
-    const c = s.chars[id], worth = worthFor(c), worn = new Set(s.order.flatMap((k) => Object.values(s.chars[k].equip)));
+    const c = s.chars[id], worth = worthFor(c), worn = new Set(s.order.filter((k) => !s.team[id] || s.team[k]).flatMap((k) => Object.values(s.chars[k].equip)));
     return Object.keys(D.slots).map((slot) => {
       const now = c.equip[slot] ? worth(getItem(c.equip[slot])) : 0;
       return s.items.filter((i) => D.items[i.base].slot === slot && !worn.has(i.uid) && canEquip(c, i).ok && worth(i) > now + 0.01).sort((a, b) => worth(b) - worth(a))[0];
@@ -208,12 +209,12 @@
         if (rng() < R.shardChance) giveShards(R.shards(st.biome), rng, res);
       }
     }
+    G.bench.lift(s);
     // Sonuç ekranı tecrübe çubuğunu eskisinden yenisine doldursun diye iki durum da döner
     for (const id of team) {
       const c = s.chars[id], from = { level: c.level, xp: c.xp, ...charStats(c) };
       const xp = xpFor(c, res.xp, st.level); addXp(c, xp); res.chars.push({ id, xp, from, to: { level: c.level, xp: c.xp, ...charStats(c) } });
     }
-    res.bench = reserves(); res.benchXp = Math.round(res.xp * D.progress.benchXp); res.bench.forEach((id) => addXp(s.chars[id], xpFor(s.chars[id], res.benchXp, st.level)));
     if (first) {
       s.cleared = index + 1; res.autoOpened = !wasOpen && autoOpen();
       if (s.cleared % D.perBiome === 0 && s.cleared < D.stages.length) res.biome = s.cleared / D.perBiome; // yeni açılan bölge

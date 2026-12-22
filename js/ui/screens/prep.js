@@ -63,7 +63,7 @@
       const s = S.get(), t = sel && s.team[sel]; hint(); for (const id in s.team) warm.add(S.lookOf(char(id)));
       fill(side, h('div', null, h('small.dim', null, T`Bölüm ${index + 1}`), h('h2', null, st.name)), G.odds.meter(st), G.odds.weak(st) && !sel ? G.advice.button(index, suit) : '', D.events[st.theme] ? h('p.region-event', { title: D.events[st.theme].desc }, h('b', null, D.events[st.theme].name), ' ', D.events[st.theme].desc) : '', G.passives.forTeam(st.theme), hintEl,
         S.reserves().length ? h('h3', null, T`Yedekler`) : '', h('div.bench', null, S.reserves().map((id) => h('button.chip', { 'data-k': 'c-' + id, 'aria-pressed': String(sel === id), onpointerdown: (e) => drag.grab(e, id, side.classList.contains('scrolls')), onclick: () => { note = ''; sel = sel === id ? null : id; paint(); } },
-          G.sprites.portrait(S.lookOf(char(id)), 48), h('span', null, h('b', null, char(id).name), h('small', null, T`Sv ${char(id).level}`)), G.passives.mark(char(id), st.theme)))),
+          G.sprites.portrait(S.lookOf(char(id)), 48), h('span', null, h('b', null, char(id).name), h('small', null, T`Sv ${G.bench.preview(char(id)).level}`)), G.passives.mark(char(id), st.theme)))),
         ...(sel && !held ? [h('div.picked', null, h('button', { onclick: () => go('roster', { id: sel, back: index }) }, T`Geliştir`), t && size() > 1 && h('button', { onclick: () => { bench(sel); sel = null; paint(); } }, T`Yedeğe al`))] : []),
         h('div.go', null, h('button', { onclick: () => go('map', { focus: index }) }, T`Harita`), h('button.primary', { disabled: !size(), onclick: () => go('fight', index) }, T`Savaş`)));
       side.classList.toggle('scrolls', side.scrollHeight > side.clientHeight + 1);

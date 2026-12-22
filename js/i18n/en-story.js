@@ -145,7 +145,7 @@ globalThis.G.lang.add({
   'Yeni eşya ve altının var. Ekibini güçlendirme zamanı.': 'You have new items and gold. Time to strengthen your team.',
   'Tek dokunuşla herkese çantadaki en iyi eşyayı takar.': 'One tap gives everyone the best items in your bag.',
   'Karakterlerin burada. Sayfasını açmak için birine dokun.': 'Your characters are here. Tap one to open their page.',
-  'Sahaya en fazla 6 kişi çıkar. Diğerleri Yedek sekmesinde bekler, onlar da tecrübe alır.': 'Up to 6 characters take the field. The rest wait on the Reserve tab and still earn experience.',
+  'Sahaya en fazla 6 kişi çıkar. Yedek tecrübe almaz, ama sahaya girince ekibe yakın seviyeye çıkar ve çıkanın eşyalarını devralır.': 'Up to 6 characters take the field. Reserves earn no experience, but on entering they rise close to the team’s level and take over the gear of the one they replace.',
   'Karakterin dört eşya yuvası var. Bir yuvaya dokununca ona uyan eşyalar yanda çıkar.': 'Each character has four item slots. Tap a slot to see the items that fit it.',
   'Eşyaya dokunup takılı olanla karşılaştır, sonra tak. ▲ işareti daha iyisini gösterir.': 'Tap an item to compare it with the one worn, then equip it. ▲ marks a better one.',
   'Seviye ve yıldız Gelişim sekmesinde yükselir. Dokun.': 'Levels and stars are raised on the Growth tab. Tap it.',

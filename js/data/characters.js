@@ -81,13 +81,13 @@
 
   D.progress = {
     // Tecrübe dengesi: bölüm seviyesini geride bırakan yavaşlar, geride kalan hızlanır
-    xpGrace: [1.4, 0.06],  // karakter bölüm seviyesini 1,4 + %6 aşana kadar tam tecrübe alır
-    xpSlow: 0.13, xpFloor: 0.1, // sonraki her seviye için kayıp ve en az pay
-    xpBoost: 0.075, xpTop: 1.5,   // geride kalana seviye başına ek ve en çok pay
-    benchXp: 0.6, // yedekte bekleyenin aldığı tecrübe payı
+    xpGrace: [0.5, 0.03],  // karakter bölüm seviyesini 0,5 + %3 aşana kadar tam tecrübe alır
+    xpSlow: 0.2, xpFloor: 0.05, // sonraki her seviye için kayıp ve en az pay
+    xpBoost: 0.2, xpTop: 3,   // geride kalana seviye başına ek ve en çok pay
+    joinLag: [1, 0.1], // sahaya yeni çıkan, ekip ortalamasının en çok 1 + %10 seviye gerisinden başlar
     maxLevel: 100, maxStars: 5, starBonus: 0.2,
     xpNeed: (lvl) => 59 + 65 * (lvl - 1),
-    trainCost: (lvl) => 20 + 74 * lvl,           // altınla bir seviye atlatma
+    trainCost: (lvl) => 28 + 88 * lvl,          // altınla bir seviye atlatma
     shardGold: 25, // bütün yıldızlara parça yettiyse artan parçanın altın karşılığı
     starCap: [15, 30, 50, 80, 100], // yıldız sayısına göre çıkılabilecek en yüksek seviye
     starCost: (stars) => ({ shards: [10, 20, 36, 90][stars - 1], gold: [250, 700, 1500, 3000][stars - 1] }), // stars: şu anki yıldız

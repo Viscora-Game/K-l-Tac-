@@ -9,9 +9,9 @@
     field: inField,
     // Kadro kartı: resim, ad, ırk ve sınıf, yıldız, seviye, güç
     card(id, open) {
-      const c = S.get().chars[id];
+      const c = S.get().chars[id], p = G.bench.preview(c); // yedek kartı, sahaya girince olacağı seviyeyi ve gücü gösterir
       return h('button.member.panel', { 'data-k': 'c-' + id, onclick: open }, h('span.pose', null, face(c, 96)),
-        h('span.about', null, h('b', null, c.name), h('small', null, `${D.races[c.race].name} ${D.classes[c.cls].name}`), G.heroPanel.stars(c), h('span.nums', null, h('span', null, T`Sv ${c.level}`), h('span.pow', { title: T`Güç` }, G.sprites.ui('power', 20), G.lang.num(S.power(c))))),
+        h('span.about', null, h('b', null, c.name), h('small', null, `${D.races[c.race].name} ${D.classes[c.cls].name}`), G.heroPanel.stars(c), h('span.nums', null, h('span', null, p.level > c.level ? T`Sahada Sv ${p.level}` : T`Sv ${c.level}`), h('span.pow', { title: T`Güç` }, G.sprites.ui('power', 20), G.lang.num(S.power(p))))),
         S.hasUpgrade(id) && h('i.dot', { role: 'img', 'aria-label': T`Geliştirme hazır` }));
     },
     // Sahaya alma ya da yedeğe çekme düğmesi. ask: takım doluyken yer açacak kişi sorulur

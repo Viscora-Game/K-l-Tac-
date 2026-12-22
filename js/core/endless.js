@@ -15,20 +15,20 @@
     for (let i = 0; i < total; i++) if (i % 5 < 3) add(one(home.front), 0); else add(one(home.back), 1 + (i % 2));
     return out;
   }
-  // Dalga geçildi: kasaya altın, ekibe tecrübe (yedeklere payı kadar), rekorda elmas
+  // Dalga geçildi: kasaya altın, sahadakilere tecrübe, rekorda elmas
   function reward(n, now = Date.now(), rng = Math.random) {
     const E = D.endless, s = S.get(), w = store(), st = base(); if (w.day !== day(now)) { w.day = day(now); w.count = 0; }
     const part = (w.count < E.daily ? E.share : E.tired) * (n % E.bossEvery === 0 ? E.bossBonus : 1), res = { wave: n, gold: Math.max(1, Math.round(st.gold * part)), xp: Math.max(1, Math.round(st.xp * part)), gems: 0, items: [], shards: [], levels: [] };
     const chest = n % E.bossEvery === 0 && w.count < E.daily; w.count++; s.gold += res.gold;
     if (chest) { const keys = Object.keys(D.items); res.items.push(S.addItem(keys[Math.floor(rng() * keys.length)], rng() < E.chest.fine ? 'fine' : 'common', st.level)); S.giveShards(E.chest.shards(st.biome), rng, res); }
     if (n > w.best) { w.best = n; if (n % E.gemEvery === 0) { res.gems = E.gems; s.gems += E.gems; } }
-    for (const id of s.order) { const c = s.chars[id]; if (S.addXp(c, S.xpFor(c, res.xp * (s.team[id] ? 1 : D.progress.benchXp), st.level))) res.levels.push(id); }
+    for (const id of Object.keys(s.team)) { const c = s.chars[id]; if (S.addXp(c, S.xpFor(c, res.xp, st.level))) res.levels.push(id); }
     S.save(); return res;
   }
   // onWave(ödül, yeni dalganın birimleri): dalga geçilince çağrılır
   // health: { karakter → can payı }; 0 olan düşmüştür, sahaya dönmez
   function create(n, seed, auto, onWave, health = new Map()) {
-    const st = base(), b = B.create({ enemies: [], level: levelOf(n), biome: st.biome, theme: st.theme }, seed, auto);
+    const st = base(), b = B.create({ enemies: [], level: levelOf(n), hard: D.waveHard[st.biome], biome: st.biome, theme: st.theme }, seed, auto);
     b.units = b.units.filter((u) => health.get(u.charId) !== 0); for (const u of b.units) if (health.has(u.charId)) u.hp = Math.max(1, Math.round(u.maxHp * health.get(u.charId)));
     b.wave = n; b.gap = 0; B.addWave(b, enemiesOf(n, b.rand), levelOf(n));
     b.endless = () => {

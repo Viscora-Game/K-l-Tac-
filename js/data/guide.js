@@ -33,7 +33,7 @@
       { at: '.suit', text: 'Tek dokunuşla herkese çantadaki en iyi eşyayı takar.' },
       { at: '.member', text: 'Karakterlerin burada. Sayfasını açmak için birine dokun.', tap: true }] },
     { id: 'bench', screen: 'roster', cue: '.members', when: () => S().reserves().length > 0, steps: [
-      { at: '[data-k=t-bench]', text: 'Sahaya en fazla 6 kişi çıkar. Diğerleri Yedek sekmesinde bekler, onlar da tecrübe alır.' }] },
+      { at: '[data-k=t-bench]', text: 'Sahaya en fazla 6 kişi çıkar. Yedek tecrübe almaz, ama sahaya girince ekibe yakın seviyeye çıkar ve çıkanın eşyalarını devralır.' }] },
     { id: 'gear', screen: 'roster', cue: '.bag', when: () => true, steps: [
       { at: '.stage-row', text: 'Karakterin dört eşya yuvası var. Bir yuvaya dokununca ona uyan eşyalar yanda çıkar.' },
       { at: '.bag', text: 'Eşyaya dokunup takılı olanla karşılaştır, sonra tak. ▲ işareti daha iyisini gösterir.' },

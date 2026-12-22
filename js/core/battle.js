@@ -35,7 +35,7 @@
   // auto: büyük yetenekleri bilgisayar kullanır
   function create(stage, seed, auto = true) {
     const s = G.state.get();
-    const b = { units: [], nextId: 1, time: 0, over: false, win: false, timeout: false, events: [], log: [], rand: rng(seed), zone: null, level: stage.level, hard: D.hardness[stage.biome], auto, event: G.events.start(stage) };
+    const b = { units: [], nextId: 1, time: 0, over: false, win: false, timeout: false, events: [], log: [], rand: rng(seed), zone: null, level: stage.level, hard: stage.hard, auto, event: G.events.start(stage) };
     const bond = G.bonds.mood().mult; for (const id in s.team) makeUnit(b, 'ally', charSource(s.chars[id], stage.theme, bond), s.team[id].depth, s.team[id].lane);
     for (const [id, depth, lane] of stage.enemies) makeUnit(b, 'enemy', enemySource(id, stage.level, b.hard), depth, lane);
     say(b, 'Savaş başladı.');

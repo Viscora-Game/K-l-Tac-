@@ -3,10 +3,10 @@
   const G = globalThis.G, D = G.data, S = G.state;
 
   // Önce sahadakiler, sonra yedekler. Her adımda en büyük artışı veren eşya takılır; çıkan eşya başkasına kalabilir.
-  // Kimsenin üstündeki eşya daha kötüsüyle değişmez. Kaydı değiştirmez: { karakter: { yuva: uid } } döner.
+  // Sahadakinin üstündeki eşya daha kötüsüyle değişmez; yedeklerinki sahaya da kalanlarına da yeniden dağıtılır. Kaydı değiştirmez: { karakter: { yuva: uid } } döner.
   function plan() {
-    const s = S.get(), out = {}, scale = {}, worth = (id, uid) => { const it = uid && S.getItem(uid); return it ? (scale[id] = scale[id] || S.worthFor(s.chars[id]))(it) : 0; }; for (const id of s.order) out[id] = { ...s.chars[id].equip };
-    const free = new Set(s.items.filter((i) => !S.wearerOf(i.uid)).map((i) => i.uid));
+    const s = S.get(), out = {}, scale = {}, worth = (id, uid) => { const it = uid && S.getItem(uid); return it ? (scale[id] = scale[id] || S.worthFor(s.chars[id]))(it) : 0; }; for (const id of s.order) out[id] = s.team[id] ? { ...s.chars[id].equip } : {};
+    const free = new Set(s.items.filter((i) => { const w = S.wearerOf(i.uid); return !w || !s.team[w.id]; }).map((i) => i.uid));
     for (const group of [s.order.filter((id) => s.team[id]), S.reserves()]) for (const slot of Object.keys(D.slots)) for (;;) {
       let best = null;
       for (const uid of free) {

@@ -6,11 +6,12 @@
   D.weaponTypes = { sword: 'Kılıç', axe: 'Balta', mace: 'Gürz', bow: 'Yay', staff: 'Asa', dagger: 'Hançer', spear: 'Mızrak', lute: 'Çalgı' };
   D.rarities = {
     common: { name: 'Sıradan', mult: 1,    color: '#aeb6c2' },
-    fine:   { name: 'Seçkin',  mult: 1.4,  color: '#63b7e6' },
-    epic:   { name: 'Destansı', mult: 1.9, color: '#d58bea' },
-    legend: { name: 'Efsanevi', mult: 2.5, color: '#ffa640' }, // birleştirmeyle ya da çok nadiren Kral Sandığından
+    fine:   { name: 'Seçkin',  mult: 1.45,  color: '#63b7e6' },
+    epic:   { name: 'Destansı', mult: 2.1, color: '#d58bea' },
+    legend: { name: 'Efsanevi', mult: 3, color: '#ffa640' }, // birleştirmeyle ya da çok nadiren Kral Sandığından
   };
   D.mergeCount = 3; // aynı eşyadan kaç tanesi bir üst nadirliğe dönüşür
+  D.itemPower = 1.6; // bütün eşyaların can, saldırı ve savunma katı: gücün üçte birinden çoğu kuşanılandan gelir
   D.itemLevelGrowth = 0.176; // eşya seviyesi başına stat artışı
   D.sellPrice = (item) => Math.round((6 + 6 * (item.lvl || 1)) * D.rarities[item.rarity].mult);
   D.items = {
