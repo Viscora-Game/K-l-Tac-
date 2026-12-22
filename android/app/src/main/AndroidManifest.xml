@@ -1,36 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-  <uses-permission android:name="android.permission.INTERNET" /> <!-- yalnız Chrome'suz telefonlardaki yedek görünüm için -->
+  <uses-permission android:name="android.permission.INTERNET" />
 
   <application
       android:label="@string/ad" android:icon="@mipmap/simge" android:theme="@style/Acilis"
-      android:appCategory="game" android:allowBackup="true"
-      android:manageSpaceActivity="com.google.androidbrowserhelper.trusted.ManageDataLauncherActivity">
-    <meta-data android:name="asset_statements" android:resource="@string/dogrulama" />
+      android:appCategory="game" android:allowBackup="true" android:enableOnBackInvokedCallback="true">
+    <meta-data android:name="android.webkit.WebView.MetricsOptOut" android:value="true" />
 
-    <activity android:name="com.google.androidbrowserhelper.trusted.LauncherActivity" android:exported="true"
-        android:screenOrientation="sensorLandscape" android:configChanges="orientation|screenSize|smallestScreenSize|keyboardHidden">
-      <meta-data android:name="android.support.customtabs.trusted.DEFAULT_URL" android:value="@string/site" />
-      <meta-data android:name="android.support.customtabs.trusted.DISPLAY_MODE" android:value="immersive" />
-      <meta-data android:name="android.support.customtabs.trusted.SCREEN_ORIENTATION" android:value="landscape" />
-      <meta-data android:name="android.support.customtabs.trusted.STATUS_BAR_COLOR" android:resource="@color/koyu" />
-      <meta-data android:name="android.support.customtabs.trusted.NAVIGATION_BAR_COLOR" android:resource="@color/koyu" />
-      <meta-data android:name="android.support.customtabs.trusted.FALLBACK_STRATEGY" android:value="webview" />
+    <activity android:name=".OyunActivity" android:exported="true" android:launchMode="singleTask" android:screenOrientation="sensorLandscape"
+        android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|fontScale|keyboard|keyboardHidden|navigation|uiMode|layoutDirection|locale">
       <intent-filter>
         <action android:name="android.intent.action.MAIN" />
         <category android:name="android.intent.category.LAUNCHER" />
       </intent-filter>
+      <!-- Oyunun bağlantısına dokununca uygulama açılır -->
       <intent-filter android:autoVerify="true">
         <action android:name="android.intent.action.VIEW" />
         <category android:name="android.intent.category.DEFAULT" />
         <category android:name="android.intent.category.BROWSABLE" />
         <data android:scheme="https" android:host="${host}" android:pathPrefix="${path}" />
       </intent-filter>
-    </activity>
-    <activity android:name="com.google.androidbrowserhelper.trusted.WebViewFallbackActivity" android:configChanges="orientation|screenSize|smallestScreenSize|keyboardHidden" android:screenOrientation="sensorLandscape" />
-    <!-- Ayarlar > Depolama > "Alanı yönet": oyunun site verisini açar. Kütüphane açılışta bu ekranı arar, eksikse uygulama çöker -->
-    <activity android:name="com.google.androidbrowserhelper.trusted.ManageDataLauncherActivity" android:exported="false">
-      <meta-data android:name="android.support.customtabs.trusted.MANAGE_SPACE_URL" android:value="@string/site" />
     </activity>
   </application>
 </manifest>

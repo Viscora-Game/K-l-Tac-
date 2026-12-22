@@ -1,6 +1,6 @@
-# Android paketi (TWA)
+# Android paketi
 
-Oyunu `https://viscora-game.github.io/K-l-Tac-/` adresinden tam ekran açan küçük bir pakettir. `main` dalına gönderilen her oyun değişikliği siteye, oradan telefonlara gelir; mağazaya yeni paket yüklemek yalnız bu klasör değişince gerekir.
+Oyunu `https://viscora-game.github.io/K-l-Tac-/` adresinden kendi ekranında (WebView) tam ekran açan küçük bir pakettir; araya tarayıcı girmez. Tek ekranı `OyunActivity.java`: çubukları gizler, geri tuşunu oyuna sorar, yedek dosyasını kaydettirir ve seçtirir (oyun tarafında `KulApp` ve `geriTusu`). Kayıt uygulamanın kendi deposunda durur, tarayıcıdaki kayıtla ortak değildir. `main` dalına gönderilen her oyun değişikliği siteye, oradan telefonlara gelir; mağazaya yeni paket yüklemek yalnız bu klasör değişince gerekir.
 
 ## İlk yayın
 
@@ -15,7 +15,7 @@ Oyunu `https://viscora-game.github.io/K-l-Tac-/` adresinden tam ekran açan kü�
    keyPassword=...
    ```
 3. **Paket:** `gradlew bundleRelease` → `app/build/outputs/bundle/release/app-release.aab`. Play Console'a bunu yükle.
-4. **Doğrulama:** Adres çubuğunun görünmemesi için `viscora-game.github.io` deposundaki `.well-known/assetlinks.json` listesine aşağıdaki kayıt eklenir (diğer oyunların kayıtları kalır). Parmak izleri: Play Console > Uygulama bütünlüğü sayfasındaki "uygulama imzalama anahtarı" ve kendi yükleme anahtarın.
+4. **Doğrulama:** Oyun bağlantılarının doğrudan uygulamada açılması için `viscora-game.github.io` deposundaki `.well-known/assetlinks.json` listesine aşağıdaki kayıt eklenir (diğer oyunların kayıtları kalır). Parmak izleri: Play Console > Uygulama bütünlüğü sayfasındaki "uygulama imzalama anahtarı" ve kendi yükleme anahtarın.
    ```json
    { "relation": ["delegate_permission/common.handle_all_urls"],
      "target": { "namespace": "android_app", "package_name": "com.crownofash.game", "sha256_cert_fingerprints": ["..."] } }

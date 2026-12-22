@@ -19,7 +19,16 @@
     const el = h('div.exit-hint', { role: 'status' }, T`Çıkmak için bir daha geri bas`);
     document.body.append(el); setTimeout(() => el.remove(), 2000);
   }
+  // Android paketi geri tuşunda bunu çağırır: 'oyunda' tuşu oyun kullandı, 'cik' uygulama arka plana geçsin
+  let warned = 0;
+  function native() {
+    if (G.keypad.isOpen()) { G.keypad.close(); return 'oyunda'; }
+    if (G.app.back()) { warned = 0; return 'oyunda'; }
+    if (Date.now() - warned < 2000) { warned = 0; return 'cik'; }
+    warned = Date.now(); hint(); return 'oyunda';
+  }
   G.backKey = function () {
+    if (globalThis.KulApp) { globalThis.geriTusu = native; return; }
     if (!G.screenLock.app()) return;
     guard(); addEventListener('pointerdown', guard, { capture: true, passive: true });
     if (!globalThis.CloseWatcher) addEventListener('popstate', pressed);

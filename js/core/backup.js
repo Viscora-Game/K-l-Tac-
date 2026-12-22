@@ -28,8 +28,10 @@
     return out;
   }
   function download() {
-    const a = document.createElement('a'), d = new Date(), two = (n) => String(n).padStart(2, '0'); a.href = URL.createObjectURL(new Blob([text()], { type: 'application/json' }));
-    a.download = `kul-taci-${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}.json`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+    const d = new Date(), two = (n) => String(n).padStart(2, '0'), name = `crown-of-ash-${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}.json`;
+    if (globalThis.KulApp) { KulApp.kaydet(name, text()); return; } // uygulamada yeri telefonun dosya ekranı sorar
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text()], { type: 'application/json' }));
+    a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
   }
   G.backup = { text, parse, download };
 })();

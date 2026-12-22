@@ -2,8 +2,8 @@
 (function () {
   const G = globalThis.G;
   const upright = matchMedia('(orientation: portrait) and (max-width: 640px)'), touch = matchMedia('(pointer: coarse)');
-  // Play'den kurulan uygulama (TWA) zaten tam ekran ve yatay açılır; tarayıcının tam ekranını istemek orada Chrome uyarıları çıkarır
-  const APP = 'kul-taci.app', app = (() => {
+  // Kurulu uygulama zaten tam ekran ve yatay açılır; tarayıcının tam ekranını istemek orada Chrome uyarıları çıkarır
+  const APP = 'kul-taci.app', app = !!globalThis.KulApp || (() => { // KulApp: Android paketinin köprüsü (OyunActivity.java)
     try { if (document.referrer.startsWith('android-app://')) sessionStorage.setItem(APP, '1'); return sessionStorage.getItem(APP) === '1'; } catch (e) { return false; }
   })() || matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches;
   async function fullscreen(on) {

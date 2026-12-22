@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="baglanti_yok">Oyunu ilk kez açmak için internet gerekiyor.</string>
+  <string name="yeniden_dene">Yeniden dene</string>
+  <string name="dosya_yok">Bu cihazda dosya seçici bulunamadı.</string>
+  <string name="yedek_oldu">Yedek kaydedildi.</string>
+  <string name="yedek_olmadi">Yedek kaydedilemedi.</string>
+</resources>

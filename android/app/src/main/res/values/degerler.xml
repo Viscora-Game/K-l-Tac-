@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="ad">Crown of Ash</string>
+  <string name="baglanti_yok">An internet connection is needed the first time you open the game.</string>
+  <string name="yeniden_dene">Try again</string>
+  <string name="dosya_yok">No file picker was found on this device.</string>
+  <string name="yedek_oldu">Backup saved.</string>
+  <string name="yedek_olmadi">The backup could not be saved.</string>
   <color name="koyu">#17121F</color>
   <!-- Oyunun arka planı gelene kadar logosuz, koyu ekran -->
   <style name="Acilis" parent="@android:style/Theme.Material.NoActionBar.Fullscreen">
