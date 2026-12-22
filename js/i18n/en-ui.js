@@ -60,4 +60,11 @@ globalThis.G.lang.add({
   // Mağaza
   'Elmas nadirdir: boss’lar ilk yenilişte {0}, zorlu bölümler {1} verir. Sonsuz nöbette yeni rekorlar da elmas getirir.': 'Gems are rare: a boss gives {0} on its first defeat, elite stages give {1}. New records in the endless watch earn gems too.',
   '{0} karakter parçası': '{0} hero shards', 'İlk eşya en az {0}': 'First item is at least {0}', 'Çıkma oranı': 'Drop rate', 'Her eşyanın çıkma oranı': 'Drop rate per item', 'Diğer {0} eşyanın çıkma oranı': 'Drop rate of the other {0}', 'Ücretsiz aç': 'Open for free', 'Yeni hediyeye kalan': 'Next gift in', '{0} açıldı': '{0} opened', '{0} açılıyor': 'Opening: {0}',
+
+  // Hesap ve bulut kaydı
+  'Hesap': 'Account', 'Hesabın': 'Your account', 'Bu cihaz': 'This device', 'Bölüm {0}, seviye {1}': 'Stage {0}, level {1}', 'Hangi kayıtla devam edilsin?': 'Which save do you want to keep?', 'Bu cihazda ve hesabında farklı ilerleme var. Seçmediğin silinir.': 'This device and your account have different progress. The one you don’t choose is deleted.', 'Sonra karar ver': 'Decide later',
+  'Kaydın hesabında.': 'Your save is in your account.', 'Şu an bağlanılamıyor, sonra yeniden denenecek.': 'Can’t connect right now, will try again later.', 'Hesabında farklı bir kayıt var.': 'Your account has a different save.', 'Seç': 'Choose', 'Google ile gir': 'Sign in with Google', 'Çıkış yap': 'Sign out',
+  'Kaydın internette saklanır, girdiğin her cihazda kaldığın yerden sürer.': 'Your save is kept online, so you can continue on any device you sign in on.', 'Giriş yapılamadı. İnternetini kontrol edip yeniden dene.': 'Could not sign in. Check your connection and try again.',
+  'Hesabı sil': 'Delete account', 'Hesabın ve oradaki kayıt silinir. Bu cihazdaki ilerlemen kalır.': 'Your account and its save are deleted. Progress on this device stays.', 'Emin misin?': 'Are you sure?', 'Hesap silinemedi. İnternetini kontrol edip yeniden dene.': 'Could not delete the account. Check your connection and try again.',
+  'Oyun istatistikleri': 'Game statistics', 'Nerede takıldığını görüp oyunu düzeltmemize yarar. Adın ve hesabın eklenmez.': 'Shows us where players get stuck so we can improve the game. Your name and account are not included.',
 });

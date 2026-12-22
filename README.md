@@ -83,5 +83,5 @@ Vuruş, mermi ve can çubuğu noktaları `js/art/anchors.js` dosyasından gelir.
 - Kamp nöbeti cihaz saatine güvenir: saat ileri alınırsa sandık erken dolar.
 - Yatay kilit tarayıcıya bağlıdır. iPhone Safari kilide izin vermez; telefon dik tutulursa "yan çevir" uyarısı çıkar.
 - Yayın: `main` dalına gönderim GitHub Actions ile siteyi yeniler (`tools/build-web.js`; js ve css dosyalarını tek dosyada birleştirir, kaynak parçalı kalır). Android paketi `android/`, mağaza metinleri `magaza/`.
-- Kayıt yalnızca tarayıcıda tutulur, tarayıcı verisi silinirse gider (yedek indirmek bunu önler); hesap ve sunucu yok. PvP, arkadaş desteği, gerçek parayla satın alma ve reklam bilerek eklenmedi.
+- Tarayıcıda kayıt yalnızca o tarayıcıda tutulur, verisi silinirse gider (yedek indirmek bunu önler). Google girişi ve bulut kaydı yalnız Android uygulamasında var (`js/core/cloud.js`, `android/…/Hesap.java`, kurallar `firebase/firestore.rules`). PvP, arkadaş desteği, gerçek parayla satın alma ve reklam bilerek eklenmedi.
 - 101-200. bölümlerin hikâyesi kısa tutuldu, sonradan netleşecek.

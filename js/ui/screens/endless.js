@@ -18,7 +18,7 @@
       if (b.over) return fallBack(); for (const u of b.units) if (u.charId) health.set(u.charId, u.dead ? 0 : u.hp / u.maxHp);
       if (Object.keys(S.get().team).some((id) => health.get(id) !== 0)) begin(b.wave + (b.gap ? 1 : 0)); else fallBack();
     }
-    function fallBack() { health.clear(); begin(G.endless.retreat(b.wave)); }
+    function fallBack() { G.track('endless_end', { wave: b.wave }); health.clear(); begin(G.endless.retreat(b.wave)); }
     function begin(n) {
       b = G.endless.create(n, (Math.random() * 1e9) | 0, S.autoOpen(), passed, health); acc = after = 0; end.hidden = true;
       const pressed = new Set(); cues = G.battleCues(b); bar = G.ultBar(b, (u) => pressed.add(u.id), true); view = G.battleView(b, theme, canvas); events = G.battleEvents(view, { onUlt: (u) => cues.ult(u, pressed.delete(u.id), S.opt('speed')) });

@@ -3,7 +3,7 @@ name: Yayın
 on:
   push:
     branches: [main]
-    paths: ['index.html', 'manifest.json', 'gizlilik.html', 'js/**', 'css/**', 'assets/**', 'tools/**', 'tests/**', '.github/workflows/yayin.yml']
+    paths: ['index.html', 'manifest.json', 'gizlilik.html', 'hesap-sil.html', 'js/**', 'css/**', 'assets/**', 'tools/**', 'tests/**', '.github/workflows/yayin.yml']
   workflow_dispatch:
 permissions:
   contents: read

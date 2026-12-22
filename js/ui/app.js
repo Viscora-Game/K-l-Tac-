@@ -13,10 +13,11 @@
     main().replaceChildren(current.el);
     waiting = !main().clientWidth; if (!waiting && current.mount) current.mount(); // ölçüsü olmayan ekran çizilemez: telefon yan çevrilince başlar
     if (G.app.onScreen) G.app.onScreen(name, current); // müzik: audio/wire.js
+    G.cloudBox.choice();
   }
   function go(n, a) {
     const from = TABS.indexOf(name), to = TABS.indexOf(n), d = from >= 0 && to >= 0 ? to - from : 0;
-    name = n; arg = a; render(); main().scrollTop = 0; G.ui.slide(current.el, d, d ? 200 : 260); if (waiting || current.hold) G.coach.close(); else G.coach.enter(n); // hold: ekran öğreticiyi kendi çağırır
+    const was = name; name = n; arg = a; render(); if (was !== n) G.cloud.settle(); main().scrollTop = 0; G.ui.slide(current.el, d, d ? 200 : 260); if (waiting || current.hold) G.coach.close(); else G.coach.enter(n); // hold: ekran öğreticiyi kendi çağırır
   }
   function resize() {
     if (!current || !main().clientWidth) return;
@@ -66,7 +67,7 @@
     addEventListener('keydown', onKey);
     let queued = 0;
     addEventListener('resize', () => { cancelAnimationFrame(queued); queued = requestAnimationFrame(resize); });
-    go(G.lang.returning() ? 'settings' : G.ui.calm() ? 'title' : 'opening'); // azaltılmış hareket isteyen açılışı görmez
+    go(G.lang.returning() ? 'settings' : G.ui.calm() ? 'title' : 'opening'); G.cloud.start(); // azaltılmış hareket isteyen açılışı görmez
   }
-  G.app = { screens, go, back, refresh, start };
+  G.app = { screens, now: () => name, go, back, refresh, start };
 })();

@@ -13,7 +13,7 @@ const pack = (rule, to, tag, sep) => {
 const count = pack(/ *<link rel="stylesheet" href="([^"]+)">\r?\n/g, 'css/oyun.css', '  <link rel="stylesheet" href="css/oyun.css">\n', '\n')
   + pack(/ *<script src="([^"]+)"><\/script>\r?\n/g, 'js/oyun.js', '  <script src="js/oyun.js"></script>\n', '\n;\n');
 pages['index.html'] = html.replace(/ *<!--[^>]*-->\r?\n/g, '');
-for (const f of ['manifest.json', 'gizlilik.html', 'assets/simge.png', 'assets/simge-512.png']) pages[f] = read(f);
+for (const f of ['manifest.json', 'gizlilik.html', 'hesap-sil.html', 'assets/simge.png', 'assets/simge-512.png']) pages[f] = read(f);
 const files = Object.keys(pages), hash = createHash('sha256');
 fs.rmSync(out, { recursive: true, force: true });
 for (const f of files) { const to = path.join(out, f); hash.update(f).update(pages[f]); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.writeFileSync(to, pages[f]); }
@@ -26,7 +26,7 @@ self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => 
 self.addEventListener('message', (e) => { if (e.data === 'geç') self.skipWaiting(); });
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET' || !e.request.url.startsWith(self.registration.scope)) return;
-  const page = e.request.mode === 'navigate' && !e.request.url.includes('gizlilik'), hit = caches.open(CACHE).then((c) => c.match(page ? 'index.html' : e.request, { ignoreSearch: true }));
+  const page = e.request.mode === 'navigate' && !/gizlilik|hesap-sil/.test(e.request.url), hit = caches.open(CACHE).then((c) => c.match(page ? 'index.html' : e.request, { ignoreSearch: true }));
   e.respondWith(hit.then((r) => r || fetch(e.request)));
   if (page) e.waitUntil(hit.then((r) => r || fill()).catch(() => {})); // aynı sitedeki başka bir oyun önbelleği sildiyse yeniden doldurulur
 });

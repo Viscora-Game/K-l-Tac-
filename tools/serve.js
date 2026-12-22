@@ -2,7 +2,7 @@
 // Aynı ağdaki telefondan denemek için: node tools/serve.js --lan
 const http = require('http'), os = require('os'), fs = require('fs'), path = require('path');
 const root = path.resolve(__dirname, '..'), port = Number(process.env.PORT) || 5173, lan = process.argv.includes('--lan'), host = lan ? '0.0.0.0' : '127.0.0.1';
-const OPEN = /^(index\.html|manifest\.json|(js|css|assets)[\\/].+)$/; // yalnız oyunun dosyaları sunulur
+const OPEN = /^((index|gizlilik|hesap-sil)\.html|manifest\.json|(js|css|assets)[\\/].+)$/; // yalnız oyunun dosyaları sunulur
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.png': 'image/png', '.json': 'application/json; charset=utf-8' };
 http.createServer((req, res) => {
   let file;

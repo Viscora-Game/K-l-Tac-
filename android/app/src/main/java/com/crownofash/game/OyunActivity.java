@@ -33,6 +33,7 @@ import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
+import org.json.JSONObject;
 
 /** Oyunu sitedeki adresten uygulamanın kendi ekranında açar. Çubukları kendimiz gizleriz, araya tarayıcı girmez. */
 public class OyunActivity extends Activity {
@@ -42,12 +43,16 @@ public class OyunActivity extends Activity {
   private View hata; // internetsiz ilk açılış ekranı
   private ValueCallback<Uri[]> secim;
   private String yedek;
+  private Hesap hesap;
+  private Olcum olcum;
 
   @Override protected void onCreate(Bundle b) {
     super.onCreate(b);
     if (Build.VERSION.SDK_INT >= 28) getWindow().getAttributes().layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
     if (b != null) yedek = b.getString("yedek");
     WebView.setWebContentsDebuggingEnabled((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0);
+    hesap = new Hesap(this, this::cevapla);
+    olcum = new Olcum(this);
     kutu = new FrameLayout(this);
     setContentView(kutu);
     tamEkran();
@@ -125,7 +130,13 @@ public class OyunActivity extends Activity {
     kutu.addView(hata = l);
   }
 
-  /** Oyunun çağırabildikleri (kullanan yerler: state.js, backup.js, screen-lock.js, back-key.js). */
+  // Hesap işlerinin sonucu oyuna döner (js/core/cloud.js)
+  private void cevapla(String is, boolean oldu, String veri, String surum) {
+    String js = "typeof bulutCevap==='function'&&bulutCevap(" + JSONObject.quote(is) + "," + oldu + "," + JSONObject.quote(veri) + "," + JSONObject.quote(surum) + ")";
+    runOnUiThread(() -> { if (!isDestroyed()) web.evaluateJavascript(js, null); });
+  }
+
+  /** Oyunun çağırabildikleri (kullanan yerler: cloud.js, cloud-box.js, state.js, backup.js, screen-lock.js, back-key.js). */
   private class Kopru {
     // Kaydın kopyası. Android bu dosyayı oyuncunun kendi Google yedeğine alır (res/xml/yedek_kurallari.xml), uygulama yeniden kurulunca geri koyar
     private final File kayit = new File(getFilesDir(), "kayit.json"), yeni = new File(getFilesDir(), "kayit.yeni");
@@ -139,6 +150,17 @@ public class OyunActivity extends Activity {
     @JavascriptInterface public synchronized String saklanan() {
       try { return kayit.exists() ? new String(Files.readAllBytes(kayit.toPath()), StandardCharsets.UTF_8) : ""; } catch (IOException e) { return ""; }
     }
+    @JavascriptInterface public boolean hesapVar() { return OyunActivity.this.hesap.var(); }
+    @JavascriptInterface public String hesap() { return hesap.bilgi(); }
+    @JavascriptInterface public void girisYap() { hesap.giris(); }
+    @JavascriptInterface public void cikisYap() { hesap.cikis(); }
+    @JavascriptInterface public void hesapSil() { hesap.sil(); }
+    @JavascriptInterface public void bulutOku() { hesap.oku(); }
+    @JavascriptInterface public void bulutYaz(String metin, String surum) { hesap.yaz(metin, surum); }
+    @JavascriptInterface public void bulutSil(String surum) { hesap.sil(surum); }
+    @JavascriptInterface public boolean olcum() { return OyunActivity.this.olcum.acik(); }
+    @JavascriptInterface public void olcumYap(boolean acik) { olcum.yap(acik); }
+    @JavascriptInterface public void olay(String ad, String json) { olcum.olay(ad, json); }
     @JavascriptInterface public void kaydet(String ad, String metin) {
       runOnUiThread(() -> {
         yedek = metin;

@@ -7,7 +7,7 @@
     let race = 'human', cls = 'warrior', name = '';
     const el = h('section.create');
     const card = (k, on, pick, look, d) => h('button.pick', { 'data-k': k, 'aria-pressed': String(on), onclick: pick, title: d.desc }, G.sprites.portrait(look, 48), h('b', null, d.name));
-    const start = () => { G.keypad.close(); S.createHero(name.trim() || T`Yolcu`, race, cls); go('scene', { id: 'prologue', next: () => go('map') }); };
+    const start = () => { G.keypad.close(); S.createHero(name.trim() || T`Yolcu`, race, cls); G.track('hero_created', { hero_race: race, hero_class: cls }); go('scene', { id: 'prologue', next: () => go('map') }); };
 
     function preview() {
       const c = D.classes[cls], m = D.races[race].mult;

@@ -14,7 +14,7 @@
     save(v) { const text = JSON.stringify(v); if (app()) app().sakla(text); try { localStorage.setItem(KEY, text); return true; } catch (e) { return false; } },
     clear() { if (app()) app().sakla(''); try { localStorage.removeItem(KEY); } catch (e) { /* kayıt alanı yok */ } },
   };
-  const save = () => store.save(s);
+  const save = () => { const ok = store.save(s); if (G.state.onSave) G.state.onSave(); return ok; }; // onSave, onReset: bulut kaydı (cloud.js)
 
   // Yarım kalmış ya da elle bozulmuş kayıt oyunu durdurmasın: karşılığı olmayan eşya ve karakterler ayıklanır
   function tidy(v) {
@@ -28,11 +28,11 @@
     s = loaded && loaded.version === 1 ? tidy({ ...fresh(), ...loaded }) : fresh();
     if (s.gems == null) s.gems = D.stages.slice(0, s.cleared).reduce((a, st) => a + (D.gems[st.kind] || 0), 0); // elmastan önceki kayıtlar geçtikleri bölümlerin payını alır
     if (s.chars.hero) D.stages.slice(0, s.cleared).forEach((st) => { if (st.recruit) recruit(st.recruit); }); // sonradan eklenen karakterler eski kayda da katılır
-    if (loaded && app()) save(); // kopya ile asıl kayıt baştan aynı olsun
+    if (loaded && app()) store.save(s); // kopya ile asıl kayıt baştan aynı olsun
   }
   // Yedekten gelen (js/core/backup.js'in süzdüğü) kaydı yerine koyar
   function restore(v) { store.save(v); init(); save(); }
-  function reset() { const settings = s.settings; store.clear(); s = fresh(); s.settings = settings; }
+  function reset() { const settings = s.settings; store.clear(); s = fresh(); s.settings = settings; if (G.state.onReset) G.state.onReset(); }
 
   // --- Karakterler ---
   const isClassAllowed = (race, cls) => !!D.races[race] && D.races[race].classes.includes(cls);

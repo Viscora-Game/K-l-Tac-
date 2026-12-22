@@ -47,7 +47,8 @@ Crown of Ash is a pixel RPG where your party fights on its own, but the battle i
 - **Geliştirici:** Viscora Games - Hamza Eren KARKIN. **İletişim e-postası:** viscoragames@gmail.com
 - **Tür:** Oyun > Rol yapma. **Fiyat:** Ücretsiz.
 - **Reklam:** Yok. **Uygulama içi satın alma:** Yok. (Oyundaki elmas yalnız oynayarak kazanılır.)
-- **Veri güvenliği:** Oyunun kendisi veri toplamaz ve paylaşmaz. Kayıt cihazda kalır.
+- **Veri güvenliği (5. paketle birlikte değişecek):** Veri toplanıyor, üçüncü tarafla paylaşılmıyor (Google hizmet sağlayıcı), aktarımda şifreli, silinmesi istenebilir. İsteğe bağlı: ad, e-posta, kullanıcı kimliği, oyun kaydı (hesap yönetimi, uygulama işlevi). Kapatılabilir: uygulama etkileşimleri, yaklaşık konum, cihaz veya diğer kimlikler (analiz). Reklam kimliği kullanılmıyor.
+- **Hesap silme adresi:** https://viscora-game.github.io/K-l-Tac-/hesap-sil.html
 - **İçerik derecelendirme:** Çizgi film tarzı fantastik şiddet var; gerçekçi kan, küfür, kumar, kullanıcılar arası iletişim yok.
 - **Gizlilik politikası adresi:** https://viscora-game.github.io/K-l-Tac-/gizlilik.html
 

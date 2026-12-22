@@ -7,6 +7,13 @@ def site = [host: 'viscora-game.github.io', path: '/K-l-Tac-/'] // oyunun yayın
 def keyFile = rootProject.file('keystore.properties'), keys = new Properties()
 if (keyFile.exists()) keyFile.withInputStream { keys.load(it) }
 
+// Firebase ayarı: konsoldan inen google-services.json (depoya girmez, README.md). Dosya yoksa oyun hesapsız ve ölçümsüz çalışır
+def fire = file('google-services.json'), fireValues = [google_app_id: '', gcm_defaultSenderId: '', google_api_key: '', project_id: '', default_web_client_id: '']
+if (fire.exists()) {
+  def j = new groovy.json.JsonSlurper().parse(fire), c = j.client.find { it.client_info.android_client_info.package_name == 'com.crownofash.game' }
+  fireValues = [google_app_id: c.client_info.mobilesdk_app_id, gcm_defaultSenderId: j.project_info.project_number, google_api_key: c.api_key[0].current_key, project_id: j.project_info.project_id, default_web_client_id: c.oauth_client.find { it.client_type == 3 }.client_id]
+}
+
 android {
   namespace 'com.crownofash.game'
   compileSdk 36
@@ -20,8 +27,18 @@ android {
     versionName '1.0'
     manifestPlaceholders = [host: site.host, path: site.path]
     resValue 'string', 'site', "https://${site.host}${site.path}"
+    fireValues.each { k, v -> resValue 'string', k, v }
   }
   signingConfigs { if (keyFile.exists()) release { storeFile rootProject.file(keys.storeFile); storePassword keys.storePassword; keyAlias keys.keyAlias; keyPassword keys.keyPassword } }
-  buildTypes { release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'); if (keyFile.exists()) signingConfig signingConfigs.release } }
+  buildTypes { release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'; if (keyFile.exists()) signingConfig signingConfigs.release } }
   compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+
+dependencies {
+  implementation platform('com.google.firebase:firebase-bom:35.3.0')
+  implementation 'com.google.firebase:firebase-auth'
+  implementation 'com.google.firebase:firebase-analytics'
+  implementation 'androidx.credentials:credentials:1.6.0'
+  implementation 'androidx.credentials:credentials-play-services-auth:1.6.0'
+  implementation 'com.google.android.libraries.identity.googleid:googleid:1.2.1'
 }

@@ -79,4 +79,4 @@ for (const race of only.length ? only : Object.keys(D.races)) for (const cls of 
   const at = D.biomes.map((_, b) => times[b * 10 + 9]);
   console.log(`${race}/${cls}`.padEnd(16), 'yenilgi/biyom', per.join(' '), ' en kötü bölüm', Math.max(...tries) - 1, ' boss süresi', at.join(' '), ' sv', S.get().chars.hero.level, ' yıldız', Object.keys(S.get().team).map((id) => S.get().chars[id].stars).join(''), ' 2-5. yıldız bölümü', starAt.join('/'));
 }
-console.log('Tüm testler geçti.');
+require('./cloud.js')(globalThis.G, assert).then(() => { console.log('Tüm testler geçti.'); process.exit(0); });

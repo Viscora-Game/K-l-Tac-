@@ -1,7 +1,7 @@
 // Ayarlar: solda sekmeler ve ana menüye dönen ok, sağda ayar satırları.
 (function () {
   const G = globalThis.G, S = G.state, { h, fill } = G.ui, { screens, go } = G.app;
-  const TABS = { game: T`Oyun`, more: T`Diğer` };
+  const TABS = { game: T`Oyun`, more: T`Diğer`, account: T`Hesap` };
   let tab = 'game';
 
   screens.settings = (arg) => {
@@ -23,7 +23,8 @@
 
     // Savaş hızı ve otomatik yetenekler burada yok: ikisi de savaş ekranındaki düğmelerden seçilir ve hatırlanır
     const effects = () => line(T`Ekran efektleri`, T`Sarsıntı ve havada uçuşan parçacıklar.`, toggle(T`Ekran efektleri`, S.opt('shake') || S.opt('particles'), (v) => { S.setOpt('shake', v); S.setOpt('particles', v); }));
-    const pages = {
+    const pages = { // hesap satırları yalnız Android uygulamasında çıkar
+      account: () => G.cloudBox.rows(line, toggle),
       game: () => [line(T`Dil`, null, tongue()), slider('music', T`Müzik`), slider('sfx', T`Efektler`, null, 'hit'), option('numbers', T`Hasar sayıları`), effects(),
         G.screenLock.canFull() && line(T`Tam ekran`, null, toggle(T`Tam ekran`, G.screenLock.isFull(), G.screenLock.fullscreen, true))],
       more: () => [S.hasGame() && line(T`Öğretici`, null, h('button', { disabled: taught, onclick: () => { G.coach.reset(); taught = true; paint(); } }, taught ? T`Açıldı` : T`Yeniden göster`)),
@@ -32,11 +33,11 @@
         line(T`Gizlilik politikası`, null, h('button', { 'data-k': 'privacy', onclick: () => { location.href = 'gizlilik.html' + (G.lang.now === 'tr' ? '' : '#en'); } }, T`Oku`))],
     };
     function paint() {
-      fill(el, h('div.tabs', { role: 'tablist' }, Object.keys(TABS).map((k) => h('button', { role: 'tab', 'data-k': 't-' + k, 'aria-selected': String(k === tab), onclick: () => { tab = k; armed = false; found = null; note = ''; paint(); } }, TABS[k])), h('button.back', { 'data-k': 'home', 'aria-label': T`Ana menüye dön`, title: T`Ana menüye dön`, onclick: () => go('title') }, '◀')),
+      fill(el, h('div.tabs', { role: 'tablist' }, Object.keys(TABS).filter((k) => k !== 'account' || G.cloud.app()).map((k) => h('button', { role: 'tab', 'data-k': 't-' + k, 'aria-selected': String(k === tab), onclick: () => { tab = k; armed = false; G.cloudBox.calm(); found = null; note = ''; paint(); } }, TABS[k])), h('button.back', { 'data-k': 'home', 'aria-label': T`Ana menüye dön`, title: T`Ana menüye dön`, onclick: () => go('title') }, '◀')),
         h('div.panel', { role: 'tabpanel' }, h('h2', null, TABS[tab]), h('ul.options', null, pages[tab]().filter(Boolean))));
     }
     const onFull = () => paint();
-    paint();
-    return { bare, el, back: bare ? () => go('title') : null, mount: () => document.addEventListener('fullscreenchange', onFull), destroy: () => document.removeEventListener('fullscreenchange', onFull) };
+    G.cloudBox.calm(); G.cloudBox.repaint = paint; paint();
+    return { bare, el, back: bare ? () => go('title') : null, mount: () => document.addEventListener('fullscreenchange', onFull), destroy: () => { G.cloudBox.repaint = null; document.removeEventListener('fullscreenchange', onFull); } };
   };
 })();

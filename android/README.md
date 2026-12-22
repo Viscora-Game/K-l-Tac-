@@ -21,4 +21,8 @@ Oyunu `https://viscora-game.github.io/K-l-Tac-/` adresinden kendi ekranında (We
      "target": { "namespace": "android_app", "package_name": "com.crownofash.game", "sha256_cert_fingerprints": ["..."] } }
    ```
 
+5. **Firebase** (giriş, bulut kaydı, istatistik): Firebase konsolu > Crown of Ash (`crown-of-ash`) > Project settings > `google-services.json` dosyasını indirip `android/app/` içine koy. Depoya girmez; dosya olmadan derlenen oyun hesapsız ve istatistiksiz çalışır. Veritabanı kuralları `firebase/firestore.rules`; değişirse konsoldaki Firestore > Rules sayfasına da yazılır. Yeni imza anahtarının SHA-1'i aynı sayfaya eklenmezse giriş çalışmaz.
+
+Giriş ve kayıt istekleri `Hesap.java`, istatistikler `Olcum.java` içinde; hangi kaydın geçerli olduğuna `js/core/cloud.js` karar verir.
+
 Sonraki paketlerde `app/build.gradle` içindeki `versionCode` artırılır. Paket adı ve site adresi yayından sonra değişmemeli: kayıtlar adrese bağlıdır.

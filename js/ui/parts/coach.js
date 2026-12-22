@@ -7,7 +7,7 @@
 
   function close() { if (!now) return; clearInterval(now.timer); document.removeEventListener('click', now.tap, true); now.el.remove(); now = null; }
   function start(guide) {
-    close(); const holes = [0, 1, 2, 3].map(() => h('i', { onclick: () => { if (!now.step.tap) next(); } })), ring = h('b.ring'), text = h('p'), btn = h('button.primary', { onclick: () => next() }, T`Anladım`), skip = h('button.mute', { onclick: () => { S.firstView('g-off'); close(); } }, T`Öğreticiyi kapat`);
+    close(); const holes = [0, 1, 2, 3].map(() => h('i', { onclick: () => { if (!now.step.tap) next(); } })), ring = h('b.ring'), text = h('p'), btn = h('button.primary', { onclick: () => next() }, T`Anladım`), skip = h('button.mute', { onclick: () => { S.firstView('g-off'); G.track('tutorial_off', { guide: guide.id }); close(); } }, T`Öğreticiyi kapat`);
     const bubble = h('div.tip.panel', { role: 'dialog', 'aria-label': T`Öğretici` }, text, h('div.row', null, btn, skip)), el = h('div.coach', null, holes, ring, bubble);
     now = { guide, n: -1, el, holes, ring, bubble, text, btn, step: null, tap: (e) => { if (now && now.step.tap && now.target && now.target.contains(e.target)) next(); } };
     document.addEventListener('click', now.tap, true); root().append(el); now.timer = setInterval(place, 120); next();
