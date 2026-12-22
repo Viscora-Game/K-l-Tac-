@@ -54,7 +54,7 @@
       if (line) { const n = Math.min(line.full.length, Math.floor(t / TYPE)); if (text.textContent.length < n) { text.textContent = line.full.slice(0, n); if (line.a && n % 3 === 0) G.sfx('talk'); } }
       shake = Math.max(0, shake - dt * 1.8); flash = Math.max(0, flash - dt * 2);
       g.save(); if (shake) g.translate(Math.round(Math.sin(clock * 70) * shake * 7), Math.round(Math.cos(clock * 60) * shake * 4));
-      g.imageSmoothingEnabled = false; g.drawImage(back, 0, 0, back.width * p, back.height * p); if (!still) { G.fx.scenery(g, back.width, Math.round(floorY() / p), p, sc.theme, clock); G.fx.ambient(g, W, H, p, sc.theme, clock); }
+      G.fx.backdrop(g, back, p, { H: Math.round(floorY() / p), theme: sc.theme, time: still ? 0 : clock, ambient: still ? null : [W, H] });
       for (const a of actors) {
         const d = (a.on ? a.tx : a.x) - a.x, walking = Math.abs(d) > 0.005; a.x += Math.sign(d) * Math.min(Math.abs(d), dt * 0.55);
         const talk = line && line.a === a && text.textContent.length < line.full.length, z = size() * a.big, x = a.x * W, y = foot();
@@ -66,9 +66,9 @@
       if (t >= dur && !G.screenLock.blocked()) advance();
     }
     function fit() {
-      W = el.clientWidth; H = el.clientHeight; if (!W) return; const d = devicePixelRatio || 1; p = Math.max(1, Math.round((H / 150) * d) / d); g = F.canvas(W, H, canvas);
+      W = el.clientWidth; H = el.clientHeight; if (!W) return; const d = devicePixelRatio || 1; p = Math.max(1, Math.round((H / 150) * d) / d); g = F.canvas(W, H, canvas, p);
       const w = Math.ceil(W / p), hh = Math.ceil(H / p), f = Math.round(floorY() / p), tw = 34, th = Math.ceil((hh - f) / 2);
-      back = G.sprites.make(w, hh, (r, c) => { c.save(); c.beginPath(); c.rect(0, 0, w, f); c.clip(); G.env.backdrop(r, w, f, sc.theme); c.restore(); for (let y = 0; y < 2; y++) for (let x = 0; x * tw < w; x++) G.env.tile(r, x * tw, f + y * th, tw, th, sc.theme, x, y, null); });
+      back = G.sprites.make(w, hh, (r, c) => { c.drawImage(G.sprites.bake(w, f, (b) => G.env.backdrop(b, w, f, sc.theme)), 0, 0); for (let y = 0; y < 2; y++) for (let x = 0; x * tw < w; x++) G.env.tile(r, x * tw, f + y * th, tw, th, sc.theme, x, y, null); });
       if (line) { const cur = text.textContent; place(); text.textContent = cur; }
     }
     return { bare: true, music: [sc.theme], el, keys, resize: fit,

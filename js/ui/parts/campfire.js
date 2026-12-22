@@ -8,7 +8,7 @@
     const still = calm(), fx = G.fx.create(() => p);
     function fit() {
       W = canvas.parentElement.clientWidth; H = canvas.parentElement.clientHeight; if (!W) return;
-      const d = devicePixelRatio || 1; p = Math.max(1, Math.round((H / 190) * d) / d); g = G.field.canvas(W, H, canvas);
+      const d = devicePixelRatio || 1; p = Math.max(1, Math.round((H / 190) * d) / d); g = G.field.canvas(W, H, canvas, p);
       const w = Math.ceil(W / p), hh = Math.ceil(H / p); back = G.sprites.bake(w, hh, (r) => G.env.backdrop(r, w, hh, 'title'));
     }
     function fire(x, y) {
@@ -19,11 +19,11 @@
         box(dx, -4 - hh, 2, hh, '#e2562a'); box(dx, -4 - a, 2, a, '#ff9a3a'); if (i > 1 && i < 5) box(dx, -4 - b, 2, b, '#ffe08c');
       }
     }
-    function glow(x, y, r) { const c = g.createRadialGradient(x, y, 0, x, y, r); c.addColorStop(0, 'rgba(255,150,70,.44)'); c.addColorStop(1, 'rgba(255,120,50,0)'); g.fillStyle = c; g.fillRect(0, 0, W, H); }
+    function glow(g, x, y, r) { const c = g.createRadialGradient(x, y, 0, x, y, r); c.addColorStop(0, 'rgba(255,150,70,.44)'); c.addColorStop(1, 'rgba(255,120,50,0)'); g.fillStyle = c; g.fillRect(0, 0, back.width, back.height); }
     function frame(dt) {
       if (!W) return; if (!still) clock += dt;
       const x = W * at, y = H * 0.955, z = 48 * p;
-      g.imageSmoothingEnabled = false; g.drawImage(back, 0, 0, back.width * p, back.height * p); if (!still) G.fx.scenery(g, back.width, back.height, p, 'title', clock); glow(x, y - 8 * p, z * 2.1);
+      G.fx.backdrop(g, back, p, { H: back.height, theme: 'title', time: clock, light: (s) => glow(s, x / p, y / p - 8, 48 * 2.1) });
       party.map((look, i) => ({ look, i, x: x + SEATS[i] * z, y: y + (i > 3 ? -15 : i > 1 ? -3 : 2) * p })).sort((a, b) => a.y - b.y)
         .forEach((a) => { G.field.shadow(g, a.x, a.y, z); G.sprites.draw(g, a.look, a.x, a.y, z, { flip: SEATS[a.i] > 0, frame: Math.floor(clock * 1.7 + a.i * 0.6) }); });
       fire(x, y);

@@ -4,7 +4,7 @@
 
   screens.shop = () => {
     const grid = h('ul.offers'), el = h('section.shop', null, h('header', null, h('h2', null, T`Mağaza`), h('p.dim', null, T`Elmas nadirdir: boss’lar ilk yenilişte ${D.gems.boss}, zorlu bölümler ${D.gems.elite} verir. Sonsuz nöbette yeni rekorlar da elmas getirir.`)), grid);
-    let timer = 0, box = null, waits = [], loaded = false; // waits: geri sayan tekliflerin saat ve çubukları; loaded: ödüllü reklam hazır mıydı
+    let timer = 0, box = null, waits = [], loaded = false, idle = 0; // waits: geri sayan tekliflerin saat ve çubukları; loaded: ödüllü reklam hazır mıydı
 
     const bit = (icon, text) => h('li', null, P.ui(icon, 24), text);
     const inside = (o) => h('ul.inside', null, o.items > 0 && bit('chest', T`${o.items} eşya`), o.shards && bit('plus', T`${o.shards.join('-')} karakter parçası`), o.gold && bit('coin', T`${num(G.shop.goldOf(o.gold))} altın`), o.gems && bit('gem', T`${o.gems} elmas`));
@@ -23,7 +23,8 @@
     const paint = () => { waits = []; loaded = G.ads.ready(); fill(grid, D.shop.filter((o) => !o.cost.ad || G.ads.on()).map(offer)); G.hud.draw('shop', go); };
     function tick(w, q) { w.time.textContent = clock(q.left); w.bar.style.width = Math.max(0, 1 - q.left / 86400000) * 100 + '%'; }
     // Saniyede bir yalnızca saat yenilenir; süre dolunca düğme kendiliğinden açılır
-    function second() { if (box) return; if (G.ads.ready() !== loaded) return paint(); for (const w of waits) { const q = G.shop.quote(w.o.id); if (!q.left) return paint(); tick(w, q); } }
+    function second() { if (box) return; if (G.ads.ready() !== loaded) return paint(); if (!loaded && ++idle % 10 === 0) G.ads.poll(); // internet geri geldiyse reklam burada beklerken de yüklenir
+      for (const w of waits) { const q = G.shop.quote(w.o.id); if (!q.left) return paint(); tick(w, q); } }
 
     async function watch(o) { if (await G.ads.reward()) buy(o); else paint(); }
     function buy(o) {

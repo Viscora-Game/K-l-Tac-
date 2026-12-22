@@ -26,10 +26,10 @@
     function fit() {
       W = box.clientWidth; H = box.clientHeight; if (!W || !H) return; p = Math.max(1, Math.floor(Math.min(H / 58, W / 50))); g = F.canvas(W, H, canvas);
       const w = Math.ceil(W / p), hh = Math.ceil(H / p), f = Math.round(hh * 0.74);
-      back = G.sprites.make(w, hh, (r, x) => { x.save(); x.beginPath(); x.rect(0, 0, w, f); x.clip(); G.env.backdrop(r, w, f, theme); x.restore(); for (let i = 0; i * 26 < w; i++) G.env.tile(r, i * 26, f, 26, hh - f, theme, i, 0, null); });
+      back = G.sprites.make(w, hh, (r, x) => { x.drawImage(G.sprites.bake(w, f, (b) => G.env.backdrop(b, w, f, theme)), 0, 0); for (let i = 0; i * 26 < w; i++) G.env.tile(r, i * 26, f, 26, hh - f, theme, i, 0, null); });
     }
     function frame(dt) {
-      if (!g) return; if (!still) clock += dt; hit = Math.max(0, hit - dt); g.imageSmoothingEnabled = false; g.drawImage(back, 0, 0, back.width * p, back.height * p); if (!still) G.fx.scenery(g, back.width, Math.round(back.height * 0.74), p, theme, clock);
+      if (!g) return; if (!still) clock += dt; hit = Math.max(0, hit - dt); G.fx.backdrop(g, back, p, { H: Math.round(back.height * 0.74), theme, time: clock });
       const y = H * 0.9; F.shadow(g, W / 2, y, 48 * p); G.sprites.draw(g, look, W / 2, y, 48 * p, { pose: hit > 0.28 ? 'windup' : hit > 0.12 ? 'attack' : hit > 0 ? 'recover' : 'idle', frame: Math.floor(clock * 1.8), at: hit > 0.28 ? (0.42 - hit) / 0.14 : 1 - hit / 0.28 });
     }
     return { el, fit, glow(kind) { box.classList.add('glow-' + kind); }, start() { fit(); stop = loop(frame); }, stop() { if (stop) stop(); } };

@@ -27,6 +27,8 @@ Kural ve denge testi: `node tests/run.js` (tek ırk için `node tests/run.js elf
 - Kayıt: cihazda kendiliğinden tutulur. Android uygulamasında kopyası oyuncunun kendi Google yedeğine girer ve yeniden kurulumda geri gelir. Elle taşımak için Ayarlar > Diğer > Yedek dosyası.
 - Dil: Türkçe ve İngilizce. Cihazın dili Türkçeyse ya da saat dilimi Türkiye ise Türkçe, değilse İngilizce açılır. Ayarlar > Oyun'dan değiştirilir.
 - Reklam (yalnız Android): ilk 10 bölüm geçilene kadar geçiş reklamı yok, sonra 3 savaşta bir. İsteyene ödüllü reklam: kamp sandığında iki kat altın, mağazada günde üç Gezgin Sandığı. Sayılar `js/data/ads.js`, kurallar `js/core/ads.js`, yükleme ve izin penceresi `android/…/Reklam.java`.
+- Tam ekran tuval 1,25 milyon noktayla sınırlıdır (`js/render/field.js`), arka plan kendi küçük boyunda hazırlanıp tek seferde basılır (`js/render/scenery.js`). Yeni canlı çizim eklenince tablette kare hızı ölçülmeli.
+- Google Play puanlama penceresi 3., 25. ve 60. bölüm ilk kez geçilince sorulur (`js/core/review.js`); çıkıp çıkmayacağına Play karar verir.
 - Öğretici: ilk bölümlerde adım adım çıkar, Ayarlar'dan yeniden açılır.
 - Klavye: savaşta 1-6 büyük yetenek, A otomatik, boşluk kaçış, Esc durdur; diğer ekranlarda 1-4 menü, Esc geri ya da açık pencereyi kapatma, sahnelerde boşluk ilerletme ve Esc geçme, ekip ekranında sol/sağ ok ile karakter değiştirme.
 

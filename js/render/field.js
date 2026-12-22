@@ -23,7 +23,7 @@
     if (still.key !== key) {
       const p = L.p, W = Math.ceil(L.width / p), H = Math.ceil(L.height / p), q = (v) => Math.round(v / p), h0 = q(L.head), side = Math.ceil(L.ox / L.tw);
       still = { key, img: G.sprites.make(W, H, (r, g) => {
-        g.save(); g.beginPath(); g.rect(0, 0, W, h0); g.clip(); G.env.backdrop(r, W, h0, theme); g.restore();
+        g.drawImage(G.sprites.bake(W, h0, (b) => G.env.backdrop(b, W, h0, theme)), 0, 0);
         r(0, h0, W, H - h0, G.env.THEMES[theme].near);
         for (let lane = 0; lane < ROWS; lane++) for (let x = -side; x < COLS + side; x++) {
           const c = L.cell(x, lane), X = q(c.x), Y = q(c.y), out = x < 0 || x >= COLS;
@@ -36,9 +36,7 @@
     return still.img;
   }
   function board(g, L, theme, time) {
-    g.imageSmoothingEnabled = false; g.drawImage(ground(L, theme), 0, 0, Math.ceil(L.width / L.p) * L.p, Math.ceil(L.height / L.p) * L.p);
-    if (time) G.fx.scenery(g, Math.ceil(L.width / L.p), Math.round(L.head / L.p), L.p, theme, time);
-    G.fx.ambient(g, L.width, L.height, L.p, theme, time || 0);
+    G.fx.backdrop(g, ground(L, theme), L.p, { H: Math.round(L.head / L.p), theme, time: time || 0, ambient: [L.width, L.height] });
   }
   // Karo vurgusu: köşeleri belirgin piksel çerçeve
   function mark(g, L, x, lane, color, alpha = 0.22, pad = 2) {
@@ -52,9 +50,16 @@
   function team(g, x, y, s, side) { const p = s / 48; g.fillStyle = side === 'ally' ? '#5fd0bd' : '#e0525c'; for (const [a, dy, w] of [[-14, 0, 2], [12, 0, 2], [-13, 1, 4], [9, 1, 4], [-9, 2, 18]]) g.fillRect(Math.round(x + a * p), Math.round(y + dy * p), Math.round(w * p), Math.ceil(p)); }
 
   // Yüksek çözünürlüklü ekranlar için tuval kurar
-  function canvas(w, h, c) {
-    const d = window.devicePixelRatio || 1; c.width = Math.round(w * d); c.height = Math.round(h * d); c.style.width = w + 'px'; c.style.height = h + 'px';
-    const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.imageSmoothingEnabled = false; return g;
+  // Tam ekran tuval çok noktalı ekranda telefonu ve tableti yavaşlatır: BUDGET aşılırsa çözünürlük düşer.
+  // p (bir çizim pikselinin boyu) verilirse her çizim pikseline tam sayıda nokta düşer; küçülen tuvalde de pikseller eşit ve keskin kalır. clear: arkası görünen tuval
+  const BUDGET = 1.25e6;
+  function density(w, h, p) {
+    const d = window.devicePixelRatio || 1, top = Math.sqrt(BUDGET / (w * h)); if (d <= top || !p) return d;
+    return Math.min(d, Math.max(1, Math.floor(top * p)) / p);
+  }
+  function canvas(w, h, c, p, clear) {
+    const d = density(w, h, p); c.style.imageRendering = d < (window.devicePixelRatio || 1) ? 'pixelated' : ''; c.width = Math.round(w * d); c.height = Math.round(h * d); c.style.width = w + 'px'; c.style.height = h + 'px';
+    const g = c.getContext('2d', { alpha: !!clear }); g.setTransform(d, 0, 0, d, 0, 0); g.imageSmoothingEnabled = false; return g;
   }
   G.field = { layout, stand, board, ground, mark, shadow, team, canvas };
 })();

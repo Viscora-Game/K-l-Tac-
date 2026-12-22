@@ -55,7 +55,7 @@
     function build() {
       nodes = M.nodes(total, H); chunks = themes.map(() => null); near = []; jobs.clear(); heroKey = ''; land.replaceChildren(); Object.assign(land.style, { width: themes.length * MAP.w * k + 'px', height: H * k + 'px' });
       buttons = nodes.map((n, i) => h('button.node', { style: { left: n.x * k + 'px', top: n.y * k + 'px' }, onclick: () => onPick(i) }));
-      unit = Math.max(1, Math.round(k * 0.62)); g = G.field.canvas(48 * unit, 48 * unit, heroBox); land.append(heroBox);
+      unit = Math.max(1, Math.round(k * 0.62)); g = G.field.canvas(48 * unit, 48 * unit, heroBox, 0, true); land.append(heroBox);
       Object.assign(hero, seat(Math.min(cleared, total - 1)));
     }
     function fit() {

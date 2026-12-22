@@ -1,6 +1,8 @@
 package com.crownofash.game;
 
 import android.app.Activity;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.SystemClock;
 import com.google.android.gms.ads.AdError;
 import com.google.android.gms.ads.AdRequest;
@@ -24,7 +26,10 @@ final class Reklam {
   private final Hesap.Cevap cevap;
   private final ConsentInformation izin;
   private final Yuva gecis = new Yuva(false), odul = new Yuva(true);
-  private boolean istendi, basladi, gosteriliyor;
+  private final Handler saat = new Handler(Looper.getMainLooper());
+  private boolean istendi, basladi, gosteriliyor, onde;
+  private Yuva acik; // ekrandaki reklam
+  private Runnable sonuc; // oyun öne gelince verilecek cevap
 
   Reklam(Activity a, Hesap.Cevap cevap) { this.a = a; this.cevap = cevap; izin = UserMessagingPlatform.getConsentInformation(a); }
 
@@ -56,8 +61,22 @@ final class Reklam {
   void goster(String tur) {
     Yuva y = yuva(tur);
     if (gosteriliyor || !y.hazir()) { cevap.ver("reklamGoster", false, "yok", ""); return; }
-    gosteriliyor = true;
+    gosteriliyor = true; acik = y;
     y.goster();
+  }
+
+  // Cevap oyun öne geldikten sonra verilir: ses, çizim ve yeni ekran ancak o zaman sorunsuz başlar (sayfanın görünür olması çeyrek saniyeyi bulmaz)
+  private void bildir(boolean oldu, String veri) {
+    sonuc = () -> cevap.ver("reklamGoster", oldu, veri, "");
+    if (onde) ilet();
+  }
+  private void ilet() { if (sonuc != null) { Runnable r = sonuc; sonuc = null; saat.postDelayed(r, 250); } }
+  void durakla() { onde = false; }
+  /** Simgeye dokunup dönmek reklam ekranını haber vermeden kapatabilir: oyun öndeyse reklam bitmiştir, cevapsız bırakılmaz. */
+  void devam() {
+    onde = true;
+    ilet();
+    if (gosteriliyor) saat.postDelayed(() -> { if (onde && gosteriliyor && acik != null) acik.kapandi("yarida"); }, 1500);
   }
 
   boolean izinSecenegi() { return izin.getPrivacyOptionsRequirementStatus() == ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED; }
@@ -70,7 +89,7 @@ final class Reklam {
     private RewardedAd odulReklami;
     private volatile long geldi; // yüklendiği an, 0: elde yok
     private long denendi = -ARA;
-    private boolean yukleniyor, kazandi;
+    private boolean yukleniyor, kazandi, gosterilmedi;
     Yuva(boolean odullu) { this.odullu = odullu; }
 
     boolean hazir() { long g = geldi; return g > 0 && SystemClock.elapsedRealtime() - g < OMUR; }
@@ -92,17 +111,18 @@ final class Reklam {
     private void bitti(boolean oldu) { yukleniyor = false; geldi = oldu ? SystemClock.elapsedRealtime() : 0; }
 
     void goster() {
-      kazandi = false; geldi = 0;
+      kazandi = false; gosterilmedi = false; geldi = 0;
       FullScreenContentCallback c = new FullScreenContentCallback() {
-        @Override public void onAdDismissedFullScreenContent() { kapandi(!odullu || kazandi, kazandi || !odullu ? "" : "yarida"); }
-        @Override public void onAdFailedToShowFullScreenContent(AdError e) { kapandi(false, "yok"); }
+        @Override public void onAdDismissedFullScreenContent() { kapandi(""); }
+        @Override public void onAdFailedToShowFullScreenContent(AdError e) { gosterilmedi = true; kapandi("yok"); }
       };
       if (odullu) { odulReklami.setFullScreenContentCallback(c); odulReklami.show(a, r -> kazandi = true); }
       else { gecisReklami.setFullScreenContentCallback(c); gecisReklami.show(a); }
     }
-    private void kapandi(boolean oldu, String veri) {
-      gosteriliyor = false; gecisReklami = null; odulReklami = null; denendi = -ARA;
-      cevap.ver("reklamGoster", oldu, veri, "");
+    private void kapandi(String veri) {
+      if (acik != this) return; // her gösterime tek cevap
+      acik = null; gosteriliyor = false; gecisReklami = null; odulReklami = null; denendi = -ARA;
+      bildir(odullu ? kazandi : !gosterilmedi, veri);
       iste();
     }
   }

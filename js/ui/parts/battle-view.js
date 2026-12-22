@@ -15,7 +15,7 @@
       return a;
     }
     function fit(w, h, bar) {
-      if (!w || !h) return; const first = !L; L = F.layout(w, h, bar); g = F.canvas(w, h, canvas);
+      if (!w || !h) return; const first = !L; L = F.layout(w, h, bar); g = F.canvas(w, h, canvas, L.p);
       for (const u of b.units) { const a = actor(u); if (!first) Object.assign(a, spotOf(u)); }
       if (!first) fx.clear();
     }

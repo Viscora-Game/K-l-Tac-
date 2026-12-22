@@ -16,5 +16,8 @@ module.exports = ({ data: D, state: S, ads, shop, idle, backup }, assert) => {
   const copy = backup.parse(backup.text()); assert(copy.adGames === 2 && copy.adBox[box.id].n === box.cost.ad, 'haklar yedekte de durur');
 
   const s = S.get(); s.campAt = t0; const now = t0 + 3 * 3600000, p = idle.peek(now), was = s.gold, r = idle.collect(now, () => 0.5, D.ads.campGold); assert(p.gold > 0 && r.gold === p.gold * 2 && s.gold === was + r.gold, 'reklamla altın iki kat');
+  // Puanlama penceresi: yalnız belirli bölümler ilk kez geçilince
+  const review = globalThis.G.review; assert(!review.due(2, true), 'eski pakette sorulmaz'); let ready = 0; KulApp.degerlendir = () => {}; KulApp.degerlendirHazirla = () => { ready++; };
+  assert(review.due(2, true) && ready === 1 && !review.due(2, false) && !review.due(3, true) && ready === 1);
   delete globalThis.KulApp; S.reset();
 };

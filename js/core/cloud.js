@@ -10,7 +10,7 @@
   const keep = () => { try { if (meta) localStorage.setItem(KEY, JSON.stringify(meta)); else localStorage.removeItem(KEY); } catch (e) { /* kayıt alanı yok */ } };
   const who = () => { try { return (app() && JSON.parse(app().hesap() || 'null')) || null; } catch (e) { return null; } };
   const tell = (s) => { state = s; if (G.cloud.onChange) G.cloud.onChange(s); };
-  const safe = () => !G.cloud.canSwap || G.cloud.canSwap(); // savaşın ortasında kayıt değiştirilmez
+  const safe = () => !(G.ads && G.ads.busy()) && (!G.cloud.canSwap || G.cloud.canSwap()); // savaşın ya da reklamın ortasında kayıt değiştirilmez
   const plain = (v) => JSON.stringify({ ...v, settings: 0, campAt: 0 });
 
   S.onSave = () => {

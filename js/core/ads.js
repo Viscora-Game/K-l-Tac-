@@ -4,7 +4,7 @@
   const G = globalThis.G, D = G.data, S = G.state; let busy = false;
   const app = () => (globalThis.KulApp && globalThis.KulApp.reklamHazir ? globalThis.KulApp : null);
   const ready = (kind) => !!app() && !busy && app().reklamHazir(kind);
-  async function show(kind) { if (!ready(kind)) return false; busy = true; try { return (await G.ask('reklamGoster', kind)).ok; } finally { busy = false; } }
+  async function show(kind) { if (!ready(kind)) return false; busy = true; try { return (await G.ask('reklamGoster', kind)).ok; } finally { busy = false; if (G.cloud.settle) setTimeout(G.cloud.settle, 1500); } } // reklam sürerken bekleyen bulut kararı
 
   // Biten savaşı sayar. first: bölüm bu savaşta ilk kez geçildi (10. bölümü geçiren savaş da reklamsız döneme aittir)
   function played(first) {
@@ -17,7 +17,7 @@
     s.adGames = 0; S.save(); await show('gecis');
   }
   G.ads = {
-    on: () => !!app(), ready: () => ready('odul'), reward: () => show('odul'), played, between,
+    on: () => !!app(), busy: () => busy, ready: () => ready('odul'), reward: () => show('odul'), played, between,
     poll: () => { if (app()) app().reklamBasla(); }, // ilk çağrıda izin sorulur ve reklamlar yüklenir, sonrakiler eksik ya da eskimiş olanı yeniden yükler
     consent: () => !!app() && app().reklamIzni(), askConsent: () => G.ask('reklamIzniAc'),
   };

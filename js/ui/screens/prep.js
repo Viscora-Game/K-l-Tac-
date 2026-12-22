@@ -8,7 +8,7 @@
     const canvas = h('canvas', { 'aria-hidden': 'true' }), cells = h('div'), field = h('div.field', null, canvas, cells), side = h('aside.side.panel'), ghost = h('div.ghost', { hidden: true });
     const el = h('section.prep', null, field, side, ghost), actors = {}; // actors: ekrandaki konum ve iniş animasyonu
     let L = null, g = null, sel = null, held = null, note = '', clock = 0, stop = null; // held: { id, px, py, cell, inside }
-    const fx = G.fx.create(() => (L ? L.p : 1));
+    const fx = G.fx.create(() => (L ? L.p : 1)), warm = G.sprites.warmer(st.enemies.map(([e]) => D.enemies[e].look)); // savaşın hareket kareleri oyuncu dizilim yaparken hazırlanır, savaşta takılma olmaz
 
     const spot = (id) => { const t = S.get().team[id]; return t && L.foot(homeX('ally', t.depth), t.lane); };
     const toCell = (c) => (c && c.x < B.sideDepth ? { depth: B.sideDepth - 1 - c.x, lane: c.lane } : null);
@@ -60,7 +60,7 @@
       hintEl.replaceChildren(note || (sel && row != null ? `${D.rows[row].name}: ${D.rows[row].hint}.` : sel ? T`${char(sel).name} için bir karo seç.` : T`Karakterini tutup istediğin karoya sürükle.`), !note && sel && row != null ? h('span.more', null, ' ' + D.classes[char(sel).cls].desc) : '');
     }
     function panel() {
-      const s = S.get(), t = sel && s.team[sel]; hint();
+      const s = S.get(), t = sel && s.team[sel]; hint(); for (const id in s.team) warm.add(S.lookOf(char(id)));
       fill(side, h('div', null, h('small.dim', null, T`Bölüm ${index + 1}`), h('h2', null, st.name)), G.odds.meter(st), G.odds.weak(st) && !sel ? G.advice.button(index, suit) : '', D.events[st.theme] ? h('p.region-event', { title: D.events[st.theme].desc }, h('b', null, D.events[st.theme].name), ' ', D.events[st.theme].desc) : '', hintEl,
         S.reserves().length ? h('h3', null, T`Yedekler`) : '', h('div.bench', null, S.reserves().map((id) => h('button.chip', { 'data-k': 'c-' + id, 'aria-pressed': String(sel === id), onpointerdown: (e) => drag.grab(e, id, side.classList.contains('scrolls')), onclick: () => { note = ''; sel = sel === id ? null : id; paint(); } },
           G.sprites.portrait(S.lookOf(char(id)), 48), h('span', null, h('b', null, char(id).name), h('small', null, T`Sv ${char(id).level}`))))),
@@ -71,7 +71,7 @@
     function paint() { if (L) buildCells(); panel(); }
 
     function frame(dt) {
-      if (!L) return; if (!still) clock += dt;
+      if (!L) return; if (!still) clock += dt; if (clock > 0.3 || still) warm.step(held ? 1 : 4); // ekran yerine otururken beklenir
       const s = S.get(); F.board(g, L, st.theme, clock);
       if (sel || held) for (let x = 0; x < B.sideDepth; x++) for (let lane = 0; lane < B.lanes; lane++) F.mark(g, L, x, lane, '#5fd0bd', still ? 0.16 : 0.13 + Math.sin(clock * 5) * 0.05, 3);
       if (held && held.cell) F.mark(g, L, homeX('ally', held.cell.depth), held.cell.lane, '#ffd98a', 0.4);
@@ -87,7 +87,7 @@
       fx.draw(g, dt, L.width);
       if (held && held.inside) { const y = held.py + L.size * 0.45; F.shadow(g, held.px, y + L.p * 5, L.size, 0.8); G.sprites.draw(g, S.lookOf(char(held.id)), held.px, y - L.p * 4, L.size * 1.08, { tilt: still ? 0 : Math.sin(clock * 9) * 0.05 }); }
     }
-    function fit() { if (!field.clientWidth) return; L = F.layout(field.clientWidth, field.clientHeight); g = F.canvas(L.width, L.height, canvas); for (const id in actors) delete actors[id]; paint(); }
+    function fit() { if (!field.clientWidth) return; L = F.layout(field.clientWidth, field.clientHeight); g = F.canvas(L.width, L.height, canvas, L.p); for (const id in actors) delete actors[id]; paint(); }
     return { bare: true, music: [st.theme, 0], el, back: () => go('map', { focus: index }), resize: fit, mount() { panel(); fit(); stop = loop(frame); }, destroy() { drag.dispose(); if (stop) stop(); } };
   };
 })();
