@@ -22,6 +22,7 @@ Kural ve denge testi: `node tests/run.js` (tek ırk için `node tests/run.js elf
 - Kamp sandığı: oyun kapalıyken de altın, tecrübe ve eşya birikir. Sandık 8 saatte dolar, yedekteki her karakter kazancı %10 artırır (en çok %50).
 - Eşya birleştirme: aynı eşyadan üç tanesi bir üst nadirliğe döner. En üst nadirlik Efsanevi.
 - Çanta: "Sıradanları sat" işe yaramayan sıradan eşyaları toplu satar. Destansı ve Efsanevi satışı onay ister.
+- Güçlenme önerisi: bölüm ağır geliyorsa dizilimde ve yenilgide ekibi en çabuk güçlendirecek iş tek düğmeyle önerilir. Üst çubuktaki sayılara dokununca ne oldukları yazar.
 - Elmas ve mağaza: elmas boss'ların ve zorlu bölümlerin ilk geçişinden, nöbet rekorlarından ve günlük sandıktan gelir. Mağazada gerçek para ve reklam yok. Günlük hediye her gece yarısı yenilenir.
 - Kayıt: cihazda kendiliğinden tutulur. Android uygulamasında kopyası oyuncunun kendi Google yedeğine girer ve yeniden kurulumda geri gelir. Elle taşımak için Ayarlar > Diğer > Yedek dosyası.
 - Dil: Türkçe ve İngilizce. Cihazın dili Türkçeyse ya da saat dilimi Türkiye ise Türkçe, değilse İngilizce açılır. Ayarlar > Oyun'dan değiştirilir.

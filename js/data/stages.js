@@ -39,11 +39,12 @@
     return out;
   }
   const LOOT = ['helmM', 'axe', 'armorH', 'mace', 'helmH', 'amulet', 'staff', 'armorM', 'dagger', 'ring', 'bow', 'helmL', 'sword', 'armorL'];
+  const lootOf = (i) => { const base = LOOT[i % LOOT.length]; return base === 'amulet' && Math.floor(i / LOOT.length) % 2 ? 'brooch' : base; }; // muska ile nişan sırayla gelir
   function makeStage(b, bi, k) {
     const i = bi * D.perBiome + k, kind = k === D.perBiome - 1 ? 'boss' : k === 4 ? 'elite' : 'normal', level = D.stageLevel(i) + (kind === 'elite' ? 1 : 0);
     const rarity = kind === 'boss' ? 'epic' : kind === 'elite' || rnd(i, 5) < 0.3 ? 'fine' : 'common', bonus = kind === 'boss' ? 2.2 : kind === 'elite' ? 1.5 : 1;
     return { name: b.names[k], kind, biome: bi, theme: b.theme, level, gold: Math.round((47 + level * 23.5) * bonus), xp: Math.round((32 + 34 * (level - 1)) * bonus),
-      enemies: formation(b, i, kind), first: { item: [LOOT[i % LOOT.length], rarity], shards: Math.round((kind === 'boss' ? 12 : kind === 'elite' ? 5 : 3) * (bi < 4 ? 1 : 1.6)) }, ...STORY[i] };
+      enemies: formation(b, i, kind), first: { item: [lootOf(i), rarity], shards: Math.round((kind === 'boss' ? 12 : kind === 'elite' ? 5 : 3) * (bi < 4 ? 1 : 1.6)) }, ...STORY[i] };
   }
   D.stages = D.biomes.flatMap((b, bi) => b.names.map((_, k) => makeStage(b, bi, k)));
 

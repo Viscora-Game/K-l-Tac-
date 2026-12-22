@@ -10,7 +10,7 @@
     const label = () => { speed.textContent = S.opt('speed') + '×'; speed.setAttribute('aria-label', T`Savaş hızı ${S.opt('speed')} kat`); };
     label();
     const veil = h('div.veil', { role: 'dialog', 'aria-label': T`Duraklatıldı`, hidden: true }, h('b', null, T`Duraklatıldı`), h('button.primary', { onclick: onPause }, T`Devam et`), h('button', { onclick: () => G.app.go('prep', index) }, T`Savaştan çekil`));
-    const el = h('header.battle-hud', null, ally.el, h('div.mid', null, h('b', null, st.name), time), foe.el, h('div.tools', null, speed, pause, h('button', { onclick: onSkip }, T`Sonuç`)));
+    const el = h('header.battle-hud', null, ally.el, h('div.mid', null, h('b', null, st.name), time), foe.el, h('div.tools', null, speed, pause, h('button', { title: T`Savaşı hemen sonuçlandırır`, onclick: onSkip }, T`Atla`)));
     return { el, veil,
       update(a, f, left) { ally.fill.style.width = ally.lag.style.width = a * 100 + '%'; foe.fill.style.width = foe.lag.style.width = f * 100 + '%'; const t = T`${Math.max(0, Math.ceil(left))} sn`; if (time.textContent !== t) time.textContent = t; },
       paused(on) { veil.hidden = !on; if (on) veil.querySelector('button').focus({ preventScroll: true }); pause.textContent = on ? T`Devam` : T`Durdur`; },

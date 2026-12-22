@@ -5,6 +5,7 @@
 
   G.odds = {
     tag: (st) => { const o = find(st); return h('span.tag.odds.' + o.id, null, o.name); },
+    weak: (st) => ['hard', 'deadly'].includes(find(st).id), // önerilen güce yetişmiyor
     need: (st) => T`Önerilen güç ${num(st.power)}`,
     // Çubuktaki çentik önerilen gücü gösterir
     meter(st) {

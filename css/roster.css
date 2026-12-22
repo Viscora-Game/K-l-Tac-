@@ -21,7 +21,7 @@
 .gear[aria-pressed=true] { border-image-source: var(--f-chosen); } .owner { position: absolute; left: -7px; top: -7px; background: var(--deep); }
 .power { display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 1.25rem; color: var(--gold); }
 
-.right { display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 0; } .tabbar { display: flex; } .tabbar button { flex: 1; } .body { padding: 6px 8px; min-height: 0; overflow: auto; }
+.right { display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 0; } .tabbar { display: flex; } .tabbar button { flex: 1; } .body { padding: 6px 8px; min-height: 0; overflow: hidden auto; }
 .bag { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(72px, 1fr) auto; gap: 6px; } .bag-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: .86rem; line-height: 1.2; } .bag-top button { white-space: nowrap; }
 .grid { display: flex; flex-wrap: wrap; gap: 6px; align-content: flex-start; overflow: auto; padding: 4px 2px; background: var(--deep); }
 .detail { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 10px; } .up { color: #8ee89a; } .down { color: var(--foe); } .warn { color: var(--gold); } .none { color: var(--dim); }

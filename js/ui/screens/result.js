@@ -10,6 +10,12 @@
     return [!res.first && b(T`Tekrar oyna`, prep), index + 1 < D.stages.length && b(T`Sonraki bölüm`, () => G.app.enterStage(index + 1)), b(T`Haritaya dön`, toMap, '.primary')].filter(Boolean);
   }
 
+  // Yenilgide: güçlenmenin en kısa yolu ve bir önceki bölüm
+  function loss(index) {
+    const a = G.advice.next();
+    return h('li.note', null, h('p', null, T`Ekibin tecrübe kazandı ama henüz yetmedi.`, ' ', a && a.text), h('div.row', null, a && h('button', { 'data-k': 'advice', onclick: () => a.go(index) }, a.label), index > 0 && h('button', { 'data-k': 'prev', onclick: () => go('prep', index - 1) }, T`Bölüm ${index} tekrar`)));
+  }
+
   screens.result = ({ index, res, units, timeout }) => {
     const st = D.stages[index], back = h('canvas.scenery', { 'aria-hidden': 'true' }), front = h('canvas.sparks', { 'aria-hidden': 'true' }), still = calm();
     const best = Math.max(1, ...units.map((u) => Math.max(u.dealt, u.healed))); let g = null, p = 2, W = 0, t = still ? 99 : -0.45, stop = null;
@@ -21,7 +27,7 @@
     const el = h('section.result' + (res.win ? '' : '.lose'), { onclick: () => { t = 99; } }, back,
       h('header', null, h('h1', null, res.win ? T`Zafer` : timeout ? T`Süre doldu` : T`Yenilgi`), h('p', null, T`Bölüm ${index + 1}, ${st.name}${res.bench && res.bench.length ? T`. Yedekler +${G.lang.num(res.benchXp)} TP aldı` : ''}`)),
       h('ul.xp-cards', { 'aria-label': T`Karakterlerin kazandığı tecrübe` }, cards.map((c) => c.el)),
-      h('ul.loot', { 'aria-label': T`Ödüller` }, tiles.length ? tiles.map((x) => x.el) : h('li.note', null, h('p', null, T`Ekibin tecrübe kazandı ama henüz yetmedi. Sandık toplayarak ya da eski bölümleri tekrar oynayarak güçlen.`), h('div.row', null, S.get().cleared > 0 && h('button', { 'data-k': 'waves', onclick: () => go('endless', { chest: true }) }, T`Dalgalar ve sandık`), index > 0 && h('button', { 'data-k': 'prev', onclick: () => go('prep', index - 1) }, T`Bölüm ${index} tekrar`)))),
+      h('ul.loot', { 'aria-label': T`Ödüller` }, tiles.length ? tiles.map((x) => x.el) : loss(index)),
       h('footer', null, buttons(index, res)), front);
 
     function show(dt) {

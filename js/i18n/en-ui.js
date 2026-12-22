@@ -11,7 +11,7 @@ globalThis.G.lang.add({
 
   // Savaş
   'Kaç!': 'Dodge!', 'İşaretli alandan çık': 'Leave the marked area', 'Vuran bir büyük yetenek hazırlığı bozar': 'A damaging ultimate breaks the charge', 'KIRILDI!': 'BROKEN!',
-  '{0} toplam canı': '{0}: total health', 'Ekibin': 'Your team', 'Düşmanlar': 'Enemies', 'Durdur': 'Pause', 'Devam': 'Resume', 'Savaş hızı {0} kat': 'Battle speed {0}×', 'Savaş hızı': 'Battle speed', 'Duraklatıldı': 'Paused', 'Devam et': 'Continue', 'Savaştan çekil': 'Leave battle', 'Sonuç': 'Result',
+  '{0} toplam canı': '{0}: total health', 'Ekibin': 'Your team', 'Düşmanlar': 'Enemies', 'Durdur': 'Pause', 'Devam': 'Resume', 'Savaş hızı {0} kat': 'Battle speed {0}×', 'Savaş hızı': 'Battle speed', 'Duraklatıldı': 'Paused', 'Devam et': 'Continue', 'Savaştan çekil': 'Leave battle',
   'Oto': 'Auto', 'Büyük yetenekler': 'Ultimates', 'Büyük yetenekleri otomatik kullan': 'Use ultimates automatically', 'Otomatik kullanım {0}. bölümü geçince açılır': 'Auto unlocks after clearing stage {0}', 'Düştü': 'Down', 'Şimdi kır!': 'Break it!', 'Dokun!': 'Tap!', ', hazır': ', ready',
   'Zafer': 'Victory', 'Süre doldu': 'Time’s up', 'Yenilgi': 'Defeat',
 
@@ -39,7 +39,7 @@ globalThis.G.lang.add({
   'Toplam {0}': 'Total {0}', '{0} parçası +{1}': '{0} {1|shard|shards} +{1}', 'Yıldızı dolu': 'Stars maxed', 'Yıldız yükseltilebilir': 'Star ready to raise', 'Yıldız için {0}/{1}': 'Next star {0}/{1}', 'Yeni bölge açıldı': 'New region unlocked', '{0} ekibe katılıyor': '{0} joins the team', 'Oto açıldı': 'Auto unlocked', 'Büyük yetenekleri otomatiğe alabilirsin': 'Ultimates can now run on their own', 'Ödüller': 'Rewards',
   'Şifa': 'Healing', 'Hasar': 'Damage', '+0 TP': '+0 XP', '+{0} TP': '+{0} XP', '{0} tecrübe kazandı, seviye {1}': 'Gained {0} experience, level {1}', '{0} seviye atladı': '{0} levels gained', 'Seviye atladı': 'Level up', 'Yeni yetenek: {0}': 'New skill: {0}', 'Seviye farkı: TP %{0}': 'Level gap: {0}% XP',
   'Hikâyeye geç': 'Continue story', 'Ekibi geliştir': 'Upgrade team', 'Haritaya dön': 'Back to map', 'Dizilimi değiştir': 'Change lineup', 'Tekrar oyna': 'Play again', 'Sonraki bölüm': 'Next stage', 'Bölüm {0}, {1}{2}': 'Stage {0}, {1}{2}', '. Yedekler +{0} TP aldı': '. Reserves gained +{0} XP', 'Karakterlerin kazandığı tecrübe': 'Experience earned',
-  'Ekibin tecrübe kazandı ama henüz yetmedi. Sandık toplayarak ya da eski bölümleri tekrar oynayarak güçlen.': 'Your team gained experience, but it is not enough yet. Grow stronger by collecting chests or replaying earlier stages.', 'Dalgalar ve sandık': 'Waves and chest', 'Bölüm {0} tekrar': 'Replay stage {0}', '. Dalga sandığı: {0}': '. Wave chest: {0}',
+  'Ekibin tecrübe kazandı ama henüz yetmedi.': 'Your team gained experience, but it is not enough yet.', 'Dalgalar ve sandık': 'Waves and chest', 'Bölüm {0} tekrar': 'Replay stage {0}', '. Dalga sandığı: {0}': '. Wave chest: {0}',
 
   // Harita ve dizilim
   'Zorlu': 'Elite', 'Boss': 'Boss', 'Bölüm {0}': 'Stage {0}', 'İlk geçiş ödülü': 'First clear reward', 'Ödül': 'Reward', 'Kilitli': 'Locked', 'Savaşa hazırlan': 'Prepare', 'Bölüm {0}, {1}: {2}': 'Stage {0}, {1}: {2}', 'geçildi': 'cleared', 'sıradaki': 'next', 'kilitli': 'locked', 'Önerilen güç {0}': 'Suggested power {0}', 'Gücün': 'Your power',
@@ -67,4 +67,10 @@ globalThis.G.lang.add({
   'Kaydın internette saklanır, girdiğin her cihazda kaldığın yerden sürer.': 'Your save is kept online, so you can continue on any device you sign in on.', 'Giriş yapılamadı. İnternetini kontrol edip yeniden dene.': 'Could not sign in. Check your connection and try again.',
   'Hesabı sil': 'Delete account', 'Hesabın ve oradaki kayıt silinir. Bu cihazdaki ilerlemen kalır.': 'Your account and its save are deleted. Progress on this device stays.', 'Emin misin?': 'Are you sure?', 'Hesap silinemedi. İnternetini kontrol edip yeniden dene.': 'Could not delete the account. Check your connection and try again.',
   'Oyun istatistikleri': 'Game statistics', 'Nerede takıldığını görüp oyunu düzeltmemize yarar. Adın ve hesabın eklenmez.': 'Shows us where players get stuck so we can improve the game. Your name and account are not included.',
+  // Öneri ve açıklamalar
+  'Çantanda takılandan iyi eşyalar var.': 'You have better items in your bag.', 'Birleşmeye hazır eşyaların var.': 'You have items ready to merge.', 'Eşyaları birleştir': 'Merge items', '{0} yıldız yükseltmeye hazır.': '{0} is ready for a new star.',
+  'Altının {0} için seviye almaya yetiyor.': 'You have enough gold to level up {0}.', 'Seviye al': 'Level up', 'Günlük sandığın hazır, ücretsiz.': 'Your free daily chest is ready.', 'Mağazaya git': 'Go to shop', 'Sonsuz nöbet altın, tecrübe ve eşya biriktirir.': 'The endless watch earns gold, experience and items.',
+  'Ekip kuşandı: güç {0} → {1}': 'Team equipped: power {0} → {1}', 'Atla': 'Skip', 'Savaşı hemen sonuçlandırır': 'Finishes the battle right away',
+  'Boss’lar bölge sonlarında bekler. Geçtiğin bölümleri tekrar oynayabilirsin.': 'Bosses wait at the end of each region. You can replay cleared stages.', 'Sahadaki karakterlerin toplamı. Seviye, yıldız ve eşya artırır.': 'The total of your fielded characters. Levels, stars and items raise it.',
+  'Seviye, yıldız ve Demir Sandık için harcanır. Savaşlardan ve nöbetten gelir.': 'Spent on levels, stars and the Iron Chest. Earned from battles and the watch.', 'Mağazadaki değerli sandıklar içindir. Boss’ları ilk yenişinde ve nöbet rekorlarında kazanırsın.': 'Used for valuable chests in the shop. Earned by beating bosses for the first time and setting watch records.',
 });

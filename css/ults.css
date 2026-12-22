@@ -20,4 +20,4 @@
 /* Boss alanından kaçma düğmesi, kilitli otomatik */
 .flee { position: absolute; right: 10px; bottom: 10px; z-index: 3; min-width: 130px; min-height: 60px; line-height: 1.15; border-image-source: var(--f-danger); animation: urge .35s steps(4) infinite alternate; } .flee b, .flee small { display: block; } .flee b { font-size: 1.3rem; color: #fff0b8; } @keyframes urge { to { filter: brightness(1.35); } }
 .auto.locked { filter: grayscale(.8) brightness(.75); }
-@media (max-width: 760px) { .ult { gap: 3px; padding-inline: 3px; } .ult small { white-space: normal; overflow: visible; font-size: .64rem; line-height: 1.05; } }
+@media (max-width: 900px) { .ult { gap: 3px; padding-inline: 3px; } .ult small { white-space: normal; overflow: visible; font-size: .64rem; line-height: 1.05; } }

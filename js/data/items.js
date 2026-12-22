@@ -28,5 +28,6 @@
     armorH: { name: 'Plaka Zırh',      slot: 'armor',  weight: 'heavy',  stats: { hp: 38, def: 9 } },
     ring:   { name: 'Kan Taşı Yüzük',  slot: 'accessory', stats: { atk: 3, crit: 0.03 } },
     amulet: { name: 'Muska',           slot: 'accessory', stats: { hp: 30 } },
+    brooch: { name: 'Siper Nişanı',    slot: 'accessory', stats: { hp: 6, def: 4 } },
   };
 })();

@@ -48,7 +48,7 @@ globalThis.G.lang.add({
   'Silah': 'Weapon', 'Miğfer': 'Helmet', 'Zırh': 'Armor', 'Aksesuar': 'Accessory', 'Hafif': 'Light', 'Orta': 'Medium', 'Ağır': 'Heavy',
   'Kılıç': 'Sword', 'Balta': 'Axe', 'Gürz': 'Mace', 'Yay': 'Bow', 'Asa': 'Staff', 'Hançer': 'Dagger',
   'Sıradan': 'Common', 'Seçkin': 'Fine', 'Destansı': 'Epic', 'Efsanevi': 'Legendary',
-  'Nöbetçi Kılıcı': 'Sentry Sword', 'Çentikli Balta': 'Notched Axe', 'Demir Gürz': 'Iron Mace', 'Avcı Yayı': 'Hunter’s Bow', 'Köz Asası': 'Ember Staff', 'Gece Hançeri': 'Night Dagger', 'Keten Başlık': 'Linen Hood', 'Deri Miğfer': 'Leather Helm', 'Çelik Miğfer': 'Steel Helm', 'Büyülü Cübbe': 'Enchanted Robe', 'Deri Zırh': 'Leather Armor', 'Plaka Zırh': 'Plate Armor', 'Kan Taşı Yüzük': 'Bloodstone Ring', 'Muska': 'Amulet',
+  'Nöbetçi Kılıcı': 'Sentry Sword', 'Çentikli Balta': 'Notched Axe', 'Demir Gürz': 'Iron Mace', 'Avcı Yayı': 'Hunter’s Bow', 'Köz Asası': 'Ember Staff', 'Gece Hançeri': 'Night Dagger', 'Keten Başlık': 'Linen Hood', 'Deri Miğfer': 'Leather Helm', 'Çelik Miğfer': 'Steel Helm', 'Büyülü Cübbe': 'Enchanted Robe', 'Deri Zırh': 'Leather Armor', 'Plaka Zırh': 'Plate Armor', 'Kan Taşı Yüzük': 'Bloodstone Ring', 'Muska': 'Amulet', 'Siper Nişanı': 'Guard Brooch',
   'Günlük Sandık': 'Daily Gift', 'Her gün bir tane bedava. Gece yarısı yenilenir.': 'One free every day. Resets at midnight.',
   'Demir Sandık': 'Iron Chest', 'Birleştirmek için eşya biriktirir.': 'Stock up on items to merge.',
   'Kral Sandığı': 'Royal Chest', 'En az bir Destansı eşya çıkar.': 'Holds at least one Epic item.',

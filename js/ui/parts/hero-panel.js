@@ -6,10 +6,12 @@
   function statList(c) { const st = S.charStats(c), bare = S.charStats({ ...c, equip: {} }), all = S.get().order.map((id) => S.charStats(S.get().chars[id])); return h('ul.stats-list.two', null, Object.keys(LABEL).map((k) => G.statBar(k, { value: st[k], base: bare[k], max: Math.max(...all.map((o) => o[k])) * 1.05 }))); }
   const stars = (c) => h('span.stars', { role: 'img', 'aria-label': T`${c.stars} yıldız` }, h('b', null, '★'.repeat(c.stars)), '★'.repeat(D.progress.maxStars - c.stars));
 
+  // Boş yuvada, karakterin oraya takabileceği en ağır türün soluk çizimi durur
+  const wanted = (c, key) => Object.keys(D.items).filter((base) => D.items[base].slot === key && S.canEquip(c, { base }).ok).sort((a, b) => ((D.weights[D.items[b].weight] || {}).rank || 0) - ((D.weights[D.items[a].weight] || {}).rank || 0))[0];
   function slotButton(c, key, on, better, pick) {
     const it = c.equip[key] && S.getItem(c.equip[key]);
     return h('button.gear', { 'aria-pressed': String(on), 'aria-label': `${D.slots[key]}: ${it ? D.items[it.base].name : T`boş`}${better ? T`, daha iyisi çantada` : ''}`, title: D.slots[key], onclick: () => pick(key), style: it ? `--rarity: ${D.rarities[it.rarity].color}` : null },
-      it ? [G.sprites.portraitItem(it, 40), h('small', null, T`Sv ${it.lvl || 1}`)] : h('small.none', null, D.slots[key]), better && h('i.better', { 'aria-hidden': 'true' }, '▲'));
+      it ? [G.sprites.portraitItem(it, 40), h('small', null, T`Sv ${it.lvl || 1}`)] : [h('span.want', null, G.sprites.portraitItem({ base: wanted(c, key) }, 32)), h('small.none', null, D.slots[key])], better && h('i.better', { 'aria-hidden': 'true' }, '▲'));
   }
   // Biyom sahnesinde karakter: dokununca saldırı pozunu gösterir, kaydırınca komşu karaktere geçilir
   G.heroPanel = function (c, slot, { onSlot, onStep, field }) {
