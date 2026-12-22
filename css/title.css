@@ -19,7 +19,7 @@
 .settings { height: 100%; max-width: 900px; margin: auto; padding: 18px; display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 14px; align-items: start; }
 .tabs { display: grid; gap: 8px; } .settings .panel { min-height: 260px; }
 .options li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 2px solid #3c3352; } .options li:first-child { margin-top: 10px; } .options span b, .options span small { display: block; } .options small { color: var(--dim); }
-.segment { display: flex; } .segment button { min-width: 52px; } .ok { color: var(--ally); }
+.segment { display: flex; } .segment button { min-width: 52px; }
 .toggle { flex: none; width: 76px; min-height: 44px; padding: 0; border-image-source: var(--f-slot); } .toggle i { display: block; width: 26px; height: 26px; background: #8b80a4; box-shadow: inset 0 3px 0 #bdb3cc, inset 0 -3px 0 #5a5074; transition: transform .12s steps(3); }
 .toggle[aria-checked=true] { border-image-source: var(--f-chosen); } .toggle[aria-checked=true] i { transform: translateX(34px); background: var(--gold); box-shadow: inset 0 3px 0 #fff6d0, inset 0 -3px 0 #c9853a; }
 /* Kısa ekran: seçimler tek satıra, düğmeler görünür alana sığar */

@@ -2,7 +2,7 @@
 (function () {
   const G = globalThis.G = globalThis.G || {};
   function ambient(g, W, H, p, theme, time) {
-    if (G.state && !G.state.opt('particles')) return; // Ayarlar > Görüntü > Parçacıklar
+    if (G.state && !G.state.opt('particles')) return; // Ayarlar > Ekran efektleri
     const { kind, color, n } = G.env.THEMES[theme].fx, h = G.env.hash, count = Math.round(n * Math.min(1.6, W / 800 + 0.4));
     for (let i = 0; i < count; i++) {
       const s = 0.5 + h(i, 4), a = h(i, 1) * W, b = h(i, 2) * H, c = color[i % color.length], m = (v, k) => ((v % k) + k) % k; let x, y, z = 1, al = 0.9;
