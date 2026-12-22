@@ -1,4 +1,4 @@
-// Ayarlar: soldaki sekmeler, sağda aç-kapa düğmeli satırlar.
+// Ayarlar: solda sekmeler ve ana menüye dönen ok, sağda ayar satırları.
 (function () {
   const G = globalThis.G, S = G.state, { h, fill } = G.ui, { screens, go } = G.app;
   const TABS = { game: T`Oyun`, save: T`Kayıt`, more: T`Diğer` };
