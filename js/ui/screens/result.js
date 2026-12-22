@@ -42,7 +42,7 @@
     }
     function fit() {
       W = el.clientWidth; const hh = el.clientHeight; if (!W) return; p = Math.max(1, Math.round(hh / 170)); const w = Math.ceil(W / p), H = Math.ceil(hh / p);
-      const b = G.field.canvas(W, hh, back); b.drawImage(G.sprites.bake(w, H, (r) => G.env.backdrop(r, w, H, st.theme)), 0, 0, w * p, H * p); b.fillStyle = 'rgba(15,11,23,.7)'; b.fillRect(0, 0, W, hh); g = G.field.canvas(W, hh, front);
+      const b = G.field.canvas(W, hh, back); b.drawImage(G.sprites.bake(w, H, (r) => G.env.backdrop(r, w, H, st.theme)), 0, 0, w * p, H * p); b.fillStyle = 'rgba(15,11,23,.7)'; b.fillRect(0, 0, W, hh); g = G.field.canvas(W, hh, front, 0, true); // saydam: kartların üstünde durur
     }
     return { bare: true, music: [st.theme], el, resize: fit, mount() { fit(); show(0); stop = loop((dt) => { t += dt; show(dt); if (t > FILL + tiles.length * GAP + COUNT + 1 && !fx.busy()) stop(); }); }, destroy() { if (stop) stop(); } };
   };

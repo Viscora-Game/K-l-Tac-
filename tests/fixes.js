@@ -36,4 +36,7 @@ module.exports = (G, assert) => {
   // Bozuk kayıt oyunu durdurmaz
   s.chars.hero.equip.weapon = 99999; s.team.yok = { depth: 0, lane: 0 }; s.items.push({ uid: 5e5, base: 'yok', rarity: 'common' }); delete s.gems; S.save(); S.init();
   assert(!S.get().chars.hero.equip.weapon && !S.get().team.yok && !S.getItem(5e5)); assert(S.power(S.get().chars.hero) > 0 && S.get().gems >= 0);
+
+  // Kartların üstünde duran kıvılcım tuvali saydam açılır; opak açılırsa bölüm sonu simsiyah kalır
+  assert(/G\.field\.canvas\(W, hh, front, 0, true\)/.test(require('fs').readFileSync(require('path').join(__dirname, '../js/ui/screens/result.js'), 'utf8')), 'kıvılcım tuvali saydam olmalı');
 };
