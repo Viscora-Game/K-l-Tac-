@@ -13,7 +13,7 @@
     main().replaceChildren(current.el);
     waiting = !main().clientWidth; if (!waiting && current.mount) current.mount(); // ölçüsü olmayan ekran çizilemez: telefon yan çevrilince başlar
     if (G.app.onScreen) G.app.onScreen(name, current); // müzik: audio/wire.js
-    G.cloudBox.choice(); G.hud.hide();
+    G.cloudBox.choice(); G.hud.hide(); if (name === 'title' || TABS.includes(name)) G.ads.poll();
   }
   function go(n, a) {
     const from = TABS.indexOf(name), to = TABS.indexOf(n), d = from >= 0 && to >= 0 ? to - from : 0;

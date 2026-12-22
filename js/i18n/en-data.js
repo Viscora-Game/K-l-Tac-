@@ -50,6 +50,7 @@ globalThis.G.lang.add({
   'Sıradan': 'Common', 'Seçkin': 'Fine', 'Destansı': 'Epic', 'Efsanevi': 'Legendary',
   'Nöbetçi Kılıcı': 'Sentry Sword', 'Çentikli Balta': 'Notched Axe', 'Demir Gürz': 'Iron Mace', 'Avcı Yayı': 'Hunter’s Bow', 'Köz Asası': 'Ember Staff', 'Gece Hançeri': 'Night Dagger', 'Keten Başlık': 'Linen Hood', 'Deri Miğfer': 'Leather Helm', 'Çelik Miğfer': 'Steel Helm', 'Büyülü Cübbe': 'Enchanted Robe', 'Deri Zırh': 'Leather Armor', 'Plaka Zırh': 'Plate Armor', 'Kan Taşı Yüzük': 'Bloodstone Ring', 'Muska': 'Amulet', 'Siper Nişanı': 'Guard Brooch',
   'Günlük Sandık': 'Daily Gift', 'Her gün bir tane bedava. Gece yarısı yenilenir.': 'One free every day. Resets at midnight.',
+  'Gezgin Sandığı': 'Traveler’s Chest', 'Kısa bir reklam karşılığında, günde üç kez.': 'Watch a short ad, three times a day.',
   'Demir Sandık': 'Iron Chest', 'Birleştirmek için eşya biriktirir.': 'Stock up on items to merge.',
   'Kral Sandığı': 'Royal Chest', 'En az bir Destansı eşya çıkar.': 'Holds at least one Epic item.',
   'Yoldaş Sandığı': 'Companion Chest', 'Yıldız yükseltmek için karakter parçası.': 'Hero shards for raising stars.',

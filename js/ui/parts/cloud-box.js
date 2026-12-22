@@ -25,10 +25,11 @@
     const run = (job, fail) => async () => { if (working) return; working = true; note = ''; paint(); const r = await job(); working = armed = false; if (r && !r.ok && r.data !== 'iptal') note = fail; paint(); };
     const button = (k, text, on, cls) => h('button' + (cls || ''), { 'data-k': k, disabled: working, onclick: on }, text);
     const stats = line(T`Oyun istatistikleri`, T`Nerede takıldığını görüp oyunu düzeltmemize yarar. Adın ve hesabın eklenmez.`, toggle(T`Oyun istatistikleri`, app.olcum(), (v) => app.olcumYap(v)));
-    if (!me) return [line(T`Hesap`, note || T`Kaydın internette saklanır, girdiğin her cihazda kaldığın yerden sürer.`, button('login', T`Google ile gir`, run(C.signIn, T`Giriş yapılamadı. İnternetini kontrol edip yeniden dene.`), '.primary')), stats];
+    const ads = G.ads.consent() && line(T`Reklam izinleri`, T`Reklamlar için verdiğin izni değiştirebilirsin.`, button('ads', T`Değiştir`, () => G.ads.askConsent()));
+    if (!me) return [line(T`Hesap`, note || T`Kaydın internette saklanır, girdiğin her cihazda kaldığın yerden sürer.`, button('login', T`Google ile gir`, run(C.signIn, T`Giriş yapılamadı. İnternetini kontrol edip yeniden dene.`), '.primary')), stats, ads];
     const clash = C.clash();
     return [line(T`Hesap`, me.mail + '. ' + (NOTE[C.state()] || ''), h('div.row', null, clash && button('pick', T`Seç`, () => { later = false; choice(); }, '.primary'), button('logout', T`Çıkış yap`, run(C.signOut)))),
-      line(T`Hesabı sil`, note || T`Hesabın ve oradaki kayıt silinir. Bu cihazdaki ilerlemen kalır.`, button('drop', armed ? T`Emin misin?` : T`Hesabı sil`, armed ? run(C.remove, T`Hesap silinemedi. İnternetini kontrol edip yeniden dene.`) : () => { armed = true; paint(); }, '.danger')), stats];
+      line(T`Hesabı sil`, note || T`Hesabın ve oradaki kayıt silinir. Bu cihazdaki ilerlemen kalır.`, button('drop', armed ? T`Emin misin?` : T`Hesabı sil`, armed ? run(C.remove, T`Hesap silinemedi. İnternetini kontrol edip yeniden dene.`) : () => { armed = true; paint(); }, '.danger')), stats, ads];
   }
   G.cloudBox = { rows, choice, repaint: null, calm: () => { armed = false; note = ''; } };
 })();

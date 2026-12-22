@@ -13,10 +13,11 @@
   }
 
   // Sandığı boşaltır; dönen değer bölüm sonu ödül kutularıyla aynı biçimdedir
-  function collect(now = Date.now(), rng = Math.random) {
+  // times: altının katı (ödüllü reklam)
+  function collect(now = Date.now(), rng = Math.random, times = 1) {
     const p = peek(now); if (!p.ready) return null;
-    const s = S.get(), lv = D.stages[s.cleared - 1].level, keys = Object.keys(D.items), res = { gold: p.gold, xp: p.xp, items: [], shards: [], chars: [] };
-    s.campAt = now; s.gold += p.gold;
+    const s = S.get(), lv = D.stages[s.cleared - 1].level, keys = Object.keys(D.items), res = { gold: p.gold * times, xp: p.xp, items: [], shards: [], chars: [] };
+    s.campAt = now; s.gold += res.gold;
     for (let i = 0; i < p.items; i++) res.items.push(S.addItem(keys[Math.floor(rng() * keys.length)], rng() < D.idle.fineChance ? 'fine' : 'common', lv));
     if (p.shards) S.giveShards(p.shards, rng, res);
     for (const id of s.order) { const c = s.chars[id], from = c.level; S.addXp(c, S.xpFor(c, s.team[id] ? p.xp : p.xp * D.progress.benchXp, lv)); res.chars.push({ id, from, to: c.level }); }

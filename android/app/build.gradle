@@ -14,6 +14,10 @@ if (fire.exists()) {
   fireValues = [google_app_id: c.client_info.mobilesdk_app_id, gcm_defaultSenderId: j.project_info.project_number, google_api_key: c.api_key[0].current_key, project_id: j.project_info.project_id, default_web_client_id: c.oauth_client.find { it.client_type == 3 }.client_id]
 }
 
+// AdMob kimlikleri. Deneme paketi (gradlew assembleDebug) Google'ın örnek reklamlarını gösterir: kendi gerçek reklamına dokunmak hesabı kapattırır
+def ads = [app: 'ca-app-pub-5810332619798187~6484358030', gecis: 'ca-app-pub-5810332619798187/1232031352', odul: 'ca-app-pub-5810332619798187/3666623002']
+def adsTest = [gecis: 'ca-app-pub-3940256099942544/1033173712', odul: 'ca-app-pub-3940256099942544/5224354917']
+
 android {
   namespace 'com.crownofash.game'
   compileSdk 36
@@ -23,14 +27,21 @@ android {
     applicationId 'com.crownofash.game' // ilk yüklemeden sonra değiştirilemez
     minSdk 26
     targetSdk 36
-    versionCode 5       // mağazaya her yeni paket yüklemede artar
+    versionCode 6       // mağazaya her yeni paket yüklemede artar
     versionName '1.0'
-    manifestPlaceholders = [host: site.host, path: site.path]
+    manifestPlaceholders = [host: site.host, path: site.path, reklam: ads.app]
     resValue 'string', 'site', "https://${site.host}${site.path}"
     fireValues.each { k, v -> resValue 'string', k, v }
   }
   signingConfigs { if (keyFile.exists()) release { storeFile rootProject.file(keys.storeFile); storePassword keys.storePassword; keyAlias keys.keyAlias; keyPassword keys.keyPassword } }
-  buildTypes { release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'; if (keyFile.exists()) signingConfig signingConfigs.release } }
+  buildTypes {
+    debug { // ayrı uygulama olarak kurulur, asıl oyuna ve kaydına dokunmaz. -Padres: denenecek adres, -Pcihaz: izin penceresi için deneme cihazı numarası (logcat'te yazar)
+      applicationIdSuffix '.deneme'
+      resValue 'string', 'reklam_gecis', adsTest.gecis; resValue 'string', 'reklam_odul', adsTest.odul; resValue 'bool', 'reklam_deneme', 'true'; resValue 'string', 'reklam_deneme_cihaz', findProperty('cihaz') ?: ''
+      if (findProperty('adres')) resValue 'string', 'site', findProperty('adres')
+    }
+    release { resValue 'string', 'reklam_gecis', ads.gecis; resValue 'string', 'reklam_odul', ads.odul; resValue 'bool', 'reklam_deneme', 'false'; resValue 'string', 'reklam_deneme_cihaz', '';  minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'; if (keyFile.exists()) signingConfig signingConfigs.release }
+  }
   compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }
 
@@ -41,4 +52,6 @@ dependencies {
   implementation 'androidx.credentials:credentials:1.6.0'
   implementation 'androidx.credentials:credentials-play-services-auth:1.6.0'
   implementation 'com.google.android.libraries.identity.googleid:googleid:1.2.1'
+  implementation 'com.google.android.gms:play-services-ads:25.6.0'
+  implementation 'com.google.android.ump:user-messaging-platform:4.0.0'
 }

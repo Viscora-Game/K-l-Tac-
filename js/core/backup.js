@@ -25,6 +25,7 @@
     if (Array.isArray(v.seen)) out.seen = v.seen.filter((k) => typeof k === 'string').slice(0, 500);
     if (Number.isFinite(v.campAt)) out.campAt = v.campAt; if (v.guideAgain) out.guideAgain = true;
     const w = obj(v.wave); out.wave = { best: int(w.best, 1e5), day: num(w.day, BIG * 10), count: int(w.count, 1e5) }; out.shopAt = {}; for (const f of D.shop) if (Number.isFinite(obj(v.shopAt)[f.id])) out.shopAt[f.id] = v.shopAt[f.id];
+    out.adGames = int(v.adGames, 1e5); out.adBox = {}; for (const f of D.shop) { const a = obj(obj(v.adBox)[f.id]); if (f.cost.ad && a.n) out.adBox[f.id] = { day: num(a.day, BIG * 1e6), n: int(a.n, f.cost.ad) }; }
     return out;
   }
   function download() {

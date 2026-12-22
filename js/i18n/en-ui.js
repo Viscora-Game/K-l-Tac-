@@ -59,7 +59,7 @@ globalThis.G.lang.add({
 
   // Mağaza
   'Elmas nadirdir: boss’lar ilk yenilişte {0}, zorlu bölümler {1} verir. Sonsuz nöbette yeni rekorlar da elmas getirir.': 'Gems are rare: a boss gives {0} on its first defeat, elite stages give {1}. New records in the endless watch earn gems too.',
-  '{0} karakter parçası': '{0} hero shards', 'İlk eşya en az {0}': 'First item is at least {0}', 'Çıkma oranı': 'Drop rate', 'Her eşyanın çıkma oranı': 'Drop rate per item', 'Diğer {0} eşyanın çıkma oranı': 'Drop rate of the other {0}', 'Ücretsiz aç': 'Open for free', 'Yeni hediyeye kalan': 'Next gift in', '{0} açıldı': '{0} opened', '{0} açılıyor': 'Opening: {0}',
+  '{0} karakter parçası': '{0} hero shards', 'İlk eşya en az {0}': 'First item is at least {0}', 'Çıkma oranı': 'Drop rate', 'Her eşyanın çıkma oranı': 'Drop rate per item', 'Diğer {0} eşyanın çıkma oranı': 'Drop rate of the other {0}', 'Ücretsiz aç': 'Open for free', 'Yeni hediyeye kalan': 'Next gift in', 'Yeni haklara kalan': 'More ads in', 'Reklam izle': 'Watch ad', 'Reklam yükleniyor': 'Loading ad', 'Reklam izle, altın x{0}': 'Watch ad, gold x{0}', 'Reklam izinleri': 'Ad consent', 'Reklamlar için verdiğin izni değiştirebilirsin.': 'You can change the consent you gave for ads.', 'Değiştir': 'Change', '{0} açıldı': '{0} opened', '{0} açılıyor': 'Opening: {0}',
 
   // Hesap ve bulut kaydı
   'Hesap': 'Account', 'Hesabın': 'Your account', 'Bu cihaz': 'This device', 'Bölüm {0}, seviye {1}': 'Stage {0}, level {1}', 'Hangi kayıtla devam edilsin?': 'Which save do you want to keep?', 'Bu cihazda ve hesabında farklı ilerleme var. Seçmediğin silinir.': 'This device and your account have different progress. The one you don’t choose is deleted.', 'Sonra karar ver': 'Decide later',

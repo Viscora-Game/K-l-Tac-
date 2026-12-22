@@ -3,8 +3,9 @@
   const G = globalThis.G, D = G.data, S = G.state, { h, calm, loop } = G.ui, { screens, go } = G.app;
   const FILL = 2, GAP = 0.32, COUNT = 0.7; // saniye: çubukların dolması, kutular arası, kutu içi sayma
 
+  let leaving = false; // geçiş reklamı açıkken ikinci dokunuş sayılmaz
   function buttons(index, res) {
-    const toMap = () => go('map', res.first ? { won: index } : { focus: index }), b = (label, fn, cls = '') => h('button' + cls, { onclick: (e) => { e.stopPropagation(); fn(); } }, label), prep = () => go('prep', index);
+    const toMap = () => go('map', res.first ? { won: index } : { focus: index }), b = (label, fn, cls = '') => h('button' + cls, { onclick: async (e) => { e.stopPropagation(); if (leaving) return; if (!res.outro) { leaving = true; await G.ads.between(); leaving = false; } fn(); } }, label), prep = () => go('prep', index);
     if (res.outro) return [b(T`Hikâyeye geç`, () => go('scene', { id: res.outro, next: toMap }), '.primary')];
     if (!res.win) return [b(T`Ekibi geliştir`, () => go('roster', { back: index, tab: 'growth' })), b(T`Haritaya dön`, toMap), b(T`Dizilimi değiştir`, prep, '.primary')];
     return [!res.first && b(T`Tekrar oyna`, prep), index + 1 < D.stages.length && b(T`Sonraki bölüm`, () => G.app.enterStage(index + 1)), b(T`Haritaya dön`, toMap, '.primary')].filter(Boolean);
@@ -17,7 +18,7 @@
   }
 
   screens.result = ({ index, res, units, timeout }) => {
-    const st = D.stages[index], back = h('canvas.scenery', { 'aria-hidden': 'true' }), front = h('canvas.sparks', { 'aria-hidden': 'true' }), still = calm();
+    G.ads.played(res.first); const st = D.stages[index], back = h('canvas.scenery', { 'aria-hidden': 'true' }), front = h('canvas.sparks', { 'aria-hidden': 'true' }), still = calm();
     const best = Math.max(1, ...units.map((u) => Math.max(u.dealt, u.healed))); let g = null, p = 2, W = 0, t = still ? 99 : -0.45, stop = null;
     const fx = G.fx.create(() => p);
     const spark = (node, colors, n) => { if (still || !g) return; const a = node.getBoundingClientRect(), b = front.getBoundingClientRect(), k = b.width / W || 1; fx.burst((a.x - b.x + a.width / 2) / k, (a.y - b.y + a.height / 2) / k, { n, colors, speed: 110, life: 0.9, up: true, spread: 26 }); };

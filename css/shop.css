@@ -12,6 +12,7 @@
 
 .buy, .wait { grid-area: buy; min-height: 48px; font-variant-numeric: tabular-nums; } .buy { display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 1.1rem; font-weight: 700; }
 .wait { display: grid; grid-template-columns: 1fr auto; align-content: center; align-items: baseline; gap: 3px 8px; padding: 0 6px; background: var(--deep); } .wait small { color: var(--dim); } .wait b { font-size: 1.1rem; color: var(--gold); } .wait .bar { grid-column: 1 / -1; height: 6px; } .wait .bar > i { background: #4fc7a9; }
+.buy small { font-weight: 400; font-size: .8rem; }
 .shop .veil { position: fixed; z-index: 10; }
 @media (max-width: 900px) {
   .shop { padding: 6px 8px; gap: 6px; } .shop header { grid-template-columns: auto 1fr; align-items: baseline; gap: 12px; } .shop header p { font-size: .78rem; line-height: 1.25; }

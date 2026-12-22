@@ -1,21 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
   <uses-permission android:name="android.permission.INTERNET" />
-  <!-- Oyunda reklam yok: Analytics'in getirdiği reklam izinleri çıkarılır -->
-  <uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove" />
-  <uses-permission android:name="android.permission.ACCESS_ADSERVICES_AD_ID" tools:node="remove" />
-  <uses-permission android:name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION" tools:node="remove" />
+  <!-- Reklam kimliği izinlerini AdMob kendisi ekler (Reklam.java) -->
 
   <application
       android:label="@string/ad" android:icon="@mipmap/simge" android:theme="@style/Acilis"
       android:appCategory="game" android:allowBackup="true" android:dataExtractionRules="@xml/yedek_kurallari" android:fullBackupContent="@xml/yedek_kurallari_eski" android:enableOnBackInvokedCallback="true">
     <meta-data android:name="android.webkit.WebView.MetricsOptOut" android:value="true" />
 
-    <!-- Ölçümü Olcum.java açar; reklam verisi hiç toplanmaz -->
+    <!-- Ölçümü Olcum.java açar; ölçüm reklam kimliğini kullanmaz -->
     <meta-data android:name="firebase_analytics_collection_enabled" android:value="false" />
     <meta-data android:name="google_analytics_adid_collection_enabled" android:value="false" />
     <meta-data android:name="google_analytics_ssaid_collection_enabled" android:value="false" />
     <meta-data android:name="google_analytics_default_allow_ad_personalization_signals" android:value="false" />
+
+    <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="${reklam}" />
 
     <activity android:name=".OyunActivity" android:exported="true" android:launchMode="singleTask" android:screenOrientation="sensorLandscape"
         android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|fontScale|keyboard|keyboardHidden|navigation|uiMode|layoutDirection|locale">

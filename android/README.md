@@ -25,4 +25,8 @@ Oyunu `https://viscora-game.github.io/K-l-Tac-/` adresinden kendi ekranında (We
 
 Giriş ve kayıt istekleri `Hesap.java`, istatistikler `Olcum.java` içinde; hangi kaydın geçerli olduğuna `js/core/cloud.js` karar verir.
 
+## Reklam
+
+AdMob uygulaması "Crown of Ash", kimlikler `app/build.gradle` içinde. Avrupa izin mesajı AdMob > Gizlilik ve mesajlaşma sayfasında "Crown of Ash GDPR". Kendi gerçek reklamlarına dokunma, hesap kapatılabilir: denemek için `gradlew assembleDebug` ile çıkan ayrı uygulama ("com.crownofash.game.deneme") Google'ın örnek reklamlarını gösterir ve izin penceresini Avrupa'daymış gibi açar (`-Pcihaz=` ile logcat'te yazan cihaz numarası, `-Padres=` ile denenecek adres verilir).
+
 Sonraki paketlerde `app/build.gradle` içindeki `versionCode` artırılır. Paket adı ve site adresi yayından sonra değişmemeli: kayıtlar adrese bağlıdır.

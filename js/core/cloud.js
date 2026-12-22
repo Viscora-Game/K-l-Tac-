@@ -1,16 +1,8 @@
 // Bulut kaydı (yalnız Android uygulamasında): giriş yapan oyuncunun kaydı hesabına yüklenir, başka cihazda oradan gelir.
 // Google girişi ve ağ işleri uygulamanın yerel tarafında (KulApp, android/…/Hesap.java); burada yalnız hangi kaydın geçerli olduğuna karar verilir.
 (function () {
-  const G = globalThis.G, S = G.state, KEY = 'kul-taci.bulut', EVERY = 5 * 60000;
+  const G = globalThis.G, S = G.state, ask = G.ask, KEY = 'kul-taci.bulut', EVERY = 5 * 60000;
   const app = () => (globalThis.KulApp && globalThis.KulApp.hesapVar && globalThis.KulApp.hesapVar() ? globalThis.KulApp : null);
-
-  // Uygulamaya sorulan iş, cevabı bulutCevap ile gelir. Aynı iş bitmeden ikinci kez istenmez
-  const wait = {};
-  function ask(job, ...args) {
-    if (wait[job]) return wait[job].p;
-    const w = (wait[job] = {}); w.p = new Promise((ok) => { w.ok = ok; }); app()[job](...args); return w.p;
-  }
-  globalThis.bulutCevap = (job, ok, data, version) => { const w = wait[job]; delete wait[job]; if (w) w.ok({ ok, data, version }); };
 
   // Cihazın buluttan bildiği: id hesap, version en son eşitlenen bulut kaydı, dirty o günden beri oynandı, wipe ilerleme silindi
   let meta = null, busy = false, sent = 0, changes = 0, timer = 0, clash = null, late = false, state = ''; // late: karar, savaş bitince verilecek

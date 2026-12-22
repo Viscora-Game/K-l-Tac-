@@ -45,6 +45,7 @@ public class OyunActivity extends Activity {
   private String yedek;
   private Hesap hesap;
   private Olcum olcum;
+  private Reklam reklam;
 
   @Override protected void onCreate(Bundle b) {
     super.onCreate(b);
@@ -53,6 +54,7 @@ public class OyunActivity extends Activity {
     WebView.setWebContentsDebuggingEnabled((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0);
     hesap = new Hesap(this, this::cevapla);
     olcum = new Olcum(this);
+    reklam = new Reklam(this, this::cevapla);
     kutu = new FrameLayout(this);
     setContentView(kutu);
     tamEkran();
@@ -130,13 +132,13 @@ public class OyunActivity extends Activity {
     kutu.addView(hata = l);
   }
 
-  // Hesap işlerinin sonucu oyuna döner (js/core/cloud.js)
+  // Hesap ve reklam işlerinin sonucu oyuna döner (js/core/bridge.js)
   private void cevapla(String is, boolean oldu, String veri, String surum) {
     String js = "typeof bulutCevap==='function'&&bulutCevap(" + JSONObject.quote(is) + "," + oldu + "," + JSONObject.quote(veri) + "," + JSONObject.quote(surum) + ")";
     runOnUiThread(() -> { if (!isDestroyed()) web.evaluateJavascript(js, null); });
   }
 
-  /** Oyunun çağırabildikleri (kullanan yerler: cloud.js, cloud-box.js, state.js, backup.js, screen-lock.js, back-key.js). */
+  /** Oyunun çağırabildikleri (kullanan yerler: cloud.js, ads.js, cloud-box.js, state.js, backup.js, screen-lock.js, back-key.js). */
   private class Kopru {
     // Kaydın kopyası. Android bu dosyayı oyuncunun kendi Google yedeğine alır (res/xml/yedek_kurallari.xml), uygulama yeniden kurulunca geri koyar
     private final File kayit = new File(getFilesDir(), "kayit.json"), yeni = new File(getFilesDir(), "kayit.yeni");
@@ -160,6 +162,12 @@ public class OyunActivity extends Activity {
     @JavascriptInterface public void bulutSil(String surum) { hesap.sil(surum); }
     @JavascriptInterface public boolean olcum() { return OyunActivity.this.olcum.acik(); }
     @JavascriptInterface public void olcumYap(boolean acik) { olcum.yap(acik); }
+    // Reklamlar ana iş parçacığında çalışır; hazır mı sorusu beklemeden cevaplanır
+    @JavascriptInterface public void reklamBasla() { runOnUiThread(reklam::yokla); }
+    @JavascriptInterface public boolean reklamHazir(String tur) { return reklam.hazir(tur); }
+    @JavascriptInterface public void reklamGoster(String tur) { runOnUiThread(() -> reklam.goster(tur)); }
+    @JavascriptInterface public boolean reklamIzni() { return reklam.izinSecenegi(); }
+    @JavascriptInterface public void reklamIzniAc() { runOnUiThread(reklam::izinAc); }
     @JavascriptInterface public void olay(String ad, String json) { olcum.olay(ad, json); }
     @JavascriptInterface public void kaydet(String ad, String metin) {
       runOnUiThread(() -> {

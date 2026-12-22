@@ -20,7 +20,7 @@ Crown of Ash, ekibin kendi kendine dövüştüğü ama savaşı senin kurduğun 
 • Dizilim önemli: karakterlerini karolara sürükle, bölgenin olayına göre plan yap
 • Eşyaları birleştirip nadirliğini yükselt, seviye ve yıldızla güçlen
 • Sonsuz nöbet: sen yokken de ekibin altın ve tecrübe toplar
-• İlk açılıştan sonra internetsiz oynanır; reklam ve uygulama içi satın alma yoktur
+• İlk açılıştan sonra internetsiz oynanır; gerçek parayla satış yoktur
 
 ## English (en-US)
 
@@ -40,14 +40,14 @@ Crown of Ash is a pixel RPG where your party fights on its own, but the battle i
 • Placement matters: drag your party onto the tiles and plan around each region's event
 • Merge gear into higher rarities, grow with levels and stars
 • Endless watch: your party gathers gold and experience while you are away
-• Plays offline after the first launch, with no ads and no in-app purchases
+• Plays offline after the first launch, with no in-app purchases
 
 ## Play Console formları
 
 - **Geliştirici:** Viscora Games - Hamza Eren KARKIN. **İletişim e-postası:** viscoragames@gmail.com
 - **Tür:** Oyun > Rol yapma. **Fiyat:** Ücretsiz.
-- **Reklam:** Yok. **Uygulama içi satın alma:** Yok. (Oyundaki elmas yalnız oynayarak kazanılır.)
-- **Veri güvenliği (5. paketle birlikte değişecek):** Veri toplanıyor, üçüncü tarafla paylaşılmıyor (Google hizmet sağlayıcı), aktarımda şifreli, silinmesi istenebilir. İsteğe bağlı: ad, e-posta, kullanıcı kimliği, oyun kaydı (hesap yönetimi, uygulama işlevi). Kapatılabilir: uygulama etkileşimleri, yaklaşık konum, cihaz veya diğer kimlikler (analiz). Reklam kimliği kullanılmıyor.
+- **Reklam (6. paketle birlikte değişecek):** Var; Google AdMob geçiş ve ödüllü reklam. Reklam kimliği beyanı: Evet, reklamcılık. **Uygulama içi satın alma:** Yok. (Oyundaki elmas yalnız oynayarak kazanılır.)
+- **Veri güvenliği (6. paketle birlikte değişecek):** Veri toplanıyor ve reklam için paylaşılıyor (AdMob: yaklaşık konum, uygulama etkileşimleri, kilitlenme ve teşhis, cihaz veya diğer kimlikler; amaç reklamcılık, analiz, sahtekârlığı önleme), aktarımda şifreli, silinmesi istenebilir. İsteğe bağlı: ad, e-posta, kullanıcı kimliği, oyun kaydı (hesap yönetimi, uygulama işlevi). Kapatılabilir: uygulama etkileşimleri, yaklaşık konum, cihaz veya diğer kimlikler (analiz).
 - **Hesap silme adresi:** https://viscora-game.github.io/K-l-Tac-/hesap-sil.html
 - **İçerik derecelendirme:** Çizgi film tarzı fantastik şiddet var; gerçekçi kan, küfür, kumar, kullanıcılar arası iletişim yok.
 - **Gizlilik politikası adresi:** https://viscora-game.github.io/K-l-Tac-/gizlilik.html

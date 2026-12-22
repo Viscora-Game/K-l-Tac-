@@ -1,0 +1,10 @@
+// Android uygulamasına sorulan işler: G.ask('girisYap') → { ok, data, version }. Cevap uygulamadan bulutCevap ile gelir (OyunActivity.java, cevapla).
+(function () {
+  const G = globalThis.G, wait = {};
+  // Aynı iş bitmeden ikinci kez istenmez: ikisi de ilk isteğin cevabını alır
+  G.ask = (job, ...args) => {
+    if (wait[job]) return wait[job].p;
+    const w = (wait[job] = {}); w.p = new Promise((ok) => { w.ok = ok; }); globalThis.KulApp[job](...args); return w.p;
+  };
+  globalThis.bulutCevap = (job, ok, data, version) => { const w = wait[job]; delete wait[job]; if (w) w.ok({ ok, data, version }); };
+})();

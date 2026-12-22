@@ -51,6 +51,7 @@ require('./rules.js')(globalThis.G, assert);
 require('./gear.js')(globalThis.G, assert);
 require('./fixes.js')(globalThis.G, assert);
 require('./backup.js')(globalThis.G, assert);
+require('./ads.js')(globalThis.G, assert);
 
 // Denge: her ırk/sınıfla rota kaç denemede bitiyor?
 function equipAll() {
