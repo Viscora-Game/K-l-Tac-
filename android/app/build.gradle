@@ -27,7 +27,7 @@ android {
     applicationId 'com.crownofash.game' // ilk yüklemeden sonra değiştirilemez
     minSdk 26
     targetSdk 36
-    versionCode 6       // mağazaya her yeni paket yüklemede artar
+    versionCode 7       // mağazaya her yeni paket yüklemede artar
     versionName '1.0'
     manifestPlaceholders = [host: site.host, path: site.path, reklam: ads.app]
     resValue 'string', 'site', "https://${site.host}${site.path}"
