@@ -13,7 +13,7 @@ concurrency: { group: pages, cancel-in-progress: true }
 jobs:
   yayin:
     runs-on: ubuntu-latest
-    environment: { name: github-pages, url: '${{ steps.site.outputs.page_url }}' }
+    environment: { name: github-pages, url: '${{ steps.ilk.outputs.page_url || steps.tekrar.outputs.page_url }}' }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,5 +23,12 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: yayin }
-      - id: site
+      - run: sleep 20 # GitHub yeni yüklenen paketi birkaç saniye listelemeyebiliyor, dağıtım onu bulamıyordu
+      - id: ilk
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - if: steps.ilk.outcome == 'failure'
+        run: sleep 45
+      - id: tekrar
+        if: steps.ilk.outcome == 'failure'
         uses: actions/deploy-pages@v4
