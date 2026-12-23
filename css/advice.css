@@ -1,5 +1,5 @@
 /* Üst çubuktaki sayıların açıklaması ve boş yuva çizimleri */
-.res-tip { position: absolute; z-index: 15; width: 250px; padding: 4px 8px; font-size: .88rem; line-height: 1.3; white-space: normal; background: #1d1929; border-image-slice: 4 fill; } .res-tip b { display: block; color: var(--gold); }
+.res-tip { position: absolute; z-index: 15; width: 250px; padding: 4px 8px; font-size: .88rem; line-height: 1.3; white-space: normal; background: #1d1929; border-image-slice: 4 fill; } .res-tip b { display: block; color: var(--gold); } .res-tip button { display: block; margin-top: 6px; }
 #top button.res { border: 0; border-image: none; min-height: 0; } #top button.res[aria-expanded=true] { box-shadow: 0 0 0 2px var(--gold); }
 .gear .want { opacity: .38; filter: grayscale(1) brightness(1.5); } .gear .want + .none { position: absolute; inset: auto -6px -2px; text-align: center; }
 @media (max-height: 460px) { .roster .grid { gap: 5px; } .roster .grid .gear { width: 50px; height: 50px; } }

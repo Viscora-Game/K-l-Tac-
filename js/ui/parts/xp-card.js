@@ -20,7 +20,7 @@
     function finish() {
       if (!ups) return;
       const learned = S.learns(c).filter((k) => k.unlock > from.level && k.unlock <= to.level);
-      extra.replaceChildren(...[gap, cap].filter(Boolean), h('b', null, ups > 1 ? T`${ups} seviye atladı` : T`Seviye atladı`), h('small', null, Object.keys(LABEL).filter((k) => to[k] > from[k]).map((k) => `${LABEL[k]} +${G.lang.num(Math.round(to[k] - from[k]))}`).join(', ')), ...learned.map((k) => h('small.learned', null, k.ult ? T`Büyük yetenek açıldı: ${k.name}` : T`Yeni yetenek: ${k.name}`)));
+      extra.replaceChildren(...[gap, cap].filter(Boolean), h('b', null, ups > 1 ? T`${ups} seviye atladı` : T`Seviye atladı`), h('small', null, Object.keys(LABEL).filter((k) => to[k] > from[k]).map((k) => `${LABEL[k]}\u00a0+${G.lang.num(Math.round(to[k] - from[k]))}`).join(', ')), ...learned.map((k) => h('small.learned', null, k.ult ? T`Büyük yetenek açıldı: ${k.name}` : T`Yeni yetenek: ${k.name}`)));
     }
     set(0);
     return { el, set };

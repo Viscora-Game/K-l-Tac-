@@ -47,7 +47,20 @@
     else P(S.poly([[16 - r * 0.36, neck + 1], [16 - r * 0.74, neck - 6], [16 - r * 0.24, neck - 3.6], [16, neck - 6.6], [16 + r * 0.3, neck - 3.6], [16 + r * 0.74, neck - 6], [16 + r * 0.36, neck + 1]]), light(cloth, 0.12));
     P(S.or(S.el(16, y, r, r * 0.86), S.box(16 - r * 0.5, neck, r, 5)), cloth); P(S.box(16 - r * 0.56, neck, r * 1.12, 2.6), GOLD); P(S.el(16, y + 1.4, 4.4, 4.4), COIN); P(S.el(16, y + 1.4, 2.6, 2.6), '#dd9a30', flat); S.dot(15, Math.round(y), SHINE, 1, 3);
   }
+  // Enerji: camın içinde parlayan sıvı ve şimşek işareti
+  const JUICE = '#ffd24a', bolt = (S, x, y, k, c = '#7a3f16') => S.put(S.poly([[x + k * 0.3, y - k], [x - k * 0.7, y + k * 0.2], [x, y + k * 0.2], [x - k * 0.3, y + k], [x + k * 0.7, y - k * 0.25], [x, y - k * 0.25]]), c, flat);
+  function flask(S, x, y, r) {
+    const P = S.put; P(S.or(S.el(x, y, r, r), S.box(x - r * 0.34, y - r * 1.7, r * 0.68, r)), '#bfe6ee'); P(S.cut(S.el(x, y, r - 1.4, r - 1.4), S.box(0, 0, 32, y - r * 0.4)), JUICE, flat); P(S.box(x - r * 0.46, y - r * 2, r * 0.92, r * 0.44), '#8a5230');
+    S.dot(Math.round(x - r * 0.6), Math.round(y - r * 0.3), '#ffffff', 1, 2);
+  }
   const BOX = {
+    sip(S) { flask(S, 16, 21, 6.4); bolt(S, 16, 22, 3.6); },
+    flask(S) { flask(S, 16, 19, 9.6); bolt(S, 16, 20.4, 5.6); },
+    jug(S) { const P = S.put, C = '#4b7f96'; P(S.cut(S.el(24, 14, 5.4, 6), S.el(24, 14, 2.8, 3.4)), dark(C, 0.2)); P(S.or(S.el(15, 19, 10.4, 10), S.box(9.6, 5, 10.8, 10)), C); P(S.box(8, 4, 14, 3), GOLD); P(S.box(10, 3, 10, 2), JUICE, flat); P(S.el(15, 19.6, 7, 6.6), JUICE); bolt(S, 15, 19.6, 5); S.dot(8, 14, light(C, 0.5), 1, 4); },
+    barrel(S) {
+      const P = S.put, C = '#8a5230'; P(S.or(S.box(5, 5, 22, 24), S.el(16, 17, 13.6, 11)), C); for (const x of [9, 14, 19, 24]) P(S.box(x, 6, 1, 22), dark(C, 0.3), flat); P(S.el(16, 5, 11, 3.4), dark(C, 0.45)); P(S.el(16, 5, 9, 2.2), JUICE, flat);
+      P(S.box(3.6, 9, 24.8, 2.4), STEEL); P(S.box(3.6, 24, 24.8, 2.4), STEEL); P(S.el(16, 17.6, 6.4, 6), JUICE); bolt(S, 16, 17.6, 4.8);
+    },
     daily(S) {
       const P = S.put, R = '#4fc7a9'; P(S.box(5, 14, 22, 15), '#b98a55'); P(S.box(3, 9, 26, 6), '#d8ab72'); P(S.or(S.box(13.4, 9, 5.2, 6), S.box(14, 14, 4, 15)), R); P(S.box(5, 20, 22, 3), R); P(S.box(14, 14, 4, 15), light(R, 0.14), flat);
       P(S.cut(S.el(10.4, 5.6, 5.6, 3.8), S.el(10.4, 5.8, 2.4, 1.4)), R); P(S.cut(S.el(21.6, 5.6, 5.6, 3.8), S.el(21.6, 5.8, 2.4, 1.4)), R); P(S.el(16, 7.4, 2.8, 2.6), light(R, 0.3));

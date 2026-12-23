@@ -10,3 +10,8 @@
 @keyframes verdict { from { transform: scaleY(0); } }
 .veil { position: absolute; inset: 0; z-index: 6; background: rgba(11, 8, 18, .72); display: grid; place-content: center; gap: 10px; text-align: center; } .veil b { font: 700 1.8rem var(--title); }
 @media (max-height: 460px) { .battle-hud { padding-block: 2px 4px; } .meter { height: 11px; margin-block: 2px 3px; } .team b { font-size: .8rem; } .mid b { font-size: .95rem; } }
+
+/* Atla enerjisi */
+.skip-fight { display: grid; justify-items: center; align-content: center; line-height: 1.05; } .skip-fight small { display: flex; align-items: center; gap: 2px; font-variant-numeric: tabular-nums; color: var(--gold); } .skip-fight small canvas { width: 14px !important; height: 14px !important; } .skip-fight.dry small { color: var(--foe); }
+.energy-box { display: grid; gap: 10px; justify-items: center; width: min(520px, 94vw); } .energy-box p { margin: 0; } .energy-box .primary { min-width: 180px; } .energy-box b { font: inherit; font-weight: 700; }
+.energy-packs { display: flex; gap: 8px; width: 100%; } .energy-packs button { flex: 1; display: grid; gap: 4px; justify-items: center; padding: 6px 2px; min-height: 64px; } .energy-packs :is(b, span) { display: flex; align-items: center; gap: 4px; } .energy-packs b { color: var(--gold); font-size: 1.15rem; }

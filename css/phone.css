@@ -1,0 +1,19 @@
+/* Telefonda okunurluk: küçük kalan yazılar ve dokunma alanları büyür. En son yüklenir; index.html'deki satırı silinince eski boylara dönülür */
+@media (max-height: 460px) {
+  /* Savaş hazırlığı: dokunma alanları */
+  .region-tag, .side-tabs button { min-height: 42px; } .region-tag { font-size: .84rem; } .tie { min-height: 42px; } .tie b { font-size: .8rem; }
+  /* Ekip kartları */
+  .member .about small { font-size: .82rem; }
+}
+@media (max-height: 460px) and (min-width: 721px) {
+  /* Büyük yetenek düğmeleri */
+  .ult { min-height: 48px; } .ult b { font-size: .88rem; } .ult small { font-size: .76rem; line-height: 1.05; } .ult.shut small { font-size: .84rem; } .auto small { font-size: .78rem; }
+}
+@media (max-height: 460px) and (min-width: 800px) {
+  /* Bölüm sonu kartları: daha dar ekranda adlar kesiliyor */
+  .xp-card .name { font-size: .94rem; } .xp-card .gain { font-size: .88rem; } .xp-card .extra small, .xp-card .work small { font-size: .79rem; } .xp-card .extra { min-height: 4.2em; }
+}
+@media (max-height: 460px) and (min-width: 721px) and (max-width: 799px) {
+  /* Biraz dar telefon: kazanç ve başlık tek satırda kalsın */
+  .xp-card .pose { width: 38px; } .xp-card .pose canvas { margin-left: -6px; } .xp-card .gain { font-size: .78rem; letter-spacing: -.2px; } .xp-card .extra b { font-size: .86rem; white-space: nowrap; } .ult small { font-size: .72rem; }
+}

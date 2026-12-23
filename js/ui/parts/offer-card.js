@@ -17,11 +17,11 @@
     const q = G.shop.quote(o.id), art = P.ui('box-' + o.art, 96); let foot, tick = null;
     if (q.unit === 'real') { const price = G.iap.price(o.cost.real); foot = G.iap.has(o.cost.real) ? h('div.wait', null, h('b', null, T`Sende var`)) : h('button.buy' + (price ? '.primary' : ''), { 'data-k': o.id, disabled: !price || G.iap.busy(), onclick: () => on.pay(o) }, price || T`Fiyat yükleniyor`); }
     else if (q.left) { const time = h('b', null, clock(q.left)); tick = (left) => { time.textContent = clock(left); }; foot = h('div.wait', { role: 'timer' }, h('small', null, q.unit === 'ad' ? T`Yeni haklara kalan` : T`Yeni hediyeye kalan`), time); }
-    else if (q.unit === 'ad') { const ready = G.ads.ready(); foot = h('button.buy' + (ready ? '.primary' : ''), { 'data-k': o.id, disabled: !ready, onclick: () => on.watch(o) }, ready ? (G.ads.free() ? T`Ücretsiz aç` : T`Reklam izle`) : T`Reklam yükleniyor`, h('small', null, `${q.more}/${o.cost.ad}`)); }
+    else if (q.unit === 'ad') { const ready = G.ads.ready(); foot = h('button.buy' + (ready ? '.primary' : ''), { 'data-k': o.id, disabled: !ready, onclick: () => on.watch(o) }, ready ? (G.ads.free() ? (o.energy ? T`Ücretsiz al` : T`Ücretsiz aç`) : T`Reklam izle`) : T`Reklam yükleniyor`, h('small', null, `${q.more}/${o.cost.ad}`)); }
     else if (q.unit === 'free') foot = h('button.buy.primary', { 'data-k': o.id, onclick: () => on.buy(o) }, T`Ücretsiz aç`);
     else foot = h('button.buy' + (q.ok ? '.primary' : '.short'), { 'data-k': o.id, title: q.ok ? null : q.unit === 'gems' ? T`Elmasın yetmiyor` : T`Altının yetmiyor`, onclick: () => (q.ok ? on.buy(o) : on.short(q.unit)) }, P.ui(q.unit === 'gems' ? 'gem' : 'coin', 24), num(q.price)); // yetmeyince nereden bulunacağına götürür
-    const face = [art, h('b', null, o.name)], coins = o.tab === 'gold', plain = coins || (q.unit === 'real' && o.gems); // altın ve elmas kartında gizli bilgi yok: miktar doğrudan yazar
+    const face = [art, h('b', null, o.name)], coins = o.tab === 'gold', plain = coins || o.energy || (q.unit === 'real' && o.gems); // altın, enerji ve elmas kartında gizli bilgi yok: miktar doğrudan yazar
     return { o, tick, el: h('li.offer.panel' + (q.unit === 'free' && q.ok ? '.gift' : ''), { style: `--tint: ${o.tint}` },
-      plain ? h('div.face', null, face, h('span.amount', null, P.ui(coins ? 'coin' : 'gem', 24), num(coins ? G.shop.goldOf(o.gold) : o.gems))) : h('button.face', { 'data-k': 'i-' + o.id, 'aria-label': T`${o.name}: içinde ne var?`, onclick: () => on.info(o) }, face, h('i.i-mark', { 'aria-hidden': 'true' }, 'i')), foot) };
+      plain ? h('div.face', null, face, h('span.amount', null, P.ui(coins ? 'coin' : o.energy ? 'bolt' : 'gem', 24), num(coins ? G.shop.goldOf(o.gold) : o.energy || o.gems))) : h('button.face', { 'data-k': 'i-' + o.id, 'aria-label': T`${o.name}: içinde ne var?`, onclick: () => on.info(o) }, face, h('i.i-mark', { 'aria-hidden': 'true' }, 'i')), foot) };
   };
 })();

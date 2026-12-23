@@ -27,6 +27,7 @@
     const w = obj(v.wave); out.wave = { best: int(w.best, 1e5), day: num(w.day, BIG * 10), count: int(w.count, 1e5) }; if (w.at > 0 && Number.isFinite(w.at)) out.wave.at = w.at; out.shopAt = {}; for (const f of D.shop) if (Number.isFinite(obj(v.shopAt)[f.id])) out.shopAt[f.id] = v.shopAt[f.id];
     if (Array.isArray(v.bought)) out.bought = v.bought.map(obj).filter((b) => typeof b.id === 'string' && b.n > 0).slice(-60).map((b) => ({ id: b.id.slice(0, 24), n: int(b.n, 1e4) }));
     const depot = int(v.depot, D.idle.depot.length); if (depot > 1) out.depot = depot;
+    const energy = G.energy.clean(v.energy); if (energy) out.energy = energy;
     const setback = G.setback.clean(v.setback, out.cleared); if (setback) out.setback = setback;
     const quest = G.quests.clean(obj(v.quest)); if (quest) out.quest = quest; const feats = G.feats.clean(obj(v.feats)); if (feats) out.feats = feats;
     out.adGames = int(v.adGames, 1e5); out.adBox = {}; for (const f of D.shop) { const a = obj(obj(v.adBox)[f.id]); if (f.cost.ad && a.n) out.adBox[f.id] = { day: num(a.day, BIG * 1e6), n: int(a.n, f.cost.ad) }; }

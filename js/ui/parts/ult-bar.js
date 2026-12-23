@@ -17,7 +17,7 @@
     function update() {
       const boss = G.ults.charging(b), fresh = !b.auto && !(S.get().seen || []).includes('ult'); // ilk kullanıma kadar ne yapacağını söyler
       for (const s of slots) {
-        const { u } = s, shut = !u.ult, ready = G.ults.ready(u), state = u.dead ? 'dead' : ready ? (u.order ? 'queued' : boss && s.k.hits ? 'ready break' : 'ready') : shut ? 'shut' : '', label = u.dead ? T`Düştü` : state === 'ready break' ? T`Şimdi kır!` : state === 'ready' && fresh ? T`Dokun!` : shut ? T`Seviye ${s.k.unlock}` : s.k.name;
+        const { u } = s, shut = !u.ult, ready = G.ults.ready(u), state = u.dead ? 'dead' : ready ? (u.order ? 'queued' : boss && s.k.hits ? 'ready break' : 'ready') : shut ? 'shut' : '', label = u.dead ? T`Düştü` : state === 'ready break' ? T`Şimdi kır!` : state === 'ready' && fresh ? T`Dokun!` : shut ? T`Sv ${s.k.unlock}` : s.k.name;
         s.fill.style.transform = `scaleY(${u.dead || shut ? 0 : u.energy / 100})`;
         if (state !== s.state || !s.el.dataset.on) { s.el.dataset.on = 1; if (ready && !s.state) G.sfx('ready'); s.state = state; s.el.className = 'ult ' + state; s.el.disabled = !ready || u.order; s.el.setAttribute('aria-label', `${u.name}, ${s.k.name}${ready ? T`, hazır` : shut ? ', ' + T`${s.k.unlock}. seviyede açılır` : ''}`); }
         if (label !== s.label) s.note.textContent = s.label = label;
