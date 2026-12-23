@@ -49,6 +49,11 @@
     { id: 'chests', screen: 'shop', cue: '.offers.chest', when: () => true, steps: [
       { at: '.offer .i-mark', text: 'Sandıktan ne çıkabileceğini görmek için i işaretine dokun.' },
       { at: '.shop-tabs', text: 'Altın ve elmas kendi sekmelerinde.' }] },
-    { id: 'event', screen: 'prep', cue: '.region-event', when: (s) => s.cleared >= 10, steps: [{ at: '.region-event', text: 'Her bölgenin savaşı değiştiren bir özelliği var. Dizilimini buna göre kur.' }] },
+    // Dizilim paneli: her biri ilk gerektiğinde bir kez
+    { id: 'reserves', screen: 'prep', cue: '.reserves .chip', when: () => true, steps: [
+      { at: '.side-tabs [data-k=tab-bench], .reserves', text: 'Yedeklerin burada, güçlüden zayıfa sıralı. Yeşil ok bu bölgede güçlü olanı gösterir. Sahaya sürükle ya da dokunup Sahaya al de.' }] },
+    { id: 'ties', screen: 'prep', cue: '.tie', when: () => true, steps: [
+      { at: '.tie', text: 'Bazı ırklar iyi geçinir, bazıları geçinemez. Kalp takımı biraz güçlendirir, kırık kalp biraz zayıflatır. Nedenini görmek için simgeye dokun.' }] },
+    { id: 'event', screen: 'prep', cue: '[data-k=t-event]', when: (s) => s.cleared >= 10, steps: [{ at: '[data-k=t-event]', text: 'Her bölgenin savaşı değiştiren bir özelliği var. Ne yaptığını görmek için dokun, dizilimini buna göre kur.' }] },
   ];
 })();

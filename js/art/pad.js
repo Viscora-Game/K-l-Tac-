@@ -98,7 +98,7 @@
 
   const STEEL = '#b4c2d2', WOOD = '#8a5a34', GOLD = '#dda63c', LEATHER = '#7a4f33', BONE = '#ded6ba';
   // Poz ayrıntısı: b nefes, st adım, lean gövde kayması
-  const phase = (p) => ({ b: p.endsWith('1') ? 1 : p === 'pass' ? -1 : 0, st: p === 'walk0' ? 3 : p === 'walk1' ? -3 : p === 'attack' ? 2 : p === 'recover' ? 1 : 0, lean: { windup: -3, attack: 4, recover: 2, cast: 1, hurt: -3 }[p] || 0, atk: p === 'attack', wind: p === 'windup', cast: p === 'cast', hurt: p === 'hurt' });
+  const phase = (p) => ({ b: p.endsWith('1') ? 1 : p.startsWith('pass') ? -1 : 0, st: p === 'walk0' ? 3 : p === 'walk1' ? -3 : p === 'attack' ? 2 : p === 'recover' ? 1 : 0, lean: { windup: -3, attack: 4, recover: 2, cast: 1, hurt: -3 }[p] || 0, atk: p === 'attack', wind: p === 'windup', cast: p === 'cast', hurt: p === 'hurt' });
   const blend = (a, b, t) => '#' + mix(rgb(a), rgb(b), t).map((v) => v.toString(16).padStart(2, '0')).join(''); // iki hex renk arası
   G.pix = { INK, rgb, mix, blend, ramp, pad, STEEL, WOOD, GOLD, LEATHER, BONE, phase };
 })();

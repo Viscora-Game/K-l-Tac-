@@ -1,11 +1,11 @@
 // Devasa golemler. sand: firavun başlıklı kum hükümdarı, clock: göğsünde saat işleyen pirinç dev.
 (function () {
-  const G = globalThis.G, { pad, phase, blend, GOLD } = G.pix, { crown, flat, soft } = G.bossKit, R = { tex: 'rock' }, RS = { tex: 'rock', line: false };
-  // a omuz, e dirsek, f yumruk. up: kol yukarıda
-  function arm(S, a, e, f, c, dark, glow, up) {
-    const v = up ? -1 : 1; S.put(S.seg(...a, ...e, 14), dark); S.put(S.poly([[e[0] - 8, e[1] - 6 * v], [e[0] + 7, e[1] - 7 * v], [f[0] + 10, f[1] - 6 * v], [f[0] - 10, f[1] - 5 * v]]), c, R); S.put(S.seg(e[0] - 7, e[1] - 4 * v, e[0] + 7, e[1] - 5 * v, 4), GOLD);
-    S.put(S.poly([[f[0] - 11, f[1] - 7], [f[0] + 9, f[1] - 9], [f[0] + 13, f[1] + 1], [f[0] + 9, f[1] + 10], [f[0] - 8, f[1] + 10], [f[0] - 13, f[1] + 2]]), c, R);
-    for (const k of [-5, 0, 5]) S.put(S.seg(f[0] + k + 1, f[1] + 3 * v, f[0] + k + 1, f[1] + 8 * v, 1.3), blend(dark, '#100a18', 0.5), flat); S.put(S.seg(f[0] - 7, f[1] - 3 * v, f[0] + 7, f[1] - 4 * v, 1.8), glow, flat);
+  const G = globalThis.G, { pad, phase, blend, GOLD } = G.pix, { spin, crown, flat, soft } = G.bossKit, R = { tex: 'rock' }, RS = { tex: 'rock', line: false };
+  // a omuz, e dirsek, deg ön kolun açısı. Ön kol ve yumruk dirsekten döner, boyu hiç değişmez
+  function arm(S, a, e, deg, c, dark, glow) {
+    const r = deg * Math.PI / 180, L = 26, at = (u, v) => [e[0] + u * Math.cos(r) - v * Math.sin(r), e[1] + u * Math.sin(r) + v * Math.cos(r)], W = spin(S, e, r); S.put(S.seg(...a, ...e, 14), dark);
+    W.put(S.poly([at(-7, -7), at(-6, 8), at(L - 5, 10), at(L - 6, -10)]), c, R); W.put(S.seg(...at(-5, -7), ...at(-4, 7), 4), GOLD); W.put(S.poly([at(L - 7, 11), at(L - 9, -9), at(L + 1, -13), at(L + 10, -9), at(L + 10, 8), at(L + 2, 13)]), c, R);
+    for (const v of [-5, 0, 5]) W.put(S.seg(...at(L + 3, v), ...at(L + 8, v), 1.3), blend(dark, '#100a18', 0.5), flat); W.put(S.seg(...at(L - 4, -7), ...at(L - 3, 7), 1.8), glow, flat);
   }
   function gear(S, x, y, r, hex, turn) {
     S.put(S.or(S.el(x, y, r), ...Array.from({ length: 8 }, (_, i) => { const a = i * 0.7854 + turn; return S.seg(x, y, x + Math.cos(a) * (r + 2.6), y + Math.sin(a) * (r + 2.6), 4.4); })), hex);
@@ -25,7 +25,7 @@
     const S = pad(120), { b, st, lean, atk, wind, cast } = phase(pose), X = 52 + lean, y = b * 1.6, up = wind || cast, lite = blend(rock, '#ffffff', 0.12), far = blend(rock, '#2c1a4e', 0.24), turn = b * 0.39 + st * 0.13;
     if (sand) for (const [dx, h, w] of [[-30, 26, 5], [-18, 34, 6], [24, 32, 5.4]]) S.put(S.poly([[X + dx - w, 46 + y], [X + dx - w * 0.5, 46 - h + y], [X + dx + w * 0.3, 40 - h + y], [X + dx + w, 47 + y]]), glow);
     else { for (const dx of [-29, -18]) { S.put(S.box(X + dx - 4, 14 + y - dx * 0.2, 8, 30), dark); S.put(S.box(X + dx - 5.6, 11 + y - dx * 0.2, 11, 5), GOLD); } gear(S, X + 27, 31 + y, 9, dark, turn); }
-    arm(S, [X - 24, 48 + y], [X - 35, 66 + y], [X - 35 + st, 92 + y], far, dark, glow);
+    arm(S, [X - 24, 48 + y], [X - 35, 66 + y], 90 - st * 2, far, dark, glow);
     // bacaklar: sütun gibi, altın bilekli
     for (const [x, o, c] of [[X + 12, st, far], [X - 12, -st, rock]]) { S.put(S.poly([[x - 9, 80], [x + 9, 80], [x + 10 + o, 106], [x - 10 + o, 106]]), c, R); S.put(S.poly([[x - 12 + o, 105], [x + 11 + o, 105], [x + 15 + o, 114.6], [x - 13 + o, 114.6]]), dark, R); S.put(S.seg(x - 9 + o, 103, x + 10 + o, 103, 4), GOLD); }
     // gövde: geniş omuz, dar bel, ışıyan çatlaklar
@@ -41,7 +41,7 @@
     S.put(S.or(S.seg(H - 6, h - 4.6, H + 3, h - 2.8, 2.6), S.seg(H + 6, h - 2.8, H + 13, h - 5, 2.6)), dark, soft); S.put(S.poly([[H + 3, h - 1], [H + 6, h - 1], [H + 7, h + 4], [H + 3, h + 4]]), rock, soft); S.put(S.seg(H, h + 8, H + 9, h + 7.6, 1.8), '#1a1020', flat); if (sand) S.put(S.poly([[H + 2, h + 11], [H + 8, h + 11], [H + 7, h + 21], [H + 4, h + 21]]), GOLD);
     crown(S, H + 1, h - 9.6, 21, 9, { gem: glow });
     // ön kol ve omuz levhaları
-    arm(S, [X + 26, 48 + y], ...(atk ? [[X + 40, 61], [X + 47, 90]] : up ? [[X + 43, 44], [X + 46, 17]] : [[X + 37, 68 + y], [X + 38, 94 + y]]), rock, dark, glow, up);
+    arm(S, [X + 26, 48 + y], ...(atk ? [[X + 40, 60], 60] : up ? [[X + 44, 50 + y], -84] : [[X + 37, 67 + y], 88]), rock, dark, glow);
     for (const x of [X - 27, X + 26]) { S.put(S.poly([[x - 12, 50 + y], [x - 11, 38 + y], [x - 1, 31 + y], [x + 10, 37 + y], [x + 13, 50 + y], [x + 1, 55 + y]]), lite, R); S.put(S.or(S.seg(x - 12, 50 + y, x + 1, 54.6 + y, 3), S.seg(x + 1, 54.6 + y, x + 13, 50 + y, 3)), GOLD); S.put(S.el(x, 43 + y, 3.6), glow); }
     return S.finish();
   }

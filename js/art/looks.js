@@ -4,7 +4,7 @@
   const { humanoid, ARM, PERSONS } = G.pix;
   const { ogre, slime, wolf, spider, golem, shroom, eye, wyrm, bat, scorpion, wraith, treant, crab, mimic, serpent, spirit } = G.creatures;
   const tag = (body, f) => Object.assign(f, { body }); // body: gövde tipi, ölüm hareketini seçer (motion/death.js)
-  const human = (race, cls, arm, o) => tag(race, (p) => humanoid(race, cls, arm, p, { foe: true, ...o })), of = (f, ...a) => tag(f.name, (p) => f(p, ...a));
+  const human = (race, cls, arm, o) => tag(race, (p) => humanoid(race, cls, arm, p, { foe: true, ...o })), of = (f, ...a) => tag(f.name, (p) => f(p === 'passB' ? 'pass' : p, ...a));
   const KINDS = {
     goblin: human('goblin', 'rags', 'dagger'), gobArcher: human('goblin', 'rags', 'bow'),
     wolf: of(wolf, ['#8b8797', '#565268', '#ffd34d']), spider: of(spider, ['#4c4460', '#6b5f80', '#c94f5a', '#ff7a5a']),
@@ -49,8 +49,8 @@
     emberLancer: human('drake', 'lancer', 'spear', { pal: ['#4a4450', '#8e2c30', '#ff8a4a'], skin: '#6a5058' }),
   });
   // Boss'lar büyük tuvalde çizilir; js/art/bosses/ içindeki süsler tabana eklenir
-  for (const kind in G.regalia) { const f = KINDS[kind], deco = G.regalia[kind]; KINDS[kind] = Object.assign((p) => G.pix.pad.giant(() => (deco.draw || f)(p), { back: deco.back && ((S) => deco.back(S, p)), front: deco.front && ((S) => deco.front(S, p)) }), { body: deco.body || f.body, giant: true }); }
-  const POSES = ['idle0', 'idle1', 'walk0', 'pass', 'walk1', 'windup', 'attack', 'recover', 'cast', 'hurt'];
+  for (const kind in G.regalia) { const f = KINDS[kind], deco = G.regalia[kind]; KINDS[kind] = Object.assign((p) => G.pix.pad.giant(() => (deco.draw ? deco.draw(p === 'passB' ? 'pass' : p) : f(p)), { back: deco.back && ((S) => deco.back(S, p)), front: deco.front && ((S) => deco.front(S, p)) }), { body: deco.body || f.body, giant: true }); }
+  const POSES = ['idle0', 'idle1', 'walk0', 'pass', 'walk1', 'passB', 'windup', 'attack', 'recover', 'cast', 'hurt'];
   const character = (look, pose = 'idle0') => (look.kind ? KINDS[look.kind](pose) : humanoid(look.race, look.cls, (PERSONS[look.id] || {}).arm || ARM[look.cls], pose, { alt: look.alt, ...PERSONS[look.id] }));
   const unit = (look) => (look.kind && KINDS[look.kind].giant ? 120 : 48); // kare boyu: bosslar büyük tuvalde
   G.art = { character, unit, POSES, KINDS: Object.keys(KINDS), BODY: Object.fromEntries(Object.entries(KINDS).map(([k, f]) => [k, f.body])), pad: G.pix.pad };

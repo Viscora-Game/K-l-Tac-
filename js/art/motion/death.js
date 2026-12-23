@@ -2,7 +2,7 @@
 (function () {
   const G = globalThis.G = globalThis.G || {};
   const { warp, raster } = G.tween, FLOOR = 46, rad = Math.PI / 180;
-  const STYLE = { bone: 'crumble', golem: 'crumble', mimic: 'crumble', slime: 'melt', shroom: 'timber', serpent: 'lie', spider: 'flip', crab: 'flip', scorpion: 'flip', bat: 'drop', eye: 'drop', wyrm: 'slump', spirit: 'fade', wraith: 'fade', wolf: 'lie', treant: 'timber', ogre: 'timber' }; // kalanlar: fall
+  const STYLE = { bone: 'crumble', golem: 'timber', mimic: 'crumble', slime: 'melt', shroom: 'timber', serpent: 'lie', spider: 'flip', crab: 'flip', scorpion: 'flip', bat: 'drop', eye: 'drop', wyrm: 'slump', spirit: 'fade', wraith: 'fade', wolf: 'lie', treant: 'timber', ogre: 'timber' }; // kalanlar: fall
   const rnd = (i, k) => { const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v); };
   const turn = (cx, cy, deg) => { const c = Math.cos(deg * rad), s = Math.sin(deg * rad); return (x, y) => [cx + (x - cx) * c - (y - cy) * s, cy + (x - cx) * s + (y - cy) * c]; };
   // Şekli ait olduğu parçayla birlikte gruplar: göz ve süsler altlarındaki parçadan ayrılmaz
@@ -33,7 +33,7 @@
   function squash(ops, q, list, wide) { const s = list[q], f = (x, y) => [22 + (x - 22) * (1 + (1 - s) * wide), FLOOR - (FLOOR - y) * s]; return raster(ops.filter((op) => op.t !== 'dot' || s > 0.4).map((op) => warp(op, f, 0, Math.max(0.6, s))), { ground: true }); }
   const lift = ({ n, px }, up) => { const d = Math.round(up * G.tween.size()); return d ? { n, px: px.map((_, i) => px[i + d * n] || null) } : { n, px }; };
   // Zıplayıp sırtüstü düşer, bacaklar havada kalır
-  function flip(ops, q) { const [deg, up] = [[-14, 2], [-50, 8], [-105, 11], [-155, 6], [-186, 0], [-176, 1], [-180, 0]][q], f = turn(22, 32, deg), out = raster(ops.map((op) => warp(op, f, deg)), { ground: true }); return lift(out, up); }
+  function flip(ops, q) { const [deg, up] = [[-14, 2], [-50, 5], [-105, 5], [-155, 4], [-186, 0], [-176, 1], [-180, 0]][q], f = turn(22, 32, deg), out = raster(ops.map((op) => warp(op, f, deg)), { ground: true }); return lift(out, up); }
   // Uçanlar: kanadı bırakır, yere çakılır
   function drop(ops, q) {
     const [deg, s, up] = [[-10, 1, 1], [-24, 1, 0.8], [-34, 1, 0.45], [-38, 0.9, 0.12], [-30, 0.66, 0], [-26, 0.74, 0], [-26, 0.7, 0]][q], r = turn(23, 26, deg), out = raster(ops.map((op) => warp(op, (x, y) => { const [a, b] = r(x, y); return [23 + (a - 23) * (2 - s) ** 0.5, 26 + (b - 26) * s]; }, deg)), { ground: true });

@@ -50,7 +50,7 @@
         wing(S, [X - 2, sh], up, w, [2, 4, 5]);
       },
       legs({ S, X, hip, bob, hurt }, pose, skin, shoe) { // havada asılı ince bacaklar, uçları aşağı bakan pabuçlar
-        const k = { walk0: -1.4, pass: -1, walk1: -2, windup: 1, attack: -2.6, recover: -1, cast: 0.6, hurt: 2 }[pose] || 0;
+        const k = { walk0: -1.4, pass: -1, passB: -1, walk1: -2, windup: 1, attack: -2.6, recover: -1, cast: 0.6, hurt: 2 }[pose] || 0;
         for (const [x, l] of [[2.4, 9.6], [-1.8, 8 + bob * 0.6]]) { const fx = X + x + k * 1.5, fy = hip + l; S.put(S.or(S.seg(X + x, hip, X + x + 0.7 + k * 0.4, hip + l * 0.5, 2.8), S.seg(X + x + 0.7 + k * 0.4, hip + l * 0.5, fx, fy, 2.4)), skin, soft); S.put(S.poly([[fx - 1.8, fy - 1.6], [fx + 1.6, fy - 1.6], [fx + 2.8, fy + 3.2], [fx - 0.6, fy + 1.8]]), shoe, soft); }
       },
       skirt({ S, X, bob, sway }, y, wide, a, c) { for (const [x, l, col] of [[-0.9, 3.4, c], [0.9, 3.4, c], [-0.5, 5, a], [0.5, 5, a], [0, 5.8, a]]) S.put(S.poly([[X + x * wide - 2.8, y - 2.4], [X + x * wide + 2.8, y - 2.4], [X + x * wide + 2, y + l * 0.5], [X + x * (wide + 1.6) - sway * 0.3, y + l - bob * 0.4], [X + x * wide - 2, y + l * 0.5]]), col, soft); },

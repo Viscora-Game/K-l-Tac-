@@ -5,9 +5,9 @@
 
   screens.prep = (index) => {
     const st = D.stages[index], still = calm(), size = () => Object.keys(S.get().team).length, char = (id) => S.get().chars[id];
-    const canvas = h('canvas', { 'aria-hidden': 'true' }), cells = h('div'), field = h('div.field', null, canvas, cells), side = h('aside.side.panel'), ghost = h('div.ghost', { hidden: true });
+    const canvas = h('canvas', { 'aria-hidden': 'true' }), cells = h('div'), ties = G.ties(), field = h('div.field', null, canvas, cells, ties.el), side = h('aside.side.panel'), ghost = h('div.ghost', { hidden: true });
     const el = h('section.prep', null, field, side, ghost), actors = {}; // actors: ekrandaki konum ve iniş animasyonu
-    let L = null, g = null, sel = null, held = null, note = '', clock = 0, stop = null; // held: { id, px, py, cell, inside }
+    let L = null, g = null, sel = null, held = null, note = '', tab = 'stage', clock = 0, stop = null; // held: { id, px, py, cell, inside }
     const dark = new Set(st.enemies.map(([e]) => e).filter((e) => !G.bestiary.met(e))), fx = G.fx.create(() => (L ? L.p : 1)), warm = G.sprites.warmer([...st.enemies.map(([e]) => D.enemies[e].look), ...Object.keys(S.get().team).map((id) => S.lookOf(char(id)))]); // savaşın hareket kareleri oyuncu dizilim yaparken hazırlanır, savaşta takılma olmaz
 
     const spot = (id) => { const t = S.get().team[id]; return t && L.foot(homeX('ally', t.depth), t.lane); };
@@ -19,8 +19,6 @@
       land(id); if (other && other !== id) land(other); G.sfx('drop'); return true;
     }
     function bench(id) { if (size() < 2) { note = T`Sahada en az bir karakter kalmalı.`; return; } S.unplace(id); delete actors[id]; }
-
-    function suit() { const r = G.gear.equipTeam(); note = T`Ekip kuşandı: güç ${G.lang.num(r.from)} → ${G.lang.num(r.to)}`; panel(); }
 
     const drag = G.drag({
       onStart(id, e) { held = { id, touch: e.pointerType !== 'mouse' }; sel = id; note = ''; el.classList.add('dragging'); ghost.replaceChildren(G.sprites.portrait(S.lookOf(char(id)), Math.round(L.size))); panel(); },
@@ -55,18 +53,28 @@
       fill(cells, list);
     }
     const hintEl = h('p.hint', { 'aria-live': 'polite' });
-    function hint() {
+    const idle = () => { const a = G.odds.weak(st) && G.advice.best(); return a ? T`İpucu: ${a.text}` : T`Karakterini tutup istediğin karoya sürükle.`; }; // güç yetmiyorsa nasıl güçlenileceği
+    function hint() { // sürüklerken parmağın altındaki sıranın etkisi, yoksa ne yapılacağı
       const row = held && held.cell ? held.cell.depth : sel && S.get().team[sel] ? S.get().team[sel].depth : null;
-      hintEl.replaceChildren(note || (sel && row != null ? `${D.rows[row].name}: ${D.rows[row].hint}.` : sel ? T`${char(sel).name} için bir karo seç.` : T`Karakterini tutup istediğin karoya sürükle.`), !note && sel && row != null ? h('span.more', null, ' ' + D.classes[char(sel).cls].desc) : '');
+      hintEl.textContent = note || (sel && row != null ? `${D.rows[row].name}: ${D.rows[row].hint}.` : sel ? T`${char(sel).name} için bir karo seç.` : idle());
     }
+    const tags = G.regionTags(st.theme), reserves = G.reserves(st.theme, { onGrab: (e, id, scrolls) => drag.grab(e, id, scrolls), onPick(id) { note = ''; sel = sel === id ? null : id; paint(); } });
+    // Seçileni sahaya alır; takım doluysa yerini alacağı karaktere dokunulması beklenir
+    function enter(id) {
+      if (size() >= B.maxTeam) { note = T`Takım dolu. ${char(id).name} kimin yerine geçecekse ona dokun.`; return paint(); }
+      if (S.autoPlace(id)) { land(id); G.sfx('drop'); } sel = null; paint();
+    }
+    const card = () => G.pickCard(sel, { theme: st.theme, onGrow: () => go('roster', { id: sel, back: index }), onField: !S.get().team[sel] ? () => enter(sel) : size() > 1 ? () => { bench(sel); sel = null; paint(); } : null });
+    // Kısa ekranda (telefon) bölüm bilgisi ve yedekler iki sekmeye ayrılır; düzeni css/prep.css kurar
+    const tabs = () => h('div.side-tabs', { role: 'group' }, [['stage', T`Bölüm`], ['bench', `${T`Yedekler`} ${reserves.count()}`]].map(([id, name]) => h('button', { 'data-k': 'tab-' + id, 'aria-pressed': String(tab === id), onclick: () => { tab = id; panel(); } }, name)));
     function panel() {
-      const s = S.get(), t = sel && s.team[sel]; hint(); for (const id in s.team) warm.add(S.lookOf(char(id)));
-      fill(side, h('div', null, h('small.dim', null, T`Bölüm ${index + 1}`), h('h2', null, st.name)), G.odds.meter(st), G.odds.weak(st) && !sel ? G.advice.button(index, suit) : '', D.events[st.theme] ? h('p.region-event', { title: D.events[st.theme].desc }, h('b', null, D.events[st.theme].name), ' ', D.events[st.theme].desc) : '', G.passives.forTeam(st.theme), hintEl,
-        S.reserves().length ? h('h3', null, T`Yedekler`) : '', h('div.bench', null, S.reserves().map((id) => h('button.chip', { 'data-k': 'c-' + id, 'aria-pressed': String(sel === id), onpointerdown: (e) => drag.grab(e, id, side.classList.contains('scrolls')), onclick: () => { note = ''; sel = sel === id ? null : id; paint(); } },
-          G.sprites.portrait(S.lookOf(char(id)), 48), h('span', null, h('b', null, char(id).name), h('small', null, T`Sv ${G.bench.preview(char(id)).level}`)), G.passives.mark(char(id), st.theme)))),
-        ...(sel && !held ? [h('div.picked', null, h('button', { onclick: () => go('roster', { id: sel, back: index }) }, T`Geliştir`), t && size() > 1 && h('button', { onclick: () => { bench(sel); sel = null; paint(); } }, T`Yedeğe al`))] : []),
+      for (const id in S.get().team) warm.add(S.lookOf(char(id))); if (!reserves.count()) tab = 'stage';
+      hint(); tags.paint(); ties.paint(); side.dataset.tab = tab;
+      fill(side, h('div.side-head', null, h('small.dim', null, T`Bölüm ${index + 1}`), h('h2', null, st.name)), reserves.count() ? tabs() : '',
+        h('div.stage-info', null, G.odds.meter(st), tags.el),
+        reserves.el, h('div.slot', null, sel && !held && !note ? card() : hintEl), // seçilenin kartı listenin altında: açılınca dokunulan yüz yerinden oynamaz
         h('div.go', null, h('button', { onclick: () => go('map', { focus: index }) }, T`Harita`), h('button.primary', { disabled: !size(), onclick: () => go('fight', index) }, T`Savaş`)));
-      side.classList.toggle('scrolls', side.scrollHeight > side.clientHeight + 1);
+      reserves.paint(sel); // panele yerleştikten sonra: kaydırma yeri ölçüyle korunur
     }
     function paint() { if (L) buildCells(); panel(); }
 

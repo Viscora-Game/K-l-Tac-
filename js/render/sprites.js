@@ -2,7 +2,7 @@
 // gerçek paketler gelince get() içinde look + poz için sprite sheet karesi döndürmek yeterli, diğer dosyalar değişmez.
 (function () {
   const G = globalThis.G, D = G.data, cache = new Map();
-  const WALK = ['walk0', 'pass', 'walk1', 'pass'];
+  const WALK = ['walk0', 'pass', 'walk1', 'passB'];
 
   // r(x, y, w, h, renk) komutlarıyla küçük bir piksel tuvali üretir
   function make(W, H, paint) {

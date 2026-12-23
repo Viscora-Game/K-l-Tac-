@@ -1,6 +1,6 @@
 // "Sırada ne var": güç yetmediğinde ekibi en çabuk güçlendirecek tek işi önerir (dizilim ve yenilgi ekranları).
 (function () {
-  const G = globalThis.G, D = G.data, S = G.state, { h } = G.ui;
+  const G = globalThis.G, D = G.data, S = G.state;
 
   // Yenilgi sürüyorsa ekipte ikinci bir koruyucu ya da şifacı en çok işe yarayan değişikliktir: yedekte bekleyen en güçlüsü
   function helper() {
@@ -23,10 +23,7 @@
     if (s.cleared > 0 && G.shop.ready()) return { id: 'shop', text: T`Günlük sandığın hazır, ücretsiz.`, label: T`Mağazaya git`, go: () => G.app.go('shop') };
     return s.cleared > 0 ? { id: 'waves', text: T`Sonsuz nöbet altın, tecrübe ve eşya biriktirir.`, label: T`Dalgalar ve sandık`, go: () => G.app.go('endless', { chest: true }) } : null;
   }
-  // onSuit: "Ekibi kuşat" ekrandan ayrılmadan yapılır
-  function button(back, onSuit) {
-    const a = next(); if (!a) return '';
-    return h('button.advice', { 'data-k': 'advice', 'data-sfx': a.id === 'gear' && onSuit ? 'equip' : null, onclick: () => (a.id === 'gear' && onSuit ? onSuit() : a.go(back)) }, h('small', null, a.text), h('b', null, a.label));
-  }
-  G.advice = { next, button, helper };
+  // Tek öneri: hazır bekleyen güçlendirme önce gelir, sonra yedekteki yardımcı. Dizilimde yazı, yenilgide düğmeli
+  function best() { const a = next(); return !(a && ['gear', 'merge', 'star'].includes(a.id)) && helper() || a; }
+  G.advice = { next, helper, best };
 })();

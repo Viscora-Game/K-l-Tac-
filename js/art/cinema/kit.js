@@ -11,7 +11,7 @@
     }
     return { n: N, px: out };
   }
-  const WALK = ['walk0', 'pass', 'walk1', 'pass'], stand = (g, cv, x, y) => g.drawImage(cv, Math.round(x - cv.width / 2), Math.round(y - cv.height * (23 / 24)));
+  const WALK = ['walk0', 'pass', 'walk1', 'passB'], stand = (g, cv, x, y) => g.drawImage(cv, Math.round(x - cv.width / 2), Math.round(y - cv.height * (23 / 24)));
 
   const bigArt = (name, draw, pose) => P.memo(`shot:${name}:${pose}`, () => { const a = draw(pose); return P.toCanvas(a.n > 48 ? a : twice(a)); }), farArt = (kind, pose) => P.memo(`shot:far:${kind}:${pose}`, () => P.tone(P.toCanvas(G.art.character({ kind }, pose)), 0.45, 0.42));
 

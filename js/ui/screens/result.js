@@ -13,8 +13,8 @@
 
   // Yenilgide: güçlenmenin en kısa yolu ve bir önceki bölüm
   function loss(index) {
-    const a = G.advice.next(), who = !(a && ['gear', 'merge', 'star'].includes(a.id)) && G.advice.helper(); // hazır bekleyen güçlendirme önce gelir
-    return h('li.note', null, h('p', null, T`Ekibin tecrübe kazandı ama henüz yetmedi.`, ' ', who ? who.text : a && a.text), h('div.row', null, a && !who && h('button', { 'data-k': 'advice', onclick: () => a.go(index) }, a.label), index > 0 && h('button', { 'data-k': 'prev', onclick: () => go('prep', index - 1) }, T`Bölüm ${index} tekrar`)));
+    const a = G.advice.best(); // yedekteki yardımcı önerisinin düğmesi yok, aşağıdaki Dizilimi değiştir ona götürür
+    return h('li.note', null, h('p', null, T`Ekibin tecrübe kazandı ama henüz yetmedi.`, ' ', a && a.text), h('div.row', null, a && a.go && h('button', { 'data-k': 'advice', onclick: () => a.go(index) }, a.label), index > 0 && h('button', { 'data-k': 'prev', onclick: () => go('prep', index - 1) }, T`Bölüm ${index} tekrar`)));
   }
 
   screens.result = ({ index, res, units, timeout }) => {

@@ -6,7 +6,7 @@
   .prizes { grid-area: prizes; display: flex; align-items: center; gap: 8px; font-size: .8rem; } .prizes > small { white-space: nowrap; } .prizes canvas { width: 18px !important; height: 18px !important; }
 }
 @media (max-width: 900px) {
-  .side { overflow-x: hidden; } .go button { padding-inline: 2px; } .side .chip b { letter-spacing: -.5px; } .side .head { flex-wrap: wrap; gap: 0 5px; font-size: .84rem; } .side .head .tag { padding-inline: 4px; }
+  .go button { padding-inline: 2px; } .side .head { flex-wrap: wrap; gap: 0 5px; font-size: .84rem; } .side .head .tag { padding-inline: 4px; }
 }
 @media (max-width: 900px) and (max-height: 460px) { .name { font-size: .78rem; letter-spacing: -.3px; } .result .name b:first-child { max-width: 100%; } }
 @media (max-width: 720px) {

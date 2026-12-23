@@ -155,5 +155,7 @@ globalThis.G.lang.add({
   'Sandıktan ne çıkabileceğini görmek için i işaretine dokun.': 'Tap the i mark to see what a chest can hold.',
   'Altın ve elmas kendi sekmelerinde.': 'Gold and gems have their own tabs.',
   'Mağaza açık. Her gün ücretsiz bir sandığın var. Elmasını ise iyi sakla.': 'The shop is open. You get a free gift every day. Save your gems, though.',
-  'Her bölgenin savaşı değiştiren bir özelliği var. Dizilimini buna göre kur.': 'Every region has a trait that changes the battle. Build your lineup around it.',
+  'Her bölgenin savaşı değiştiren bir özelliği var. Ne yaptığını görmek için dokun, dizilimini buna göre kur.': 'Every region has a trait that changes the battle. Tap to see what it does and build your lineup around it.',
+  'Yedeklerin burada, güçlüden zayıfa sıralı. Yeşil ok bu bölgede güçlü olanı gösterir. Sahaya sürükle ya da dokunup Sahaya al de.': 'Your reserves are here, strongest first. A green arrow marks who is strong in this region. Drag one to the field, or tap and press Field.',
+  'Bazı ırklar iyi geçinir, bazıları geçinemez. Kalp takımı biraz güçlendirir, kırık kalp biraz zayıflatır. Nedenini görmek için simgeye dokun.': 'Some races get along and some do not. A heart makes the team a little stronger, a broken heart a little weaker. Tap the badge to see why.',
 });

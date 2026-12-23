@@ -8,7 +8,7 @@
     for (const [i, x] of [-8, -3, 2, 7].entries()) { const o = (i % 2 ? st : -st) * 0.7; S.put(S.or(S.seg(X + x, 36, X + x - 3 + o, 31, 2.2), S.seg(X + x - 3 + o, 31, X + x - 6 + o, 44, 2)), dark); }
     // kuyruk: boğum boğum yükselir, vuruşta öne uzanır
     const P = []; for (let i = 0; i <= 6; i++) { const q = i / 6, k = 1 - q; P.push([k * k * root[0] + 2 * k * q * (mid[0] - 4) + q * q * sting[0], k * k * root[1] + 2 * k * q * (mid[1] - 4) + q * q * sting[1]]); }
-    P.forEach(([x, yy], i) => S.put(S.el(x, yy, 4.4 - i * 0.35, 4 - i * 0.3), i % 2 ? dark : shell)); const [sx, sy] = P[6], a = atk ? 1 : 0; S.put(S.el(sx, sy, 3.4, 3.4), glow); S.put(S.poly(a ? [[sx + 1, sy - 2], [sx + 7, sy + 4], [sx - 1, sy + 3]] : [[sx + 1, sy - 2], [sx + 8, sy + 1], [sx + 4, sy + 6], [sx + 1, sy + 2]]), BONE);
+    P.forEach(([x, yy], i) => S.put(S.el(x, yy, 4.4 - i * 0.35, 4 - i * 0.3), i % 2 ? dark : shell)); const [sx, sy] = P[6], a = atk ? 62 : 24, W = G.pix.limbs.hinge(S, [sx, sy], a), tip = (u, v) => [sx + Math.cos(a * Math.PI / 180) * u - Math.sin(a * Math.PI / 180) * v, sy + Math.sin(a * Math.PI / 180) * u + Math.cos(a * Math.PI / 180) * v]; S.put(S.el(sx, sy, 3.4, 3.4), glow); W.put(S.poly([tip(1.4, -2.8), tip(9, 0.6), tip(1.4, 2.8)]), BONE);
     for (const [x, r, h] of [[-11, 4.6, 4.2], [-6, 5.4, 5.4], [0, 5.8, 6.2]]) { S.put(S.el(X + x, 35 + y, r, h), shell); S.put(S.el(X + x, 35 + y + h - 1.6, r * 0.6, 1.2), dark, in_); } // üst üste binen kabuk halkaları
     G.pix.limbs.joint(S, [X + 5, 37 + y], [X + 12, 41 + y], [X + 16, 38 + y], 3, dark); S.put(S.cut(S.el(X + 18, 38 + y, 4.4, 3.4), S.poly([[X + 18, 37.6 + y], [X + 25, 35 + y], [X + 25, 40 + y]])), dark); S.put(S.el(X + 8, 34 + y, 6.4, 6), G.pix.blend(shell, '#ffffff', 0.1));
     // kıskaçlar

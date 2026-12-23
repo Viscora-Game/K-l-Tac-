@@ -35,5 +35,10 @@
     if (calm() || !el || !el.animate) return;
     el.animate([{ opacity: 0, transform: `translateX(${Math.sign(dir) * 26}px)` }, { opacity: 1, transform: 'none' }], { duration: ms, easing: 'cubic-bezier(.2,.8,.3,1)' });
   }
-  G.ui = { h, calm, wait, loop, fill, slide };
+  // Açılır açıklama: box dışına dokununca close() çalışır; ekran değişince dinleme kendiliğinden biter. Dönen fonksiyon dinlemeyi bırakır
+  function outside(box, close) {
+    const off = () => document.removeEventListener('click', on, true), on = (e) => { if (!box.isConnected) return off(); if (!box.contains(e.target)) { off(); close(); } };
+    document.addEventListener('click', on, true); return off;
+  }
+  G.ui = { h, calm, wait, loop, fill, slide, outside };
 })();

@@ -23,7 +23,7 @@
   function humanoid(race, cls, arm, pose, o = {}) {
     const S = pad(48), B = { ...BUILD[race], ...o.build }, skin = o.skin || SKIN[race], hair = o.hair || HAIR[race], [A, C, T] = o.pal || (o.alt && ALT[cls]) || OUTFIT[cls];
     const atk = pose === 'attack', walk = pose.startsWith('walk'), second = pose.endsWith('1'), wind = pose === 'windup', cast = pose === 'cast', rec = pose === 'recover', hat = o.hat !== false, hurt = pose === 'hurt', bob = second ? 1 : 0;
-    const u = B.u + (pose === 'pass' ? -1 : bob), X = 21 + (wind ? -2 : hurt ? -3 : cast || rec ? 1 : 0) + (atk ? ({ bow: -1, axe: -3, mace: -5, hammer: -6, sword: -3, spear: -3 }[arm] ?? 0) : 0), w = B.w, bones = race === 'bone', robe = ['mage', 'cleric', 'cult', 'shaman'].includes(cls), kin = RACES[race], plated = ['warrior', 'guardian', 'king'].includes(cls);
+    const u = B.u + (pose.startsWith('pass') ? -1 : bob), X = 21 + (wind ? -2 : hurt ? -3 : cast || rec ? 1 : 0) + (atk ? ({ bow: -1, axe: -3, mace: -5, hammer: -6, sword: -3, spear: -3 }[arm] ?? 0) : 0), w = B.w, bones = race === 'bone', robe = ['mage', 'cleric', 'cult', 'shaman'].includes(cls), kin = RACES[race], plated = ['warrior', 'guardian', 'king'].includes(cls);
     const hip = 34 + (B.hip || 0) + Math.min(4, Math.max(0, B.u) * 0.7), sh = 27 + u, hy = 17 + u, H = X + 1; // H, hy: baş merkezi; sh: omuz
     const hem = 45 - ((kin && kin.hover) || 0), soft = { skin: true }; // hem: eteğin bittiği satır
     const step = walk ? (second ? -4 : 4) : atk ? 3 : wind ? -1 : hurt ? 2 : rec ? 2 : 0;
@@ -46,12 +46,14 @@
     // kollar: uzak kol gövdenin arkasında kalır, yalnız eli silahın üstünde; yakın kol gövdenin önünde
     const cuff = bones || sleeve === skin ? null : cls === 'cleric' ? T : C, limb = { w: B.arm, sleeve, cuff, skin: bones && cls !== 'king' ? BONE : cls === 'king' ? T : skin, hand: bones ? 1.6 : B.arm > 4.5 ? 2.6 : race === 'fae' ? 1.9 : 2.2 };
     const far = [X + w - 2, sh + 0.6], drawn = wind || cast || atk, bow = arm === 'bow', two = arm === 'lute' || arm === 'spear', [dx, dy, deg] = bow ? [6 + (atk || wind ? 1 : 0), drawn ? 1 : 3, 0] : limbs.hold(pose, arm === 'none' ? 'dagger' : arm);
-    const hand = bow ? [X + w + dx, sh + dy] : [X + w + dx + (walk && arm !== 'axe' ? step * 0.3 : 0) + (o.foe && wind && (dy < 0 || arm === 'staff') ? 3 : 0), sh + dy];
+    const hand = bow ? [X + w + dx, sh + dy] : [X + w + dx + (walk && arm !== 'axe' ? step * -0.3 : 0) + (o.foe && wind && (dy < 0 || arm === 'staff') ? 3 : 0), sh + dy];
+    const arming = () => weapon(S, arm, hand[0], hand[1], deg, { steel: o.kind === 'skeleton' ? '#a59a8c' : o.kind === 'smith' ? '#d2703a' : cls === 'king' ? '#c9b7dd' : o.steel, long: cls === 'king' ? 1.12 : 1, orb: o.orb ? o.orb : cls === 'cult' ? '#c25be0' : null });
+    if (!bow && !two) arming(); // silah uzak elde: sapı kolun, ucu başın arkasında kalır
     limbs.arm(S, far, bow ? [(far[0] + hand[0]) / 2, (far[1] + hand[1]) / 2 + (atk || wind ? 0 : 1.4)] : dy < 0 ? [X + w + 3.4, sh - 0.6] : [(far[0] + hand[0]) / 2 + (atk ? 0 : 0.8), (far[1] + hand[1]) / 2 + (atk ? 0.6 : 1.8)], hand, limb);
     if (plated) S.put(S.el(X + w - 1.6, sh - 1, 3, 2.6), cls === 'warrior' ? A : T);
-    const near = arm === 'lute' ? [X + w - 4.6 + (atk || cast ? 1.4 : bob * 0.8), sh + 8.6 + (atk ? 1.6 : -bob)] : arm === 'spear' && (atk || wind) ? [hand[0] - 9, hand[1] + (atk ? 0.4 : 1.4)] : bow ? [wind || cast ? X + 1 : atk ? X - 2 : X + 6, sh + (drawn ? 2 : 4)] : atk ? [X - w - 2.5, sh + 7] : wind ? [X - w + 3, sh + 8] : [X - w + 1.6 + (walk ? step * -0.8 : 0), sh + 9.6];
+    const bowSize = race === 'goblin' ? 0.72 : 1, near = arm === 'lute' ? [X + w - 4.6 + (atk || cast ? 1.4 : bob * 0.8), sh + 8.6 + (atk ? 1.6 : -bob)] : arm === 'spear' && (atk || wind) ? [hand[0] - (atk ? 12 : 9), hand[1] + (atk ? 0.6 : 1.4)] : bow ? [wind || cast ? hand[0] - 3.2 - 7 * bowSize : atk ? X - 2 : X + 6, sh + (drawn ? 1.2 : 4)] : cls === 'guardian' ? [X - 5 + (atk ? -2 : wind ? 2 : walk ? step * 0.25 : 0), sh + 7] : atk ? [X - w - 2.5, sh + 7] : wind ? [X - w + 3, sh + 8] : [X - w + 1.6 + (walk ? step * 0.8 : 0), sh + 9.6];
     function nearArm() {
-      const elbow = bow || two && (arm === 'lute' || atk || wind) ? [X - w + (near[0] - X) * 0.2, sh + 5.4] : atk ? [X - w - 2, sh + 2.6] : [X - w - 0.6 + (walk ? step * -0.3 : 0), sh + 5];
+      const elbow = bow && drawn ? [X - w - 1, sh + 3.4] : bow || two && (arm === 'lute' || atk || wind) ? [X - w + (near[0] - X) * 0.2, sh + (arm === 'spear' ? 6.6 : 5.4)] : atk ? [X - w - 2, sh + 2.6] : [X - w - 0.6 + (walk ? step * 0.3 : 0), sh + 5];
       limbs.arm(S, [X - w + (bones ? 0.6 : 2.2), sh + 0.6], elbow, near, limb);
       if (plated) { S.put(S.cut(S.el(X - w + 1.8, sh + 0.8, 4, 4.2), S.box(0, sh + 1.4, 48, 20)), cls === 'warrior' ? A : T); S.dot(X - w + 1, sh, blend(cls === 'warrior' ? A : T, INK_HEX, 0.35), 3, 1); } // omuzluk: kolun başını örten yarım kubbe
     }
@@ -170,12 +172,11 @@
 
     // silah ve onu kavrayan eller
     if (!two) nearArm();
-    if (bow) weapon(S, 'bow', hand[0], hand[1], 0, { pull: wind || cast ? 6 : 0, wood: bones ? '#6e5a4c' : null, size: race === 'goblin' ? 0.72 : 1 });
-    else weapon(S, arm, hand[0], hand[1], deg, { steel: o.kind === 'skeleton' ? '#a59a8c' : o.kind === 'smith' ? '#d2703a' : cls === 'king' ? '#c9b7dd' : o.steel, long: cls === 'king' ? 1.12 : 1, orb: o.orb ? o.orb : cls === 'cult' ? '#c25be0' : null });
-    if (two) nearArm();
+    if (bow) weapon(S, 'bow', hand[0], hand[1], 0, { pull: wind || cast ? 6 : 0, wood: bones ? '#6e5a4c' : null, size: bowSize });
+    if (two) { arming(); nearArm(); }
     S.put(S.el(...hand, limb.hand), limb.skin, soft); if (bow && drawn) S.put(S.el(...near, limb.hand), limb.skin, soft);
     if (cls === 'guardian') { // kalkan: yakın elde, gövdenin yanında; bacaklar görünür kalır
-      const kx = X - 5 + (atk ? -2 : wind ? 2 : walk ? step * -0.25 : 0), ky = sh, shd = (d) => S.poly([[kx - 7 + d, ky + d], [kx + 6 - d, ky + d], [kx + 6 - d, ky + 8], [kx - 0.5, ky + 14.6 - d * 1.4], [kx - 7 + d, ky + 8]]);
+      const kx = X - 5 + (atk ? -2 : wind ? 2 : walk ? step * 0.25 : 0), ky = sh, shd = (d) => S.poly([[kx - 7 + d, ky + d], [kx + 6 - d, ky + d], [kx + 6 - d, ky + 8], [kx - 0.5, ky + 14.6 - d * 1.4], [kx - 7 + d, ky + 8]]);
       S.put(shd(0), T); S.put(shd(2), o.alt ? '#8c2c34' : C); S.put(S.poly([[kx - 0.5, ky + 3], [kx + 2, ky + 6.4], [kx - 0.5, ky + 10.4], [kx - 3, ky + 6.4]]), T);
     }
     if (o.front) o.front(m);

@@ -15,7 +15,7 @@
     }
     if (type === 'dagger') { S.put(seg(-3, 2, 2), LEATHER); S.put(poly([2, -1.7], [9, -1.5], [12, 0], [9, 1.6], [2, 1.7]), steel); S.put(poly([1, -3], [2.7, -3], [2.7, 3], [1, 3]), GOLD); }
     if (type === 'axe') {
-      S.put(seg(-7, 17, 2.2), WOOD);
+      S.put(seg(-5.4, 17, 2.2), WOOD);
       S.put(poly([8, 1], [6, 6], [6.5, 9], [12, 10], [17.5, 9], [18, 6], [15.5, 1]), steel); S.put(poly([10, -1], [9, -4], [14, -4], [13.5, -1]), steel);
       S.put(seg(8, 15.5, 1.1, 8.6), '#f0f5fa', { flat: true, line: false });
     }
@@ -31,7 +31,7 @@
     if (type === 'bow') { // yön: okun gittiği taraf
       const q0 = o.size || 1, pts = []; for (let i = -10; i <= 10; i++) pts.push([3.5 - (i / 10) ** 2 * 7 * q0, i * 1.35 * q0]);
       const pull = o.pull || 0, tx = 3.8 - 7 * q0, tipA = P(tx, -13 * q0), tipB = P(tx, 13 * q0), mid = P(tx - pull, 0);
-      S.put(S.or(S.seg(...tipA, ...mid, 1), S.seg(...mid, ...tipB, 1)), '#efe8d2', { flat: true, line: false });
+      const thin = pull ? 1.4 : 1; S.put(S.or(S.seg(...tipA, ...mid, thin), S.seg(...mid, ...tipB, thin)), '#efe8d2', { flat: true, line: false });
       if (o.pull) { S.put(seg(-3 - pull, 9, 1.2), '#d8b483', { flat: true }); S.put(poly([8, -2], [12, 0], [8, 2]), STEEL); }
       S.put(S.or(...pts.slice(1).map((q, i) => S.seg(...P(...pts[i]), ...P(...q), 2.3))), o.wood || '#9a6236'); S.put(seg(2, 5, 4), LEATHER);
     }

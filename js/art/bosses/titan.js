@@ -18,7 +18,7 @@
     S.put(S.or(S.el(X + 5, 84 + y, 7.4, 7), S.box(X + 1, 88 + y, 8, 6)), BONE); for (const k of [2, 8]) S.put(S.el(X + k, 84 + y, 2, 2.4), INKY, flat); for (const k of [3, 6]) S.put(S.seg(X + k, 91 + y, X + k, 94 + y, 1), INKY, flat);
     S.put(S.seg(X - 24, 44 + y, X + 20, 80 + y, 5), '#4b3222'); S.put(S.box(X - 4, 58 + y, 7, 7), TRIM);
     // sopa ve ön kol
-    const e = atk ? [X + 38, 58] : up ? [X + 43, 56] : [X + 37, 66 + y], f = atk ? [X + 44, 70] : up ? [X + 48, 42] : [X + 45, 76 + y], a = (atk ? 58 : up ? -128 : -72) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), at = (u, v) => [f[0] + u * c - v * s, f[1] + u * s + v * c];
+    const e = atk ? [X + 38, 58] : up ? [X + 43, 56] : [X + 37, 66 + y], f = atk ? [X + 44, 70] : up ? [X + 51, 44] : [X + 45, 76 + y], a = (atk ? 58 : up ? -92 : -72) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), at = (u, v) => [f[0] + u * c - v * s, f[1] + u * s + v * c];
     const W = spin(S, f, a); W.put(S.poly([at(-14, -3), at(12, -4), at(30, -8.6), at(43, -8), at(46, 0), at(43, 8), at(30, 8.6), at(12, 4), at(-14, 3)]), '#8a5d38'); for (const [u, v] of [[18, 5.4], [36, 8.4]]) W.put(S.seg(...at(u, -v), ...at(u, v), 4.4), iron);
     for (const [u, v, d] of [[27, -8, -1], [27, 8, 1], [41, -8, -1], [41, 8, 1]]) W.put(S.poly([at(u - 3, v), at(u, v + d * 8), at(u + 3, v)]), '#d5dce6');
     const on = (q) => [e[0] + (f[0] - e[0]) * q, e[1] + (f[1] - e[1]) * q]; S.put(S.or(S.seg(X + 25, 48 + y, ...e, 15), S.seg(...e, ...f, 13)), skin); S.put(S.seg(...on(0.35), ...on(0.7), 14.6), iron); S.put(S.el(...f, 8.4, 7.6), skin); for (const k of [-3.4, 0.4, 4]) S.put(S.seg(f[0] + k, f[1] + 1, f[0] + k + 0.8, f[1] + 5.6, 1.2), shade, flat);
