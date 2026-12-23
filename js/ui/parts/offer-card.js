@@ -10,17 +10,18 @@
     return h('div.odds-box', null, sure && h('p.sure', { style: { color: sure.color } }, T`İlk eşya en az ${sure.name}`), h('small.dim', null, sure ? T`Diğer ${o.items - 1} eşyanın çıkma oranı` : T`Her eşyanın çıkma oranı`),
       h('div.odds-bar', { 'aria-hidden': 'true' }, keys.map((r) => h('i', { style: { flexGrow: String(pct(r)), background: color(r) } }))), h('ul.odds-row', null, keys.map((r) => h('li', { style: { color: color(r) } }, D.rarities[r].name, ' ', h('b', null, T`%${pct(r)}`)))));
   }
-  G.offerInfo = (o, onClose) => h('div.camp-box.panel.offer-info', { role: 'dialog', 'aria-label': o.name }, h('header', null, P.ui('box-' + o.art, 64), h('div', null, h('h2', null, o.name), h('p.dim', null, o.desc))), inside(o), o.odds && odds(o), h('button.primary', { 'data-k': 'info-ok', onclick: onClose }, T`Tamam`));
+  G.offerInfo = (o, onClose) => h('div.camp-box.panel.offer-info', { role: 'dialog', 'aria-label': o.name }, h('header', null, P.ui('box-' + o.art, 64), h('div', null, h('h2', null, o.name), h('p.dim', null, o.cost.ad && G.ads.free() ? T`Günde üç kez açabilirsin.` : o.desc))), !!(o.items || o.shards || o.gold || o.gems) && inside(o), o.odds && odds(o), h('button.primary', { 'data-k': 'info-ok', onclick: onClose }, T`Tamam`));
 
-  // on: { info(o), buy(o), watch(o), short(birim) }. Dönen: { el, tick } (tick yalnız geri sayan kartta)
+  // on: { info(o), buy(o), watch(o), pay(o), short(birim) }. Dönen: { el, tick } (tick yalnız geri sayan kartta)
   G.offerCard = function (o, on) {
     const q = G.shop.quote(o.id), art = P.ui('box-' + o.art, 96); let foot, tick = null;
-    if (q.left) { const time = h('b', null, clock(q.left)); tick = (left) => { time.textContent = clock(left); }; foot = h('div.wait', { role: 'timer' }, h('small', null, q.unit === 'ad' ? T`Yeni haklara kalan` : T`Yeni hediyeye kalan`), time); }
-    else if (q.unit === 'ad') { const ready = G.ads.ready(); foot = h('button.buy' + (ready ? '.primary' : ''), { 'data-k': o.id, disabled: !ready, onclick: () => on.watch(o) }, ready ? T`Reklam izle` : T`Reklam yükleniyor`, h('small', null, `${q.more}/${o.cost.ad}`)); }
+    if (q.unit === 'real') { const price = G.iap.price(o.cost.real); foot = G.iap.has(o.cost.real) ? h('div.wait', null, h('b', null, T`Sende var`)) : h('button.buy' + (price ? '.primary' : ''), { 'data-k': o.id, disabled: !price || G.iap.busy(), onclick: () => on.pay(o) }, price || T`Fiyat yükleniyor`); }
+    else if (q.left) { const time = h('b', null, clock(q.left)); tick = (left) => { time.textContent = clock(left); }; foot = h('div.wait', { role: 'timer' }, h('small', null, q.unit === 'ad' ? T`Yeni haklara kalan` : T`Yeni hediyeye kalan`), time); }
+    else if (q.unit === 'ad') { const ready = G.ads.ready(); foot = h('button.buy' + (ready ? '.primary' : ''), { 'data-k': o.id, disabled: !ready, onclick: () => on.watch(o) }, ready ? (G.ads.free() ? T`Ücretsiz aç` : T`Reklam izle`) : T`Reklam yükleniyor`, h('small', null, `${q.more}/${o.cost.ad}`)); }
     else if (q.unit === 'free') foot = h('button.buy.primary', { 'data-k': o.id, onclick: () => on.buy(o) }, T`Ücretsiz aç`);
     else foot = h('button.buy' + (q.ok ? '.primary' : '.short'), { 'data-k': o.id, title: q.ok ? null : q.unit === 'gems' ? T`Elmasın yetmiyor` : T`Altının yetmiyor`, onclick: () => (q.ok ? on.buy(o) : on.short(q.unit)) }, P.ui(q.unit === 'gems' ? 'gem' : 'coin', 24), num(q.price)); // yetmeyince nereden bulunacağına götürür
-    const face = [art, h('b', null, o.name)], plain = o.tab === 'gold'; // altın kartında gizli bilgi yok: miktar doğrudan yazar
+    const face = [art, h('b', null, o.name)], coins = o.tab === 'gold', plain = coins || (q.unit === 'real' && o.gems); // altın ve elmas kartında gizli bilgi yok: miktar doğrudan yazar
     return { o, tick, el: h('li.offer.panel' + (q.unit === 'free' && q.ok ? '.gift' : ''), { style: `--tint: ${o.tint}` },
-      plain ? h('div.face', null, face, h('span.amount', null, P.ui('coin', 24), num(G.shop.goldOf(o.gold)))) : h('button.face', { 'data-k': 'i-' + o.id, 'aria-label': T`${o.name}: içinde ne var?`, onclick: () => on.info(o) }, face, h('i.i-mark', { 'aria-hidden': 'true' }, 'i')), foot) };
+      plain ? h('div.face', null, face, h('span.amount', null, P.ui(coins ? 'coin' : 'gem', 24), num(coins ? G.shop.goldOf(o.gold) : o.gems))) : h('button.face', { 'data-k': 'i-' + o.id, 'aria-label': T`${o.name}: içinde ne var?`, onclick: () => on.info(o) }, face, h('i.i-mark', { 'aria-hidden': 'true' }, 'i')), foot) };
   };
 })();

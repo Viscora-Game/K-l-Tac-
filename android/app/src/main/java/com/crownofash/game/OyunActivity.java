@@ -47,6 +47,7 @@ public class OyunActivity extends Activity {
   private Hesap hesap;
   private Olcum olcum;
   private Reklam reklam;
+  private Alim alim;
   private Degerlendirme degerlendirme;
 
   @Override protected void onCreate(Bundle b) {
@@ -57,6 +58,7 @@ public class OyunActivity extends Activity {
     hesap = new Hesap(this, this::cevapla);
     olcum = new Olcum(this);
     reklam = new Reklam(this, this::cevapla);
+    alim = new Alim(this, this::cevapla);
     degerlendirme = new Degerlendirme(this, this::cevapla);
     kutu = new FrameLayout(this);
     setContentView(kutu);
@@ -145,13 +147,13 @@ public class OyunActivity extends Activity {
     kutu.addView(hata = l);
   }
 
-  // Hesap ve reklam işlerinin sonucu oyuna döner (js/core/bridge.js)
+  // Hesap, reklam ve satın alma işlerinin sonucu oyuna döner (js/core/bridge.js)
   private void cevapla(String is, boolean oldu, String veri, String surum) {
     String js = "typeof bulutCevap==='function'&&bulutCevap(" + JSONObject.quote(is) + "," + oldu + "," + JSONObject.quote(veri) + "," + JSONObject.quote(surum) + ")";
     runOnUiThread(() -> { if (!isDestroyed()) web.evaluateJavascript(js, null); });
   }
 
-  /** Oyunun çağırabildikleri (kullanan yerler: cloud.js, ads.js, review.js, cloud-box.js, state.js, backup.js, screen-lock.js, back-key.js). */
+  /** Oyunun çağırabildikleri (kullanan yerler: cloud.js, ads.js, iap.js, review.js, cloud-box.js, state.js, backup.js, screen-lock.js, back-key.js). */
   private class Kopru {
     // Kaydın kopyası. Android bu dosyayı oyuncunun kendi Google yedeğine alır (res/xml/yedek_kurallari.xml), uygulama yeniden kurulunca geri koyar
     private final File kayit = new File(getFilesDir(), "kayit.json"), yeni = new File(getFilesDir(), "kayit.yeni");
@@ -181,6 +183,10 @@ public class OyunActivity extends Activity {
     @JavascriptInterface public void reklamGoster(String tur) { runOnUiThread(() -> reklam.goster(tur)); }
     @JavascriptInterface public boolean reklamIzni() { return reklam.izinSecenegi(); }
     @JavascriptInterface public void reklamIzniAc() { runOnUiThread(reklam::izinAc); }
+    @JavascriptInterface public void alimUrunler(String json) { runOnUiThread(() -> alim.urunler(json)); }
+    @JavascriptInterface public void alimYap(String urun) { runOnUiThread(() -> alim.yap(urun)); }
+    @JavascriptInterface public void alimListe() { runOnUiThread(alim::liste); }
+    @JavascriptInterface public void alimBitir(String jeton, boolean tuket) { runOnUiThread(() -> alim.bitir(jeton, tuket)); }
     @JavascriptInterface public void degerlendirHazirla() { runOnUiThread(degerlendirme::hazirla); }
     @JavascriptInterface public void degerlendir() { runOnUiThread(degerlendirme::sor); }
     @JavascriptInterface public void olay(String ad, String json) { olcum.olay(ad, json); }
@@ -230,5 +236,5 @@ public class OyunActivity extends Activity {
   @Override public void onWindowFocusChanged(boolean odak) { super.onWindowFocusChanged(odak); if (odak) tamEkran(); }
   @Override protected void onPause() { web.onPause(); reklam.durakla(); super.onPause(); }
   @Override protected void onResume() { super.onResume(); web.onResume(); reklam.devam(); }
-  @Override protected void onDestroy() { kutu.removeAllViews(); web.destroy(); super.onDestroy(); }
+  @Override protected void onDestroy() { alim.kapat(); kutu.removeAllViews(); web.destroy(); super.onDestroy(); }
 }

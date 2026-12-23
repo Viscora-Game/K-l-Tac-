@@ -10,7 +10,7 @@
   const keep = () => { try { if (meta) localStorage.setItem(KEY, JSON.stringify(meta)); else localStorage.removeItem(KEY); } catch (e) { /* kayıt alanı yok */ } };
   const who = () => { try { return (app() && JSON.parse(app().hesap() || 'null')) || null; } catch (e) { return null; } };
   const tell = (s) => { state = s; if (G.cloud.onChange) G.cloud.onChange(s); };
-  const safe = () => !(G.ads && G.ads.busy()) && (!G.cloud.canSwap || G.cloud.canSwap()); // savaşın ya da reklamın ortasında kayıt değiştirilmez
+  const safe = () => !(G.ads && G.ads.busy()) && !(G.iap && G.iap.busy()) && (!G.cloud.canSwap || G.cloud.canSwap()); // savaşın, reklamın ya da ödemenin ortasında kayıt değiştirilmez
   const plain = (v) => JSON.stringify({ ...v, settings: 0, campAt: 0, quest: 0, wave: { ...v.wave, at: 0 } });
 
   S.onSave = () => {
@@ -52,8 +52,8 @@
     app, who, sync, flush, settle: () => { if (late) sync(); }, clash: () => clash, state: () => state, onChange: null, canSwap: null,
     // Çakışmada seçim: 'bulut' oradaki kaydı alır, 'cihaz' buradakini onun yerine yükler
     async choose(side) {
-      const c = clash; if (!c) return; if (side === 'bulut') return take(c.save, c.version);
-      clash = null; meta.version = c.version; meta.dirty = true; keep(); await flush();
+      const c = clash; if (!c) return; if (side === 'bulut') { const more = G.iap.carry(S.get(), c.save); take(c.save, c.version); if (more) S.save(); G.iap.settle(); return; }
+      clash = null; meta.version = c.version; meta.dirty = true; keep(); if (G.iap.carry(c.save, S.get())) S.save(); await flush(); G.iap.settle();
     },
     async signIn() { const r = await ask('girisYap'); if (r.ok) await sync(); return r; },
     async signOut() { await flush(); await ask('cikisYap'); meta = clash = null; keep(); },
@@ -62,7 +62,7 @@
       while (busy) await new Promise((ok) => setTimeout(ok, 50)); busy = true;
       try { const r = await ask('hesapSil'); if (r.ok) { meta = clash = null; keep(); } return r; } finally { busy = false; }
     },
-    start() { if (!app()) return; document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); else sync(); }); sync(); },
+    async start() { if (!app()) return; document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); else sync(); }); await sync(); },
   };
   // Oyun ölçümü: hangi bölümde takılındığı gibi adsız sayılar. Uygulama dışında ve kapatılınca hiçbir şey göndermez
   G.track = (name, data) => { const a = globalThis.KulApp; if (a && a.olay) a.olay(name, JSON.stringify(data || {})); };

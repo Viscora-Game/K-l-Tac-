@@ -14,6 +14,7 @@
   // Teklifin şu anki durumu: { price, unit, left (ms), ok, more: bugün kalan reklam hakkı }
   function quote(id, now = Date.now()) {
     const s = S.get(), { cost } = find(id);
+    if (cost.real) return { unit: 'real', price: 0, left: 0, ok: false }; // gerçek para: core/iap.js satar
     if (cost.free) { // saat ileri alınıp geri çevrildiyse alım bugüne sayılır: sonsuza dek kilitlenmez
       const at = Math.min(now, (s.shopAt || {})[id] || 0), left = at >= day(now, 0) ? day(now, 24) - now : 0; return { unit: 'free', price: 0, left, ok: !left };
     }

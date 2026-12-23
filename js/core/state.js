@@ -33,7 +33,11 @@
   }
   // Yedekten gelen (js/core/backup.js'in süzdüğü) kaydı yerine koyar
   function restore(v) { store.save(v); init(); save(); }
-  function reset() { const settings = s.settings; store.clear(); s = fresh(); s.settings = settings; if (G.state.onReset) G.state.onReset(); }
+  function reset() {
+    const { settings, bought, gems } = s; store.clear(); s = fresh(); s.settings = settings;
+    if (bought) { s.bought = bought; s.gems = Math.min(gems, bought.reduce((a, b) => a + b.n, 0)); store.save(s); } // parayla alınıp harcanmamış elmas yeni oyuna geçer
+    if (G.state.onReset) G.state.onReset();
+  }
 
   // --- Karakterler ---
   const isClassAllowed = (race, cls) => !!D.races[race] && D.races[race].classes.includes(cls);

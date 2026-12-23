@@ -4,7 +4,7 @@
   const { pad, GOLD, STEEL, blend } = G.pix, flat = { line: false }, COIN = '#f0b840', SHINE = '#fff0b8', GLOWING = '#ffd24a';
   const dark = (c, k = 0.3) => blend(c, '#17121f', k), light = (c, k = 0.2) => blend(c, '#ffffff', k);
   const coins = (S, list) => { for (const [x, y] of list) { S.put(S.el(x, y, 2.6, 2), COIN); S.dot(Math.round(x), Math.round(y) - 1, SHINE, 1, 1); } };
-  const gem = (S, x, y, r, c) => { S.put(S.poly([[x - r, y - r * 0.3], [x - r * 0.5, y - r], [x + r * 0.5, y - r], [x + r, y - r * 0.3], [x, y + r]]), c); S.dot(Math.floor(x - r * 0.4), Math.floor(y - r * 0.6), '#ffffff', 1, 1); };
+  const GEM = '#4fc4e0', gem = (S, x, y, r, c) => { S.put(S.poly([[x - r, y - r * 0.3], [x - r * 0.5, y - r], [x + r * 0.5, y - r], [x + r, y - r * 0.3], [x, y + r]]), c); S.dot(Math.floor(x - r * 0.4), Math.floor(y - r * 0.6), '#ffffff', 1, 1); };
 
   const BANDS = [7, 23]; // iki dikey kuşağın yeri
   // Gövde: tahta aralıkları, kuşaklar, perçinler ve ayaklar
@@ -80,6 +80,10 @@
     'sack-open'(S) { bag(S, '#8a5a78', true, true); coins(S, [[4, 28.4], [28, 28.6]]); },
     hoard(S) { opened(S, KINDS.royal, () => { S.put(S.el(16, 15, 11, 7.4), COIN); coins(S, [[8, 14], [12, 11.4], [16.4, 9.4], [20.6, 11.6], [24, 14], [14.4, 14.2], [18.8, 14.4]]); gem(S, 21.4, 9, 2.4, '#4fc4e0'); }); coins(S, [[3, 29.4], [29, 29]]); },
     'hoard-open'(S) { BOX.hoard(S); },
+    pouch(S) { bag(S, '#3f6f9c', false); S.put(S.el(16, 22.4, 5, 5), '#3f6f9c', flat); gem(S, 16, 22, 4.6, GEM); gem(S, 4.6, 27.4, 2.6, GEM); },
+    casket(S) { opened(S, KINDS.plate, () => { for (const [x, y, r] of [[9, 13, 3], [23, 13, 3], [16, 11.6, 4.4], [12.4, 14.6, 2.6], [20, 14.6, 2.6]]) gem(S, x, y, r, GEM); }); },
+    vault(S) { opened(S, KINDS.golden, () => { for (const [x, y, r] of [[7.6, 13, 3], [24.4, 13, 3], [11.6, 9.4, 3.4], [20.6, 9.4, 3.4], [16, 6, 4], [16, 13, 4]]) gem(S, x, y, r, GEM); }); gem(S, 4, 28, 2.8, GEM); gem(S, 28, 28, 2.8, GEM); },
+    noads(S) { const P = S.put; P(S.or(S.box(11, 25, 10, 3), S.box(14, 22, 4, 5)), '#56606f'); P(S.box(2, 4, 28, 20), '#8a93a3'); P(S.box(4, 6, 24, 16), '#241c30', flat); P(S.poly([[12, 9], [21, 14], [12, 19]]), '#e8edf2', flat); P(S.seg(5, 26, 27, 2, 3.4), '#e2553d'); },
   };
   (G.uiArt = G.uiArt || {}).box = (name) => { const S = pad(32); BOX[name](S); return S.finish(); };
 })();

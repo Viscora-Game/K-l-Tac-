@@ -1,9 +1,9 @@
-// Elmas ve mağaza. Gerçek para yok: ileride eklenecek teklifler D.shop listesine yeni bir cost türü ve tab: 'gems' ile girer, kartları kendiliğinden çizilir.
+// Elmas ve mağaza.
 (function () {
   const D = globalThis.G.data;
   D.gems = { boss: 15, elite: 5 }; // ilk geçişte bölüm türüne göre; dalga rekorları data/endless.js'te
   // tab: mağaza bölümü (chest | gold | gems). tint: karttaki ışığın rengi
-  // cost: { gold: katı } son geçilen bölümün altınının katı | { gems: n } | { free: 'day' } günde bir, gece yarısı yenilenir | { ad: n } reklam izleyerek günde n kez, yalnız Android uygulamasında
+  // cost: { gold: katı } son geçilen bölümün altınının katı | { gems: n } | { free: 'day' } günde bir, gece yarısı yenilenir | { ad: n } reklam izleyerek günde n kez, yalnız Android uygulamasında | { real: ürün } Google Play ödemesi; ürün adı Play Console'dakiyle aynıdır, fiyat oradan gelir
   // slots: yalnız bu yuvaların eşyaları çıkar (yoksa hepsi)
   // odds: eşya başına nadirlik olasılıkları (toplamı 1). sure: ilk eşyanın en düşük nadirliği. shards: karakter parçası [en az, en çok]. gold: son bölümün altınının katı, sayı ya da [en az, en çok]. gems: elmas
   D.shop = [
@@ -19,5 +19,9 @@
     { id: 'purse',  tab: 'gold',  name: 'Altın Kesesi',   art: 'purse',  tint: '#f0b840', cost: { gems: 10 }, items: 0, gold: 5 },
     { id: 'sack',   tab: 'gold',  name: 'Altın Çuvalı',   art: 'sack',   tint: '#f0b840', cost: { gems: 25 }, items: 0, gold: 14 },
     { id: 'hoard',  tab: 'gold',  name: 'Kral Hazinesi',  art: 'hoard',  tint: '#ffd24a', cost: { gems: 55 }, items: 0, gold: 35 },
+    { id: 'pouch',  tab: 'gems',  name: 'Elmas Kesesi',   art: 'pouch',  tint: '#4fc4e0', cost: { real: 'elmas_100' }, items: 0, gems: 100 },
+    { id: 'casket', tab: 'gems',  name: 'Elmas Kutusu',   art: 'casket', tint: '#4fc4e0', cost: { real: 'elmas_280' }, items: 0, gems: 280 },
+    { id: 'vault',  tab: 'gems',  name: 'Elmas Hazinesi', art: 'vault',  tint: '#7fe0f4', cost: { real: 'elmas_650' }, items: 0, gems: 650 },
+    { id: 'noads',  tab: 'gems',  name: 'Reklamsız Oyun', art: 'noads',  tint: '#f0b840', cost: { real: 'reklamsiz' }, items: 0, desc: 'Savaş aralarında reklam çıkmaz. Gezgin Sandığı ve kampın iki kat altını reklam izlemeden, aynı günlük haklarla gelir. Bir kez alınır.' },
   ];
 })();

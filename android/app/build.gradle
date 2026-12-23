@@ -18,6 +18,9 @@ if (fire.exists()) {
 def ads = [app: 'ca-app-pub-5810332619798187~6484358030', gecis: 'ca-app-pub-5810332619798187/1232031352', odul: 'ca-app-pub-5810332619798187/3666623002']
 def adsTest = [gecis: 'ca-app-pub-3940256099942544/1033173712', odul: 'ca-app-pub-3940256099942544/5224354917']
 
+// Play Console > Para kazanma kurulumu sayfasındaki lisans anahtarı (gizli değildir): satın almanın Google'dan geldiği bununla denetlenir. Boşken denetim yapılmaz
+def alimAnahtar = ''
+
 android {
   namespace 'com.crownofash.game'
   compileSdk 36
@@ -31,6 +34,7 @@ android {
     versionName '1.0'
     manifestPlaceholders = [host: site.host, path: site.path, reklam: ads.app]
     resValue 'string', 'site', "https://${site.host}${site.path}"
+    resValue 'string', 'alim_anahtar', alimAnahtar
     fireValues.each { k, v -> resValue 'string', k, v }
   }
   signingConfigs { if (keyFile.exists()) release { storeFile rootProject.file(keys.storeFile); storePassword keys.storePassword; keyAlias keys.keyAlias; keyPassword keys.keyPassword } }
@@ -60,4 +64,5 @@ dependencies {
   implementation 'com.google.android.gms:play-services-ads:25.6.0'
   implementation 'com.google.android.ump:user-messaging-platform:4.0.0'
   implementation 'com.google.android.play:review:2.0.2'
+  implementation 'com.android.billingclient:billing:9.2.1'
 }

@@ -68,7 +68,7 @@
     addEventListener('keydown', onKey);
     let queued = 0;
     addEventListener('resize', () => { cancelAnimationFrame(queued); queued = requestAnimationFrame(resize); });
-    go(G.lang.returning() ? 'settings' : G.ui.calm() ? 'title' : 'opening'); G.cloud.start(); // azaltılmış hareket isteyen açılışı görmez
+    go(G.lang.returning() ? 'settings' : G.ui.calm() ? 'title' : 'opening'); G.cloud.start().then(G.iap.start, G.iap.start); // önce kayıt eşitlenir, sonra yarım kalmış satın alma işlenir. azaltılmış hareket isteyen açılışı görmez
   }
   G.app = { screens, now: () => name, go, back, refresh, start };
 })();
