@@ -1,20 +1,20 @@
-// Mağaza: üstte Sandık, Altın ve Elmas sekmeleri, altında kartlar. Teklifler js/data/shop.js'te, kartlar js/ui/parts/offer-card.js'te.
+// Mağaza: üstte sekmeler, altında kartlar. Teklifler js/data/shop.js'te, kartlar js/ui/parts/offer-card.js'te.
 (function () {
   const G = globalThis.G, D = G.data, { h, fill, slide } = G.ui, { screens, go } = G.app, P = G.sprites;
-  const TABS = { chest: [T`Sandıklar`, 'chest'], gold: [T`Altın`, 'coin'], gems: [T`Elmas`, 'gem'] }, ORDER = Object.keys(TABS);
+  const TABS = { chest: [T`Sandıklar`, 'chest'], gold: [T`Altın`, 'coin'], gems: [T`Elmas`, 'gem'] }, ORDER = Object.keys(TABS).filter((k) => D.shop.some((o) => o.tab === k)); // satılacak bir şeyi olmayan sekme çıkmaz: Elmas, satın alma eklenince kendiliğinden gelir
 
   screens.shop = (arg) => {
-    let tab = (arg && TABS[arg.tab] && arg.tab) || 'chest', timer = 0, box = null, cards = [], loaded = false, gone = false, idle = 0; // loaded: ödüllü reklam hazır mıydı
+    let tab = (arg && ORDER.includes(arg.tab) && arg.tab) || 'chest', timer = 0, box = null, cards = [], loaded = false, gone = false, idle = 0; // loaded: ödüllü reklam hazır mıydı
     const tabs = h('div.tabbar.shop-tabs', { role: 'tablist' }), body = h('div.shelf', { role: 'tabpanel' }), el = h('section.shop', null, tabs, body);
     const list = () => D.shop.filter((o) => o.tab === tab && (!o.cost.ad || G.ads.on())), focus = (k) => { const n = el.querySelector(`[data-k="${k}"]`); if (n) n.focus({ preventScroll: true }); };
 
     function paint(from) {
-      loaded = G.ads.ready(); cards = list().map((o) => G.offerCard(o, { info, buy, watch, short: (unit) => setTab(unit) }));
+      loaded = G.ads.ready(); cards = list().map((o) => G.offerCard(o, { info, buy, watch, short: (unit) => (ORDER.includes(unit) ? setTab(unit) : go('quests', { tab: 'gems' })) }));
       fill(tabs, ORDER.map((k) => h('button', { role: 'tab', 'data-k': 't-' + k, 'aria-selected': String(k === tab), onclick: () => setTab(k) }, P.ui(TABS[k][1], 24), TABS[k][0], k === 'chest' && G.shop.ready() && h('i.dot', { role: 'img', 'aria-label': T`Ücretsiz sandık hazır` }))));
-      fill(body, cards.length > 0 && h('ul.offers.' + tab, { style: `--n: ${tab === 'chest' ? Math.ceil(cards.length / 2) : cards.length}` }, cards.map((c) => c.el)), tab === 'gems' && G.gemWays(go, () => setTab('chest')));
+      fill(body, h('ul.offers.' + tab, { style: `--n: ${tab === 'chest' ? Math.ceil(cards.length / 2) : cards.length}` }, cards.map((c) => c.el)));
       G.hud.draw('shop', go); if (from) slide(body.firstChild, from);
     }
-    // Altın ya da elmas yetmeyince de buraya gelinir
+    // Altın yetmeyince de buraya gelinir; elmas yetmeyince Görevler'deki elmas yolları açılır
     function setTab(k) { const d = ORDER.indexOf(k) - ORDER.indexOf(tab); if (!d) return; tab = k; paint(d); focus('t-' + k); }
     // Saniyede bir yalnızca saat yenilenir; süre dolunca düğme kendiliğinden açılır
     function second() {

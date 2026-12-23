@@ -2,7 +2,7 @@
 (function () {
   const G = globalThis.G, D = G.data, S = G.state;
   const screens = {}, main = () => document.getElementById('main');
-  const TABS = ['map', 'roster', 'shop', 'settings']; // sol menü sırası: geçiş yönü ve 1-4 kısayolları
+  const TABS = ['map', 'roster', 'quests', 'shop', 'settings']; // sol menü sırası: geçiş yönü ve 1-5 kısayolları
   let current = null, name = null, arg = null, waiting = false; // waiting: telefon dik, ekran görünmüyor
 
   function render() {
@@ -29,7 +29,7 @@
     const list = [...box.querySelectorAll('button:not(:disabled), [tabindex="0"]')].filter((n) => n.offsetWidth), i = list.indexOf(document.activeElement), end = e.shiftKey ? 0 : list.length - 1;
     if (list.length && (i < 0 || i === end)) { e.preventDefault(); list[e.shiftKey ? list.length - 1 : 0].focus(); }
   }
-  // Esc: geri, 1-4: menü. Ekranın kendi kısayolları (keys) önceliklidir
+  // Esc: geri, 1-5: menü. Ekranın kendi kısayolları (keys) önceliklidir
   function onKey(e) {
     if (G.keypad.isOpen() && e.key === 'Escape') return G.keypad.close();
     if (G.coach.busy()) return G.screenLock.blocked() ? undefined : G.coach.key(e);

@@ -153,7 +153,7 @@ globalThis.G.lang.add({
   'Her karakterin üç yeteneği var: ilki baştan açık, büyük yetenek 10, sonuncusu 30. seviyede açılır.': 'Every character has three skills: the first is open from the start, the ultimate unlocks at level 10 and the last at level 30.',
   'Irk ve sınıf dövüşünü, köken hangi bölgede güçlü olduğunu belirler. Anlaşan ırklar sahada birlikteyken takım güçlenir.': 'Race and class shape how they fight, origin shows where they are strong. Friendly races on the field together make the team stronger.',
   'Sandıktan ne çıkabileceğini görmek için i işaretine dokun.': 'Tap the i mark to see what a chest can hold.',
-  'Altın ve elmas kendi sekmelerinde.': 'Gold and gems have their own tabs.',
+  'Altın keseleri kendi sekmesinde.': 'Gold pouches have their own tab.',
   'Mağaza açık. Her gün ücretsiz bir sandığın var. Elmasını ise iyi sakla.': 'The shop is open. You get a free gift every day. Save your gems, though.',
   'Her bölgenin savaşı değiştiren bir özelliği var. Ne yaptığını görmek için dokun, dizilimini buna göre kur.': 'Every region has a trait that changes the battle. Tap to see what it does and build your lineup around it.',
   'Yedeklerin burada, güçlüden zayıfa sıralı. Yeşil ok bu bölgede güçlü olanı gösterir. Sahaya sürükle ya da dokunup Sahaya al de.': 'Your reserves are here, strongest first. A green arrow marks who is strong in this region. Drag one to the field, or tap and press Field.',

@@ -20,6 +20,7 @@
     if (name === 'sack') { P(S.poly([[7, 7], [5, 2.4], [8.4, 3.6], [10, 2], [11.6, 3.6], [15, 2.4], [13, 7]]), '#a8744a'); P(S.or(S.el(10, 12.6, 7, 5.6), S.box(7, 6.4, 6, 4)), '#b98352'); P(S.box(6.4, 6, 7.2, 1.8), GOLD); S.dot(9, 10, '#3a2a1c', 3, 1); S.dot(11, 11, '#3a2a1c', 1, 1); S.dot(10, 12, '#3a2a1c', 1, 1); S.dot(10, 14, '#3a2a1c', 1, 1); }
     if (name === 'plus') P(S.or(S.box(8, 3, 4, 14), S.box(3, 8, 14, 4)), '#5fd0bd');
     if (name === 'gem') { P(S.poly([[5, 3], [15, 3], [19, 8], [10, 18], [1, 8]]), '#4fc4e0'); P(S.poly([[6, 8], [14, 8], [10, 17]]), '#9af0f4', { line: false }); P(S.poly([[5, 4], [9, 4], [6, 8], [2, 8]]), '#d8fbff', { line: false }); S.dot(12, 5, '#ffffff', 2, 1); }
+    if (name === 'quest') { P(S.box(4, 3, 12, 14), '#e2cb98'); P(S.or(S.box(2.4, 1.6, 15.2, 3), S.box(2.4, 15.6, 15.2, 3)), '#c9ab74'); for (const y of [7, 10]) { S.dot(6, y, '#5fbf6e', 2, 2); S.dot(9, y, '#7a4f33', 5, 1); } S.dot(6, 13, '#cf3f3a', 2, 2); S.dot(9, 13, '#7a4f33', 4, 1); }
     if (name === 'shop') { P(S.box(3, 9, 14, 9), '#8a5a34'); P(S.box(5, 11, 4, 4), '#ffd98a', { line: false }); P(S.box(11, 11, 4, 7), '#4a2f22', { line: false }); for (let i = 0; i < 4; i++) P(S.or(S.box(2 + i * 4, 3, 4, 5), S.el(4 + i * 4, 8, 2, 2)), i % 2 ? '#f4ead6' : '#c0453a'); }
     return S.finish();
   }

@@ -23,7 +23,7 @@
     if (chest) { const keys = Object.keys(D.items); res.items.push(S.addItem(keys[Math.floor(rng() * keys.length)], rng() < E.chest.fine ? 'fine' : 'common', st.level)); S.giveShards(E.chest.shards(st.biome), rng, res); }
     if (n > w.best) { w.best = n; if (n % E.gemEvery === 0) { res.gems = E.gems; s.gems += E.gems; } }
     for (const id of Object.keys(s.team)) { const c = s.chars[id]; if (S.addXp(c, S.xpFor(c, res.xp, st.level))) res.levels.push(id); }
-    S.save(); return res;
+    G.quests.bump('wave', 1, now); S.save(); return res;
   }
   // onWave(ödül, yeni dalganın birimleri): dalga geçilince çağrılır
   // health: { karakter → can payı }; 0 olan düşmüştür, sahaya dönmez

@@ -48,7 +48,11 @@
     { id: 'shop', screen: 'map', when: (s) => s.cleared >= 3 && globalThis.G.shop.ready(), steps: [{ at: '#nav [data-k=shop]', text: 'Mağaza açık. Her gün ücretsiz bir sandığın var. Elmasını ise iyi sakla.', tap: true }] },
     { id: 'chests', screen: 'shop', cue: '.offers.chest', when: () => true, steps: [
       { at: '.offer .i-mark', text: 'Sandıktan ne çıkabileceğini görmek için i işaretine dokun.' },
-      { at: '.shop-tabs', text: 'Altın ve elmas kendi sekmelerinde.' }] },
+      { at: '.shop-tabs', text: 'Altın keseleri kendi sekmesinde.' }] },
+    { id: 'quests', screen: 'map', when: (s) => s.cleared >= 4, steps: [{ at: '#nav [data-k=quests]', text: 'Görevler açıldı. Her gün üç kısa görevle biraz altın ve elmas kazanırsın.', tap: true }] },
+    { id: 'daily', screen: 'quests', cue: '.quest-list', when: () => true, steps: [
+      { at: '.quest', text: 'Bitirdiğin görevin ödülünü buradan al. Git düğmesi seni işin yapıldığı yere götürür.' },
+      { at: '[data-k=t-gems]', text: 'Elmasın geldiği diğer yollar da burada.' }] },
     // Dizilim paneli: her biri ilk gerektiğinde bir kez
     { id: 'reserves', screen: 'prep', cue: '.reserves .chip', when: () => true, steps: [
       { at: '.side-tabs [data-k=tab-bench], .reserves', text: 'Yedeklerin burada, güçlüden zayıfa sıralı. Yeşil ok bu bölgede güçlü olanı gösterir. Sahaya sürükle ya da dokunup Sahaya al de.' }] },

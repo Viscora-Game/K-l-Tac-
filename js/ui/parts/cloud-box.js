@@ -1,7 +1,7 @@
 // Bulut kaydının arayüzü: ayarlardaki hesap satırları ve iki cihazda ayrı ilerleme varsa çıkan seçim.
 (function () {
   const G = globalThis.G, D = G.data, S = G.state, C = G.cloud, { h } = G.ui, A = G.app;
-  const CALM = ['title', 'map', 'roster', 'shop', 'settings']; let later = false, box = null;
+  const CALM = ['title', 'map', 'roster', 'quests', 'shop', 'settings']; let later = false, box = null;
 
   const line = (s) => T`Bölüm ${Math.min(s.cleared + 1, D.stages.length)}, seviye ${s.chars.hero.level}`;
   function choice() {

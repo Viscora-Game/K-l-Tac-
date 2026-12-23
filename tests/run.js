@@ -57,6 +57,7 @@ require('./ads.js')(globalThis.G, assert);
 require('./allies.js')(globalThis.G, assert);
 require('./bonds.js')(globalThis.G, assert);
 require('./bench.js')(globalThis.G, assert);
+require('./quests.js')(globalThis.G, assert);
 
 // Denge: her ırk/sınıfla rota kaç denemede bitiyor?
 const play = require('../tools/player')(globalThis.G); // günlük sandığı ve kazandığını kullanan oyuncu

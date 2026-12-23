@@ -11,7 +11,7 @@
   function fuse(it) {
     const s = S.get(), use = next(it) ? fodder(it).slice(0, NEED - 1) : []; if (use.length < NEED - 1) return null;
     it.lvl = Math.max(it.lvl || 1, ...use.map((i) => i.lvl || 1)); it.rarity = next(it); // uid değişmez: takılıysa takılı kalır
-    s.items = s.items.filter((i) => !use.includes(i)); return it;
+    s.items = s.items.filter((i) => !use.includes(i)); G.quests.bump('merge'); return it;
   }
   function merge(uid) { const it = S.getItem(uid), out = it && fuse(it); if (out) S.save(); return out; }
   // Birleşecek bir şey kalmayana kadar sürer; önce takılı, sonra yüksek seviyeli eşya büyür

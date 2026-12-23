@@ -97,7 +97,7 @@
   function train(id, n = 1) {
     const c = s.chars[id], cost = trainCost(c, n);
     if (c.level + n > levelCap(c) || s.gold < cost) return false;
-    s.gold -= cost; c.level += n; if (c.level >= levelCap(c)) c.xp = 0; save(); return true; // birikmiş tecrübe durur; gereken puan seviyeyle arttığı için yeni eşiği aşmaz
+    s.gold -= cost; c.level += n; G.quests.bump('level', n); if (c.level >= levelCap(c)) c.xp = 0; save(); return true; // birikmiş tecrübe durur; gereken puan seviyeyle arttığı için yeni eşiği aşmaz
   }
   function starUp(id) {
     const c = s.chars[id]; if (c.stars >= D.progress.maxStars) return false;
@@ -199,6 +199,7 @@
     const res = { win, first, gold: 0, gems: 0, xp: Math.round(st.xp * (win ? 1 : 0.3)), items: [], shards: [], chars: [], outro: null, recruit: null, biome: null };
     const team = Object.keys(s.team), wasOpen = autoOpen();
     if (win) {
+      G.quests.bump('win'); if (D.gems[st.kind]) G.quests.bump('big');
       res.gold = Math.round(st.gold * (first ? 1 : R.goldMult)); s.gold += res.gold;
       if (first) {
         if (st.first.item) res.items.push(addItem(...st.first.item, st.level));

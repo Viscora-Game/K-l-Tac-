@@ -9,5 +9,5 @@
 .me canvas { background: var(--deep); box-shadow: 0 0 0 2px #8a6a4a; height: 40px !important; object-fit: none; object-position: 50% 20%; }
 .res { display: flex; align-items: center; gap: 6px; background: var(--deep); padding: 3px 12px 3px 4px; box-shadow: 0 0 0 2px #463c5e; font-weight: 700; font-variant-numeric: tabular-nums; }
 .bare #nav, .bare #top { display: none; }
-@media (max-height: 460px) { #nav { width: 70px; gap: 4px; } #nav button { min-height: 60px; } #nav canvas { width: 32px !important; height: 32px !important; } #top { padding-block: 1px 4px; } .me canvas { height: 34px !important; } }
+@media (max-height: 460px) { #nav { width: 70px; gap: 3px; padding-block: 3px; } #nav button { min-height: 0; flex: 0 1 60px; padding-block: 1px; } #nav canvas { width: 32px !important; height: 32px !important; } #top { padding-block: 1px 4px; } .me canvas { height: 34px !important; } }
 @media (max-width: 700px) { .me b { display: none; } }

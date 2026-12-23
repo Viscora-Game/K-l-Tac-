@@ -1,0 +1,11 @@
+/* Görevler ekranı (sekmeler ve .gem-gain css/shop.css'ten) */
+.quest-page, .quest-list { display: grid; gap: 8px; } .quest-page { max-width: 760px; width: 100%; margin-inline: auto; } .quest-time { text-align: right; font-size: .88rem; color: var(--dim); } .quest-time b { color: var(--gold); font-variant-numeric: tabular-nums; }
+.quest { display: grid; grid-template-columns: 40px minmax(0, 1fr) 84px 116px; align-items: center; gap: 12px; padding: 5px 8px; line-height: 1.25; } .quest.done { border-image-source: var(--f-chosen); } .quest.got { opacity: .62; }
+.quest .what { display: grid; gap: 3px; } .quest .step { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 9px; } .quest .step small { min-width: 2.6em; text-align: right; font-variant-numeric: tabular-nums; } .quest.done .bar > i { background: var(--ally); }
+.quest .gains { display: grid; gap: 2px; } .quest .gains .gem-gain { font-size: 1rem; } .quest .took { text-align: center; color: #8ee89a; font-weight: 700; }
+.quest-lock { display: grid; justify-items: center; gap: 10px; padding: 40px 10px; text-align: center; }
+@media (max-width: 900px), (max-height: 460px) {
+  .quest-page, .quest-list { gap: 4px; } .quest-time { font-size: .78rem; line-height: 1.1; } .quest { grid-template-columns: 30px minmax(0, 1fr) 62px 84px; gap: 7px; padding: 0 3px; } .quest > canvas { width: 30px !important; height: 30px !important; } .quest .what { gap: 1px; } .quest .what b { font-size: .88rem; line-height: 1.15; }
+  .quest .what > small { display: none; } .quest .gains .gem-gain { font-size: .84rem; gap: 3px; } .quest .gains canvas { width: 18px !important; height: 18px !important; } .quest button { padding-inline: 2px; }
+}
+@media (max-height: 375px) { .quests { padding-block: 3px; gap: 4px; } .quests .shop-tabs button { min-height: 38px; } .quest-page, .quest-list { gap: 1px; } }

@@ -29,7 +29,7 @@
     for (let i = 0; i < o.items; i++) res.items.push(S.addItem(keys[Math.floor(rng() * keys.length)], least(nameOf(o.odds, rng()), i ? null : o.sure), lv));
     if (o.gold) { const [lo, hi] = [].concat(o.gold, o.gold); res.gold = goldOf(lo + rng() * (hi - lo)); s.gold += res.gold; }
     if (o.shards) S.giveShards(o.shards[0] + Math.floor(rng() * (o.shards[1] - o.shards[0] + 1)), rng, res);
-    s.gems += res.gems; S.save(); return res;
+    s.gems += res.gems; if (o.tab === 'chest') G.quests.bump('chest', 1, now); S.save(); return res;
   }
   G.shop = { quote, buy, goldOf, ready: () => D.shop.some((o) => o.cost.free && quote(o.id).ok) };
 })();
