@@ -1,6 +1,6 @@
 /* Bölüm sonu */
 .result { position: relative; height: 100%; overflow: hidden; display: grid; grid-template: auto minmax(0, 1fr) auto auto / minmax(0, 1fr); gap: 8px; padding: 6px 16px 10px; } .result > :not(canvas) { position: relative; } .sparks { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
-.result header { text-align: center; line-height: 1.2; } .result h1 { font: 700 clamp(1.8rem, 8.5vh, 3.6rem)/1.05 var(--title); color: var(--gold); text-shadow: 0 4px 0 #5a2a28; animation: verdict .35s steps(6) both; margin: 0; } .result.lose h1 { color: var(--foe); }
+.result header { text-align: center; line-height: 1.2; } .result header p { margin-top: 6px; } .result h1 { font: 700 clamp(1.8rem, 8.5vh, 3.6rem)/1.3 var(--title); color: var(--gold); text-shadow: 0 4px 0 #5a2a28; animation: verdict .35s steps(6) both; margin: 0; } .result.lose h1 { color: var(--foe); }
 
 .xp-cards { display: flex; justify-content: center; align-items: center; gap: 8px; min-height: 0; }
 .xp-card { flex: 1 1 0; max-width: 170px; display: grid; justify-items: center; gap: 4px; padding: 0 5px 4px; text-align: center; }
@@ -25,4 +25,5 @@
   .xp-card.up .gap { display: none; }
   .loot { min-height: 46px; gap: 4px 6px; } .tile { min-height: 46px; line-height: 1.12; } .tile small { font-size: .74rem; } .tile .bar { margin: 2px; min-width: 90px; height: 6px; } .tile .art canvas { width: 36px !important; height: 36px !important; } .tile { font-size: .86rem; gap: 6px; padding-right: 4px; } .gold .big { font-size: 1.15rem; } .result footer button { min-height: 44px; min-width: 130px; }
 }
-.note p { margin: 0 0 6px; } .note .row { display: flex; justify-content: center; gap: 8px; }
+.note p { margin: 0 0 6px; } .note .boost { color: #9af0d4; font-weight: 700; } .note .row { display: flex; justify-content: center; gap: 8px; }
+@media (max-height: 460px) { .result .note p { margin: 0 0 2px; font-size: .84rem; line-height: 1.2; } }

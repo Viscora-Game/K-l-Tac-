@@ -54,5 +54,6 @@
 
   // shards: beş bölgede bir artar (1-4)
   D.repeatDrop = { itemChance: 0.35, shardChance: 0.35, shards: (biome) => 1 + Math.floor(biome / 5), goldMult: 0.6 };
+  D.setback = { after: 2, xp: 2 }; // sıradaki bölümde bu kadar yenilgiden sonra ipucu çıkar, bölüm güçlüyse bir kez tecrübe bu katla gelir
   D.timeLimit = 240; // sn; süre dolarsa yenilgi sayılır
 })();

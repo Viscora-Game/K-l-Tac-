@@ -201,7 +201,7 @@
   function finishStage(index, win, rng = Math.random) {
     const st = D.stages[index], first = win && index === s.cleared, R = D.repeatDrop;
     const res = { win, first, gold: 0, gems: 0, xp: Math.round(st.xp * (win ? 1 : 0.3)), items: [], shards: [], chars: [], outro: null, recruit: null, biome: null };
-    const team = Object.keys(s.team), wasOpen = autoOpen();
+    const team = Object.keys(s.team), wasOpen = autoOpen(), help = G.setback.note(s, index, win); res.hint = !!help.hint; if (help.double) { res.double = true; res.xp *= D.setback.xp; }
     if (win) {
       G.quests.bump('win'); if (D.gems[st.kind]) G.quests.bump('big');
       res.gold = Math.round(st.gold * (first ? 1 : R.goldMult)); s.gold += res.gold;

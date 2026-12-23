@@ -87,7 +87,7 @@
     joinLag: [1, 0.1], // sahaya yeni çıkan, kadronun ölçüsünün (js/core/bench.js) 1 + %10 seviye gerisinden başlar
     maxLevel: 100, maxStars: 5, starBonus: 0.2,
     xpNeed: (lvl) => 59 + 65 * (lvl - 1),
-    trainCost: (lvl) => 28 + 88 * lvl,          // altınla bir seviye atlatma
+    trainCost: (lvl) => 25 + 79 * lvl,          // altınla bir seviye atlatma
     shardGold: 25, // bütün yıldızlara parça yettiyse artan parçanın altın karşılığı
     starCap: [15, 30, 50, 80, 100], // yıldız sayısına göre çıkılabilecek en yüksek seviye
     starCost: (stars) => ({ shards: [10, 20, 36, 90][stars - 1], gold: [250, 700, 1500, 3000][stars - 1] }), // stars: şu anki yıldız

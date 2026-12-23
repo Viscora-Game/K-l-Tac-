@@ -19,7 +19,7 @@ def ads = [app: 'ca-app-pub-5810332619798187~6484358030', gecis: 'ca-app-pub-581
 def adsTest = [gecis: 'ca-app-pub-3940256099942544/1033173712', odul: 'ca-app-pub-3940256099942544/5224354917']
 
 // Play Console > Para kazanma kurulumu sayfasındaki lisans anahtarı (gizli değildir): satın almanın Google'dan geldiği bununla denetlenir. Boşken denetim yapılmaz
-def alimAnahtar = ''
+def alimAnahtar = 'MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA3A+/h6AgsR6Crkom+b79WKUxUpo22d3YTPUGTd/cwsqVl2XtaspjhJFEUiSyJvO3sym3Wgz1PKs0s1za9/H/veNDLYZ4/Bvl7OIMBNAOwliJ88MJqFxu14/mbzbwt9Uom+RmvQWK8OEOx6NwBo/T91vG338Ms08tIdN9A9gtUcXRjxUpqP/wT2tokBhbuELWzZ+X/am2rp0d/tjjLxiNsiafeOq/8Z5TRYPyzdTHOzfcVNl/p9kwJpumxpaBN4A0Gcty2B8We4VpBGk6VK0Uzuv1YuCVTZy54y3m3I63bFiLsjAaInB4qhLnTefO2oROzeiaWPehI8HLIJ2R9pVFywIDAQAB'
 
 android {
   namespace 'com.crownofash.game'
@@ -30,7 +30,7 @@ android {
     applicationId 'com.crownofash.game' // ilk yüklemeden sonra değiştirilemez
     minSdk 26
     targetSdk 36
-    versionCode 8       // mağazaya her yeni paket yüklemede artar
+    versionCode 9       // mağazaya her yeni paket yüklemede artar
     versionName '1.0'
     manifestPlaceholders = [host: site.host, path: site.path, reklam: ads.app]
     resValue 'string', 'site', "https://${site.host}${site.path}"

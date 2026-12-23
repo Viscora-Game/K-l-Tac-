@@ -39,6 +39,7 @@ globalThis.G.lang.add({
   'Toplam {0}': 'Total {0}', '{0} parçası +{1}': '{0} {1|shard|shards} +{1}', 'Yıldızı dolu': 'Stars maxed', 'Yıldız yükseltilebilir': 'Star ready to raise', 'Yıldız için {0}/{1}': 'Next star {0}/{1}', 'Yeni bölge açıldı': 'New region unlocked', '{0} ekibe katılıyor': '{0} joins the team', 'Oto açıldı': 'Auto unlocked', 'Büyük yetenekleri otomatiğe alabilirsin': 'Ultimates can now run on their own', 'Ödüller': 'Rewards',
   'Şifa': 'Healing', 'Hasar': 'Damage', '+0 TP': '+0 XP', '+{0} TP': '+{0} XP', '{0} tecrübe kazandı, seviye {1}': 'Gained {0} experience, level {1}', '{0} seviye atladı': '{0} levels gained', 'Seviye atladı': 'Level up', 'Yeni yetenek: {0}': 'New skill: {0}', 'Seviye farkı: TP %{0}': 'Level gap: {0}% XP',
   'Hikâyeye geç': 'Continue story', 'Ekibi geliştir': 'Upgrade team', 'Haritaya dön': 'Back to map', 'Dizilimi değiştir': 'Change lineup', 'Tekrar oyna': 'Play again', 'Sonraki bölüm': 'Next stage', 'Bölüm {0}, {1}': 'Stage {0}, {1}', 'Sahada Sv {0}': 'Lv {0} in team', 'Karakterlerin kazandığı tecrübe': 'Experience earned',
+  'Zorlu bölüm desteği: bu seferlik {0} kat TP': 'Tough stage bonus: {0}x XP this time', 'Önceki bölümleri tekrar oyna, altın ve TP topla, ekibini güçlendir.': 'Replay earlier stages, gather gold and XP, and strengthen your team.',
   'Ekibin tecrübe kazandı ama henüz yetmedi.': 'Your team gained experience, but it is not enough yet.', 'Dalgalar ve sandık': 'Waves and chest', 'Bölüm {0} tekrar': 'Replay stage {0}', '. Dalga sandığı: {0}': '. Wave chest: {0}',
 
   // Harita ve dizilim

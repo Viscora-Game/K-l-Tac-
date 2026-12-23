@@ -7,14 +7,14 @@
   function buttons(index, res) {
     const toMap = () => go('map', res.first ? { won: index } : { focus: index }), b = (label, fn, cls = '') => h('button' + cls, { onclick: async (e) => { e.stopPropagation(); if (leaving) return; leaving = true; try { if (rate) await G.review.ask(); else if (!res.outro) await G.ads.between(); } finally { leaving = false; } fn(); } }, label), prep = () => go('prep', index);
     if (res.outro) return [b(T`Hikâyeye geç`, () => go('scene', { id: res.outro, next: toMap }), '.primary')];
-    if (!res.win) return [b(T`Ekibi geliştir`, () => go('roster', { back: index, tab: 'growth' })), b(T`Haritaya dön`, toMap), b(T`Dizilimi değiştir`, prep, '.primary')];
+    if (!res.win) return [b(T`Ekibi geliştir`, () => go('roster', { back: index, tab: 'growth' })), b(T`Haritaya dön`, toMap), b(T`Dizilimi değiştir`, prep, res.hint ? '' : '.primary')];
     return [!res.first && b(T`Tekrar oyna`, prep), index + 1 < D.stages.length && b(T`Sonraki bölüm`, () => G.app.enterStage(index + 1)), b(T`Haritaya dön`, toMap, '.primary')].filter(Boolean);
   }
 
-  // Yenilgide: güçlenmenin en kısa yolu ve bir önceki bölüm
-  function loss(index) {
+  // Yenilgide: güçlenmenin en kısa yolu ve bir önceki bölüm. Aynı bölümde takılana tekrar oynamak anlatılır (js/core/setback.js)
+  function loss(index, res) {
     const a = G.advice.best(); // yedekteki yardımcı önerisinin düğmesi yok, aşağıdaki Dizilimi değiştir ona götürür
-    return h('li.note', null, h('p', null, T`Ekibin tecrübe kazandı ama henüz yetmedi.`, ' ', a && a.text), h('div.row', null, a && a.go && h('button', { 'data-k': 'advice', onclick: () => a.go(index) }, a.label), index > 0 && h('button', { 'data-k': 'prev', onclick: () => go('prep', index - 1) }, T`Bölüm ${index} tekrar`)));
+    return h('li.note', null, res.double && h('p.boost', null, T`Zorlu bölüm desteği: bu seferlik ${D.setback.xp} kat TP`), h('p', null, res.hint ? T`Önceki bölümleri tekrar oyna, altın ve TP topla, ekibini güçlendir.` : [T`Ekibin tecrübe kazandı ama henüz yetmedi.`, ' ', a && a.text]), h('div.row', null, a && a.go && h('button', { 'data-k': 'advice', onclick: () => a.go(index) }, a.label), index > 0 && h('button' + (res.hint ? '.primary' : ''), { 'data-k': 'prev', onclick: () => go('prep', index - 1) }, T`Bölüm ${index} tekrar`)));
   }
 
   screens.result = ({ index, res, units, timeout }) => {
@@ -28,7 +28,7 @@
     const el = h('section.result' + (res.win ? '' : '.lose'), { onclick: () => { t = 99; } }, back,
       h('header', null, h('h1', null, res.win ? T`Zafer` : timeout ? T`Süre doldu` : T`Yenilgi`), h('p', null, T`Bölüm ${index + 1}, ${st.name}`)),
       h('ul.xp-cards', { 'aria-label': T`Karakterlerin kazandığı tecrübe` }, cards.map((c) => c.el)),
-      h('ul.loot', { 'aria-label': T`Ödüller` }, tiles.length ? tiles.map((x) => x.el) : loss(index)),
+      h('ul.loot', { 'aria-label': T`Ödüller` }, tiles.length ? tiles.map((x) => x.el) : loss(index, res)),
       h('footer', null, buttons(index, res)), front);
 
     function show(dt) {
