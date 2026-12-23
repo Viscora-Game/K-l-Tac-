@@ -1,7 +1,7 @@
 // Mağaza: üstte sekmeler, altında kartlar. Teklifler js/data/shop.js'te, kartlar js/ui/parts/offer-card.js'te.
 (function () {
   const G = globalThis.G, D = G.data, { h, fill, slide } = G.ui, { screens, go } = G.app, P = G.sprites;
-  const TABS = { chest: [T`Sandıklar`, 'chest'], gold: [T`Altın`, 'coin'], gems: [T`Elmas`, 'gem'] }, ORDER = Object.keys(TABS).filter((k) => D.shop.some((o) => o.tab === k)); // satılacak bir şeyi olmayan sekme çıkmaz: Elmas, satın alma eklenince kendiliğinden gelir
+  const TABS = { chest: [T`Sandıklar`, 'chest'], gold: [T`Altın`, 'coin'], gems: [T`Elmas`, 'gem'], depot: [T`Depo`, 'sack'] }, ORDER = Object.keys(TABS).filter((k) => k === 'depot' || D.shop.some((o) => o.tab === k)); // satılacak bir şeyi olmayan sekme çıkmaz: Elmas, satın alma eklenince kendiliğinden gelir
 
   screens.shop = (arg) => {
     let tab = (arg && ORDER.includes(arg.tab) && arg.tab) || 'chest', timer = 0, box = null, cards = [], loaded = false, gone = false, idle = 0; // loaded: ödüllü reklam hazır mıydı
@@ -9,9 +9,10 @@
     const list = () => D.shop.filter((o) => o.tab === tab && (!o.cost.ad || G.ads.on())), focus = (k) => { const n = el.querySelector(`[data-k="${k}"]`); if (n) n.focus({ preventScroll: true }); };
 
     function paint(from) {
-      loaded = G.ads.ready(); cards = list().map((o) => G.offerCard(o, { info, buy, watch, short: (unit) => (ORDER.includes(unit) ? setTab(unit) : go('quests', { tab: 'gems' })) }));
+      const short = (unit) => (ORDER.includes(unit) ? setTab(unit) : go('quests', { tab: 'gems' }));
+      loaded = G.ads.ready(); cards = list().map((o) => G.offerCard(o, { info, buy, watch, short }));
       fill(tabs, ORDER.map((k) => h('button', { role: 'tab', 'data-k': 't-' + k, 'aria-selected': String(k === tab), onclick: () => setTab(k) }, P.ui(TABS[k][1], 24), TABS[k][0], k === 'chest' && G.shop.ready() && h('i.dot', { role: 'img', 'aria-label': T`Ücretsiz sandık hazır` }))));
-      fill(body, h('ul.offers.' + tab, { style: `--n: ${tab === 'chest' ? Math.ceil(cards.length / 2) : cards.length}` }, cards.map((c) => c.el)));
+      fill(body, tab === 'depot' ? G.depotPanel({ short, done: () => { paint(); focus('depot-up'); } }) : h('ul.offers.' + tab, { style: `--n: ${tab === 'chest' ? Math.ceil(cards.length / 2) : cards.length}` }, cards.map((c) => c.el)));
       G.hud.draw('shop', go); if (from) slide(body.firstChild, from);
     }
     // Altın yetmeyince de buraya gelinir; elmas yetmeyince Görevler'deki elmas yolları açılır

@@ -12,4 +12,9 @@ globalThis.G.lang.add({
   'Görevler açıldı. Her gün üç kısa görevle biraz altın ve elmas kazanırsın.': 'Quests are open. Three short quests a day earn you some gold and gems.',
   'Bitirdiğin görevin ödülünü buradan al. Git düğmesi seni işin yapıldığı yere götürür.': 'Claim finished quests here. The Go button takes you where the work is done.',
   'Elmasın geldiği diğer yollar da burada.': 'Other ways to earn gems are here too.',
+  'Sen yokken {0} dalga geçildi': '{0} {0|wave|waves} cleared while you were away', 'Yeni rekor {0}': 'New record {0}', 'Rekor kırılamadı, hâlâ {0}': 'Record still stands at {0}',
+  'Başarımlar': 'Achievements', '{0} boss yen': 'Defeat {0} {0|boss|bosses}', '{0} yoldaş topla': 'Gather {0} companions', 'Bir karakteri {0}. seviyeye çıkar': 'Raise a character to level {0}',
+  '{0} karakteri 5 yıldız yap': 'Raise {0} {0|character|characters} to 5 stars', 'Sonsuz nöbette {0}. dalgayı geç': 'Clear wave {0} on endless watch', '{0} Efsanevi eşyan olsun': 'Own {0} Legendary {0|item|items}',
+  'Bütün basamaklar tamam': 'All tiers complete', 'Basamak {0}/{1}': 'Tier {0}/{1}',
+  'Başarımlar uzun hedeflerdir. Ödülünü alınca sıradaki basamak açılır. Bugüne kadar yaptıkların da sayılır.': 'Achievements are long-term goals. Claim a reward and the next tier opens. Everything you did before counts too.',
 });

@@ -8,7 +8,7 @@
     skull: () => T`Boss’lar bölge sonlarında bekler. Geçtiğin bölümleri tekrar oynayabilirsin.`,
     power: () => T`Sahadaki karakterlerin toplamı. Seviye, yıldız ve eşya artırır.`,
     coin: () => T`Seviye, yıldız ve sandık için harcanır. Savaşlardan ve nöbetten gelir.`,
-    gem: () => T`Mağazadaki değerli sandıklar içindir. Boss ve zorlu bölümlerin ilk geçişinden, günlük görevlerden, nöbet rekorlarından ve günlük sandıktan gelir.`,
+    gem: () => T`Mağazadaki değerli sandıklar içindir. Boss ve zorlu bölümlerin ilk geçişinden, görev ve başarımlardan, nöbet rekorlarından ve günlük sandıktan gelir.`,
   };
   const MORE = { coin: [T`Mağazaya git`, 'shop', { tab: 'gold' }], gem: [T`Elmas kazan`, 'quests', { tab: 'gems' }] }; // bu sayıların daha fazlası nerede
   let tip = null, timer = 0;
@@ -26,7 +26,7 @@
     document.getElementById('top').replaceChildren(
       h('button.me', { title: T`Karakterini aç`, onclick: () => go('roster', { id: 'hero' }) }, G.sprites.portrait(S.lookOf(hero), 48), h('span', null, h('b', null, hero.name), h('small', null, T`Seviye ${hero.level}`), h('i.bar', null, h('i', { style: { width: (capped ? 100 : Math.min(100, (hero.xp / need) * 100)) + '%' } })))),
       res('skull', T`Geçilen bölüm`, `${s.cleared}/${D.stages.length}`), res('power', T`Takım gücü`, G.lang.num(S.teamPower())), res('coin', T`Altın`, G.lang.num(s.gold), go), res('gem', T`Elmas`, G.lang.num(s.gems), go));
-    const alert = { roster: s.order.some((id) => S.hasUpgrade(id)) && T`Geliştirme hazır`, quests: G.quests.ready() && T`Görev ödülün hazır`, shop: s.cleared > 0 && G.shop.ready() && T`Ücretsiz sandık hazır` };
+    const alert = { roster: s.order.some((id) => S.hasUpgrade(id)) && T`Geliştirme hazır`, quests: (G.quests.ready() || G.feats.ready()) && T`Görev ödülün hazır`, shop: s.cleared > 0 && G.shop.ready() && T`Ücretsiz sandık hazır` };
     document.getElementById('nav').replaceChildren(...MENU.map(([id, label, icon]) =>
       h('button', { 'data-k': id, onclick: () => go(id), 'aria-current': screen === id ? 'page' : null }, G.sprites.ui(icon, 40), label, alert[id] && h('i.dot', { role: 'img', 'aria-label': alert[id] }))));
   }

@@ -27,7 +27,7 @@
       steps: [
       { at: '.endless .mid', text: 'Burada düşman bitmez. Dalgalar gittikçe güçlenir, her on dalgada bir boss gelir.' },
       { at: '[data-k=take]', text: 'Biriken sandığı buradan toplarsın.' },
-      { at: '[data-k=squad]', text: 'Kimin savaşacağını buradan değiştir. Ekip düşerse nöbet birkaç dalga geriden sürer.' }] },
+      { at: '[data-k=squad]', text: 'Kimin savaşacağını buradan değiştir. Ekip düşerse nöbet birkaç dalga geriden sürer; sen yokken de devam eder.' }] },
     { id: 'team', screen: 'map', when: (s) => s.cleared >= 2, steps: [{ at: '#nav [data-k=roster]', text: 'Yeni eşya ve altının var. Ekibini güçlendirme zamanı.', tap: true }] },
     // Ekip: kadro kartları, sonra karakterin her sayfası ilk açılışında kendini anlatır
     { id: 'kadro', screen: 'roster', cue: '.members', when: () => true, steps: [
@@ -48,11 +48,12 @@
     { id: 'shop', screen: 'map', when: (s) => s.cleared >= 3 && globalThis.G.shop.ready(), steps: [{ at: '#nav [data-k=shop]', text: 'Mağaza açık. Her gün ücretsiz bir sandığın var. Elmasını ise iyi sakla.', tap: true }] },
     { id: 'chests', screen: 'shop', cue: '.offers.chest', when: () => true, steps: [
       { at: '.offer .i-mark', text: 'Sandıktan ne çıkabileceğini görmek için i işaretine dokun.' },
-      { at: '.shop-tabs', text: 'Altın keseleri kendi sekmesinde.' }] },
+      { at: '.shop-tabs', text: 'Altın keseleri kendi sekmesinde. Depo sekmesinde nöbet sandığını büyütürsün.' }] },
     { id: 'quests', screen: 'map', when: (s) => s.cleared >= 4, steps: [{ at: '#nav [data-k=quests]', text: 'Görevler açıldı. Her gün üç kısa görevle biraz altın ve elmas kazanırsın.', tap: true }] },
-    { id: 'daily', screen: 'quests', cue: '.quest-list', when: () => true, steps: [
+    { id: 'daily', screen: 'quests', cue: '.quest-time', when: () => true, steps: [
       { at: '.quest', text: 'Bitirdiğin görevin ödülünü buradan al. Git düğmesi seni işin yapıldığı yere götürür.' },
       { at: '[data-k=t-gems]', text: 'Elmasın geldiği diğer yollar da burada.' }] },
+    { id: 'feats', screen: 'quests', cue: '.feat-list', when: () => true, steps: [{ at: '.quest', text: 'Başarımlar uzun hedeflerdir. Ödülünü alınca sıradaki basamak açılır. Bugüne kadar yaptıkların da sayılır.' }] },
     // Dizilim paneli: her biri ilk gerektiğinde bir kez
     { id: 'reserves', screen: 'prep', cue: '.reserves .chip', when: () => true, steps: [
       { at: '.side-tabs [data-k=tab-bench], .reserves', text: 'Yedeklerin burada, güçlüden zayıfa sıralı. Yeşil ok bu bölgede güçlü olanı gösterir. Sahaya sürükle ya da dokunup Sahaya al de.' }] },

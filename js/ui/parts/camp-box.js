@@ -6,9 +6,9 @@
     const box = h('div.camp-box.panel', { role: 'dialog', 'aria-label': T`Kamp sandığı` }), row = (icon, name, value) => h('li', null, G.sprites.ui(icon, 24), h('span', null, name), h('b', null, value)); let timer = 0, chest = null, watching = false, gone = false; // watching: reklam sürüyor
     const close = h('button', { 'data-k': 'leave', onclick: onClose }, T`Kapat`);
     function waiting() {
-      const p = G.idle.peek(), extra = [p.items && T`${p.items} eşya`, p.shards && T`${p.shards} parça`].filter(Boolean).join(', ');
+      const p = G.idle.peek(), up = G.depot.next(), extra = [p.items && T`${p.items} eşya`, p.shards && T`${p.shards} parça`].filter(Boolean).join(', ');
       const offer = p.hours >= D.ads.campHours && p.gold > 0 && G.ads.ready() && h('button', { 'data-k': 'double', onclick: watch }, T`Reklam izle, altın x${D.ads.campGold}`);
-      G.ui.fill(box, h('h2', null, T`Kamp sandığı`), h('p.dim', null, p.full ? T`Sandık doldu.` : T`${G.campTime(p.hours)} birikti. Sandık ${D.idle.capHours} saatte dolar.`),
+      G.ui.fill(box, h('h2', null, T`Kamp sandığı`), h('div.depot-line', null, h('p.dim', null, p.full ? T`Sandık doldu.` : T`${G.campTime(p.hours)} birikti. Sandık ${p.cap} saatte dolar.`), up && up.open && h('button', { 'data-k': 'to-depot', onclick: () => G.app.go('shop', { tab: 'depot' }) }, T`Depoyu büyüt`)),
         h('span.bar.big-bar', { role: 'img', 'aria-label': T`Sandık yüzde ${Math.round(p.fill * 100)} dolu` }, h('i', { style: { width: p.fill * 100 + '%' } })),
         h('ul.camp-list', null, row('coin', T`Altın, saatte ${num(p.goldRate)}`, num(p.gold)), row('xp', T`Tecrübe, saatte ${num(p.xpRate)}`, num(p.xp)), row('chest', T`Her ${D.idle.itemHours} saatte bir eşya`, extra || T`Henüz yok`)),
         h('p.guards', null, p.guards ? T`${p.guards} yedek nöbette, kazanç +%${Math.round((p.boost - 1) * 100)}` : T`Yedekte bekleyen her yoldaş kazancı %10 artırır.`),

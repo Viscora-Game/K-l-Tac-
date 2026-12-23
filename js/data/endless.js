@@ -7,6 +7,7 @@
     startLevel: 0.85,        // ilk dalga, son geçilen bölüm seviyesinin bu katıyla başlar
     bossEvery: 10,           // bu dalgalarda boss gelir
     heal: 0.3,               // dalga arasında ayaktakilerin iyileşme payı
+    away: { min: 60, tries: 3 }, // ekran kapalıyken de sürer: en az bu kadar saniye geçtiyse, geçen süre içinde en çok bu kadar deneme
     retreat: 3,              // ekip düşerse bu kadar dalga geriden yeniden başlar
     share: 0.04,             // dalga başına son bölümün altın ve tecrübesinin payı
     daily: 60, tired: 0.01, // günde bu kadar dalgadan sonra pay düşer
