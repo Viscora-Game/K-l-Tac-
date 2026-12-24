@@ -28,7 +28,8 @@
     s = loaded && loaded.version === 1 ? tidy({ ...fresh(), ...loaded }) : fresh();
     if (loaded && loaded.gems == null) s.gems = D.stages.slice(0, s.cleared).reduce((a, st) => a + (D.gems[st.kind] || 0), 0); // elmastan önceki kayıtlar geçtikleri bölümlerin payını alır
     if (s.chars.hero) D.stages.slice(0, s.cleared).forEach((st) => { if (st.recruit) recruit(st.recruit); }); // sonradan eklenen karakterler eski kayda da katılır
-    G.bench.lift(s); if (G.tower) G.tower.leave(); // kulede kapanan oyun hikâye ekibiyle açılır
+    G.bench.lift(s);
+    if (G.tower) { const t = G.tower.clean(s.tower, s.chars); if (t) s.tower = t; else delete s.tower; G.tower.leave(); } // eski biçimli kule kaydı oyunu durdurmasın; kulede kapanan oyun hikâye ekibiyle açılır
     if (loaded && app()) store.save(s); // kopya ile asıl kayıt baştan aynı olsun
   }
   // Yedekten gelen (js/core/backup.js'in süzdüğü) kaydı yerine koyar

@@ -9,16 +9,18 @@
     floors: 30, room: 5, // kat sayısı; bir bölüm kaç kat sürer, son katı boss (data/tower-foes.js)
     rest: { down: 2, hurt: 1, hurtAt: 0.5 }, // düşen ve yaralanan kaç kat dinlenir; canının bu payının altında bitiren yaralıdır
     helpers: [2, 0.05, 3], // özel düşmanların yanındaki sıradan düşman: ilk katta, kat başına artış, en çok
-    ramp: [0.35, 0.95],   // ilk ve son katın zorluk katı
+    // Kademe: kule bitince bir üst kademede yeniden kurulur ve yeni hafta oradan başlar. 0 ısınma kademesidir
+    ramp: [0.45, 1.3], easy: [0.35, 0.95], // ilk ve son katın zorluk katı; easy: ısınmada
+    tier: { step: 1.2, keep: 10, leave: 15, bonus: 0.1, most: 1 }, // step: kademe başına düşman gücü, keep: haftada bu kata çıkılamazsa kademe iner, leave: ısınmada bu kata çıkan 1. kademeye geçer, bonus: kademe başına altın ve parça artışı, most: en çok
     share: 0.2,          // geçilen katın altın ve tecrübesi, hafta başındaki bölümün bu payı
     chests: { 5: { shards: 1 }, 10: { item: 'fine', shards: 1 }, 15: { shards: 2 }, 20: { item: 'fine', shards: 2 }, 25: { shards: 3 }, 30: { item: 'epic', shards: 3 } },
     shards: (biome) => 2 + Math.floor(biome / 4),
   };
   // Düşman çarpanları (node tools/tower.js bolge ile bulunur). base: haftaya başlanan bölgeye göre, foes ve boss: kulenin bölümüne göre
   D.towerPar = {
-    base: [3.23, 3.23, 3.23, 3.23, 3.47, 3.97, 4.60, 4.58, 4.72, 4.59, 4.13, 4.17, 4.20, 3.77, 4.50, 4.35, 4.20, 4.06, 4.27, 4.01],
-    foes: [1.16, 1.16, 1.04, 0.59, 1.08, 0.97],
-    boss: [0.76, 0.91, 0.57, 0.36, 1.27, 0.80],
+    base: [3.17, 3.17, 3.17, 3.17, 3.46, 3.81, 4.41, 4.52, 4.45, 4.45, 4.00, 4.13, 4.07, 3.60, 4.35, 4.24, 4.03, 3.85, 4.10, 3.88],
+    foes: [1.15, 1.17, 1.00, 0.73, 1.06, 0.89],
+    boss: [0.83, 1.00, 0.66, 0.46, 1.06, 0.79],
   };
   D.towerRules = [
     rule('well', 'Kuru Kuyu', 'Bütün şifalar yarıya iner.', '#b6d06a', { hard: 1.00, heal: 0.5, boss: true }),
