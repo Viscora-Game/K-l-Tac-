@@ -9,13 +9,13 @@
     { id: 'fit', name: '▲', title: T`Bu bölgede güçlü`, keep: (c) => G.bonds.fit(c, theme) > 0 },
   ];
 
-  // onGrab(e, id, kayar mı): sürüklemeyi başlatır, onPick(id): dokunuş
-  G.reserves = function (theme, { onGrab, onPick }) {
-    const list = h('div.bench'), box = h('div.reserves'), filters = FILTERS(theme); let on = 'all', last = null;
+  // onGrab(e, id, kayar mı): sürüklemeyi başlatır, onPick(id): dokunuş, kule: dinlenenler işaretli, bölge yatkınlığı yok
+  G.reserves = function (theme, { onGrab, onPick, kule }) {
+    const list = h('div.bench'), box = h('div.reserves'), filters = FILTERS(theme).filter((f) => !kule || f.id !== 'fit'); let on = 'all', last = null;
     const scrolls = () => list.scrollHeight > list.clientHeight + 1;
     function chip({ c, p }, sel) {
-      return h('button.chip', { 'data-k': 'c-' + c.id, title: c.name, 'aria-label': `${c.name}, ${T`Sv ${p.level}`}`, 'aria-pressed': String(sel === c.id), onpointerdown: (e) => onGrab(e, c.id, scrolls()), onclick: () => onPick(c.id) },
-        G.sprites.portrait(S.lookOf(c), 48), h('small', null, T`Sv ${p.level}`), G.passives.mark(c, theme));
+      return h('button.chip' + (kule && G.tower.rest(c.id) ? '.tired' : ''), { 'data-k': 'c-' + c.id, title: c.name, 'aria-label': `${c.name}, ${T`Sv ${p.level}`}`, 'aria-pressed': String(sel === c.id), onpointerdown: (e) => onGrab(e, c.id, scrolls()), onclick: () => onPick(c.id) },
+        G.sprites.portrait(S.lookOf(c), 48), h('small', null, T`Sv ${p.level}`), G.passives.mark(c, theme), kule && G.towerRest(c.id));
     }
     function paint(sel) {
       last = sel; const y = list.scrollTop, all = S.reserves().map((id) => { const c = S.get().chars[id], p = G.bench.preview(c); return { c, p, pow: S.power(p, G.bonds.edge(c, theme)) }; }).sort((a, b) => b.pow - a.pow);

@@ -23,6 +23,10 @@
       { at: '.xp-card', dock: 'bottom', text: 'Savaşan herkes tecrübe kazanır. Mavi çubuk dolunca seviye atlar.' },
       { at: '.loot .tile', dock: 'top', text: 'Altınla seviye alır, eşyaları takar, parçalarla yıldız yükseltirsin.' }] },
     { id: 'chest', screen: 'map', when: (s) => s.cleared >= 1, steps: [{ at: '.camp-chest', text: 'Kampın sen yokken de altın ve tecrübe biriktirir. Dokun ve ekibinin nöbetini izle.', tap: true }] },
+    { id: 'tower', screen: 'map', when: () => globalThis.G.tower.open() && !!document.querySelector('.tower-gate'), steps: [{ at: '.tower-gate', text: 'Kül Kulesi açıldı! Her katın kendi kuralı var, her hafta yeni bir kule kurulur. Dokun.', tap: true }] },
+    { id: 'floors', screen: 'tower', when: () => !document.querySelector('.tower .veil'), steps: [
+      { at: '.tower .rule', text: 'Bu katın kuralı ve kuleye özel düşmanları. Kimleri çıkaracağını ve dizilimini bunlara göre seç.' },
+      { at: '.tower .go', text: 'Düşen yoldaş 2 kat, canı yarının altında bitiren 1 kat dinlenir. Boss katını geçince ve her yeni gün herkes iyileşir. Kaybedersen sahadakilerin hepsi düşmüş sayılır.' }] },
     { id: 'wave', screen: 'endless', when: () => !document.querySelector('.endless .veil'), // sandık penceresi açıkken beklenir
       steps: [
       { at: '.endless .mid', text: 'Burada düşman bitmez. Dalgalar gittikçe güçlenir, her on dalgada bir boss gelir.' },

@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="css/fight.css">
   <link rel="stylesheet" href="css/ults.css">
   <link rel="stylesheet" href="css/camp.css">
+  <link rel="stylesheet" href="css/tower.css">
   <link rel="stylesheet" href="css/result.css">
   <link rel="stylesheet" href="css/stats.css">
   <link rel="stylesheet" href="css/shop.css">
@@ -54,6 +55,8 @@
   <script src="js/i18n/en-quests.js"></script>
   <script src="js/i18n/en-depot.js"></script>
   <script src="js/i18n/en-energy.js"></script>
+  <script src="js/i18n/en-tower.js"></script>
+  <script src="js/i18n/en-tower-foes.js"></script>
   <script src="js/i18n/en-iap.js"></script>
   <!-- Veri -->
   <script src="js/data/characters.js"></script>
@@ -79,6 +82,8 @@
   <script src="js/data/stages.js"></script>
   <script src="js/data/hardness.js"></script>
   <script src="js/data/power.js"></script>
+  <script src="js/data/tower-foes.js"></script>
+  <script src="js/data/tower.js"></script>
   <script src="js/data/story-kit.js"></script>
   <script src="js/data/story.js"></script>
   <script src="js/data/story-2.js"></script>
@@ -95,10 +100,12 @@
   <script src="js/core/ults.js"></script>
   <script src="js/core/bosses.js"></script>
   <script src="js/core/events.js"></script>
+  <script src="js/core/foe-skills.js"></script>
   <script src="js/core/idle.js"></script>
   <script src="js/core/depot.js"></script>
   <script src="js/core/energy.js"></script>
   <script src="js/core/endless.js"></script>
+  <script src="js/core/tower.js"></script>
   <script src="js/core/shop.js"></script>
   <script src="js/core/quests.js"></script>
   <script src="js/core/setback.js"></script>
@@ -147,6 +154,13 @@
   <script src="js/art/creatures/tortoise.js"></script>
   <script src="js/art/creatures/jelly.js"></script>
   <script src="js/art/creatures/armor.js"></script>
+  <script src="js/art/tower/kit.js"></script>
+  <script src="js/art/tower/cells.js"></script>
+  <script src="js/art/tower/books.js"></script>
+  <script src="js/art/tower/statues.js"></script>
+  <script src="js/art/tower/boilers.js"></script>
+  <script src="js/art/tower/belfry.js"></script>
+  <script src="js/art/tower/crownhall.js"></script>
   <script src="js/art/bosses/kit.js"></script>
   <script src="js/art/bosses/dragon.js"></script>
   <script src="js/art/bosses/hydra.js"></script>
@@ -156,6 +170,8 @@
   <script src="js/art/bosses/beasts.js"></script>
   <script src="js/art/bosses/horrors.js"></script>
   <script src="js/art/bosses/phantoms.js"></script>
+  <script src="js/art/bosses/tower-low.js"></script>
+  <script src="js/art/bosses/tower-high.js"></script>
   <script src="js/art/looks.js"></script>
   <script src="js/art/motion/tween.js"></script>
   <script src="js/art/motion/death.js"></script>
@@ -185,9 +201,13 @@
   <script src="js/art/biomes/sun.js"></script>
   <script src="js/art/biomes/vault.js"></script>
   <script src="js/art/biomes/throne.js"></script>
+  <script src="js/art/tower/props.js"></script>
+  <script src="js/art/biomes/tower-low.js"></script>
+  <script src="js/art/biomes/tower-high.js"></script>
   <script src="js/art/biomes/title.js"></script>
   <script src="js/art/env.js"></script>
   <script src="js/art/map-art.js"></script>
+  <script src="js/art/tower-art.js"></script>
   <script src="js/art/ui/logo.js"></script>
   <script src="js/art/ui/frames.js"></script>
   <script src="js/art/ui/icons.js"></script>
@@ -242,6 +262,7 @@
   <script src="js/ui/parts/battle-cues.js"></script>
   <script src="js/ui/parts/ult-bar.js"></script>
   <script src="js/ui/parts/camp-chest.js"></script>
+  <script src="js/ui/parts/tower-gate.js"></script>
   <script src="js/ui/parts/xp-card.js"></script>
   <script src="js/ui/parts/loot-tile.js"></script>
   <script src="js/ui/parts/chest-open.js"></script>
@@ -267,6 +288,7 @@
   <script src="js/ui/screens/settings.js"></script>
   <script src="js/ui/screens/map.js"></script>
   <script src="js/ui/screens/endless.js"></script>
+  <script src="js/ui/screens/tower.js"></script>
   <script src="js/ui/parts/offer-card.js"></script>
   <script src="js/ui/parts/pay-shelf.js"></script>
   <script src="js/ui/parts/gem-ways.js"></script>

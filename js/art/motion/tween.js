@@ -57,7 +57,7 @@
     const [x, y, w, h] = op.a, side = Math.abs(Math.sin(deg * Math.PI / 180)) > 0.7, [cx, cy] = f(x + w / 2, y + h / 2), W = side ? h : w, H = side ? w : h; return { ...op, a: [cx - W / 2, cy - H / 2, W, H] };
   }
   // Şekilleri 72'lik kareye çizer (48'lik kare ortada, her yanda EDGE boşluk). under: karakterin arkasında kalan ek pikseller
-  const N0 = 72, EDGE = 12; let K = 1; // K: boss tuvalinde 2,5
+  let N0 = 72, EDGE = 12, K = 1; // K: boss tuvalinde 2,5. Kule düşmanlarının kolu uzundur, boşlukları geniştir
   function raster(ops, o = {}) {
     const N = N0 * K, C = pad.canvas(N, K > 1), S = K > 1 ? pad.zoom(C, K) : C, build = (m) => (m.k && m.k[1] === under ? clipped(build(m.k[0])) : m.k ? S[m.t](...m.k.map(build)) : m.t === 'poly' ? S.poly(m.a.reduce((l, v, i) => (i % 2 ? l : [...l, [v + EDGE, m.a[i + 1] + EDGE]]), [])) : m.t === 'seg' ? S.seg(m.a[0] + EDGE, m.a[1] + EDGE, m.a[2] + EDGE, m.a[3] + EDGE, m.a[4]) : S[m.t](m.a[0] + EDGE, m.a[1] + EDGE, m.a[2], m.a[3]));
     const clipped = (m) => (m.b[3] < (48 + EDGE) * K ? m : S.cut(m, S.box(under.a[0] + EDGE, under.a[1] + EDGE, under.a[2], under.a[3])));
@@ -71,5 +71,5 @@
     for (const [x, y, hex] of o.under || []) { const X = Math.round((x + EDGE) * K), Y = Math.round((y + EDGE) * K), w = Math.ceil(K); for (let j = Y; j < Y + w; j++) for (let i = X; i < X + w; i++) if (i >= 0 && i < N && j >= 0 && j < N && !px[j * N + i]) px[j * N + i] = G.pix.rgb(hex); }
     return { n: N, px };
   }
-  G.tween = { scale: (k) => { K = k; }, size: () => K, record, mix, warp, raster };
+  G.tween = { scale: (k, wide) => { K = k; EDGE = wide || 12; N0 = 48 + EDGE * 2; }, size: () => K, record, mix, warp, raster };
 })();

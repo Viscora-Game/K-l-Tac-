@@ -57,10 +57,12 @@
     snail: of(snail, ['#c9a8c8', '#6a4a9a', '#b07ad0', '#4fd8c8']), tortoise: of(tortoise, ['#a8604a', '#5a4a58', '#ff7a2c', '#ffe08c']),
     jelly: of(jelly, ['#6a58c8', '#3c2f80', '#ffe9a0', '#ffffff']), armor: of(armor, ['#8f8aa6', '#575069', '#f0702c', '#ffe08c']),
   });
+  // Kül Kulesi'nin düşmanları kendi tuvallerinde çizilir (js/art/tower/)
+  for (const kind in G.towerFoes) { const { draw, body, size } = G.towerFoes[kind]; KINDS[kind] = Object.assign((p) => G.pix.pad.giant(() => draw(p === 'passB' ? 'pass' : p), { size }), { body, giant: size }); }
   // Boss'lar büyük tuvalde çizilir; js/art/bosses/ içindeki süsler tabana eklenir
-  for (const kind in G.regalia) { const f = KINDS[kind], deco = G.regalia[kind]; KINDS[kind] = Object.assign((p) => G.pix.pad.giant(() => (deco.draw ? deco.draw(p === 'passB' ? 'pass' : p) : f(p)), { back: deco.back && ((S) => deco.back(S, p)), front: deco.front && ((S) => deco.front(S, p)) }), { body: deco.body || f.body, giant: true }); }
+  for (const kind in G.regalia) { const f = KINDS[kind], deco = G.regalia[kind]; KINDS[kind] = Object.assign((p) => G.pix.pad.giant(() => (deco.draw ? deco.draw(p === 'passB' ? 'pass' : p) : f(p)), { back: deco.back && ((S) => deco.back(S, p)), front: deco.front && ((S) => deco.front(S, p)) }), { body: deco.body || f.body, giant: 120 }); }
   const POSES = ['idle0', 'idle1', 'walk0', 'pass', 'walk1', 'passB', 'windup', 'attack', 'recover', 'cast', 'hurt'];
   const character = (look, pose = 'idle0') => (look.kind ? KINDS[look.kind](pose) : humanoid(look.race, look.cls, (PERSONS[look.id] || {}).arm || ARM[look.cls], pose, { alt: look.alt, ...PERSONS[look.id] }));
-  const unit = (look) => (look.kind && KINDS[look.kind].giant ? 120 : 48); // kare boyu: bosslar büyük tuvalde
+  const unit = (look) => ((look.kind && KINDS[look.kind].giant) || 48); // kare boyu: kule düşmanları 72, bosslar 120
   G.art = { character, unit, POSES, KINDS: Object.keys(KINDS), BODY: Object.fromEntries(Object.entries(KINDS).map(([k, f]) => [k, f.body])), pad: G.pix.pad };
 })();

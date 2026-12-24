@@ -23,7 +23,7 @@
   const GIANT = 120; // boss tuvali: 48'lik ölçüyle çizilen her şey 2,5 kat ayrıntıyla basılır
   function pad(N) {
     if (!giant) return recorder ? recorder() : canvas(N);
-    const { back, front } = giant, base = recorder ? recorder() : canvas(GIANT, true), f = (recorder ? 48 : GIANT) / N, S = f === 1 ? base : zoom(base, f), done = base.finish;
+    const { back, front, size = GIANT } = giant, base = recorder ? recorder() : canvas(size, true), f = (recorder ? 48 : size) / N, S = f === 1 ? base : zoom(base, f), done = base.finish;
     if (back) back(S); S.finish = () => { if (front) front(S); return done(); }; return S;
   }
   // Ölçüleri f katıyla çarpan tuval: aynı çizim kodu büyük tuvalde de çalışır

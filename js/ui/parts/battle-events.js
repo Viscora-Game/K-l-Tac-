@@ -2,7 +2,8 @@
 (function () {
   const G = globalThis.G, D = G.data, S = G.state;
   const ARROW = new Set(['gobArcher', 'skelArcher', 'sandArcher', 'clockArcher', 'mirrorArcher']);
-  const SPELL = { frostbreath: '#9fe4ff', firebreath: '#ff9a4a', firewave: '#ff9a4a', sandwave: '#ffe08c', bonewave: '#ded6ba', firebolt: '#ff9a4a', icebolt: '#9fe4ff', darkbolt: '#c08cff', fang: '#b6e05a', spark: '#fff27a', chainbolt: '#fff27a', petals: '#ff9ac0', lull: '#a8c8f0', lullaby: '#c8a8ff', roots: '#a8e05a', dust: '#ffe08c', tidewave: '#7fd8ff', venomwave: '#a8e05a', soulfire: '#8ff0d0', tongue: '#f08a9c' };
+  const SPELL = { frostbreath: '#9fe4ff', firebreath: '#ff9a4a', firewave: '#ff9a4a', sandwave: '#ffe08c', bonewave: '#ded6ba', firebolt: '#ff9a4a', icebolt: '#9fe4ff', darkbolt: '#c08cff', fang: '#b6e05a', spark: '#fff27a', chainbolt: '#fff27a', petals: '#ff9ac0', lull: '#a8c8f0', lullaby: '#c8a8ff', roots: '#a8e05a', dust: '#ffe08c', tidewave: '#7fd8ff', venomwave: '#a8e05a', soulfire: '#8ff0d0', tongue: '#f08a9c',
+    chainhook: '#d8c8a0', bonerain: '#ded6ba', devour: '#8a9aff', inkblot: '#5a6ad8', steamline: '#e8f0f4', shovelfire: '#ff8a4a', gust: '#cfeaf4', lifesip: '#c08cff', knives: '#e8e0f0', stonegaze: '#6af0c0', gnaw: '#b6e05a' };
   const COLOR = { lancer: '#ffe0a0', wraith: '#8fe0d0', bard: '#ffd27a', shaman: '#8ff0d0', wildFae: '#ffe08c', sandShaman: '#5fe0d0', capShaman: '#9af0d8', rosePiper: '#ffb0c8', springMage: '#7fe8ff', mirrorArcher: '#e6f0ff', sunSinger: '#ffe066', usurer: '#ffe066', mage: '#ff9a4a', cleric: '#ffe9a0', archer: '#c8443c', imp: '#ff9a4a', frostMage: '#9fe4ff', cultist: '#ff8a4a', sporeling: '#b6e05a', gobArcher: '#8fbf4f', skelArcher: '#8f86a8', sandArcher: '#d8a84a', clockArcher: '#e0b050',
     tideSpirit: '#7fd8ff', siren: '#a8c8f0', petalMage: '#ff9ac0', stormHawk: '#fff27a', stormSpirit: '#fff27a', stormLord: '#fff27a', bogWitch: '#8fd06a', mirrorMage: '#e6d0ff', mirrorQueen: '#e6d0ff', bloodBat: '#ff5a6a', bloodMage: '#ff5a6a', sunPriest: '#ffe066', ashSeer: '#ff8a4a', ashBat: '#ffb04a', iceSpirit: '#9fe4ff', fireSpirit: '#ff9a4a', toad: '#b6e05a', skull: '#8ff0d0', jelly: '#ffe9a0' };
   const tint = (u, skill) => SPELL[skill] || COLOR[u.look.cls || u.look.kind] || '#c08cff';
@@ -32,15 +33,16 @@
       if (e.crit) view.shake(4); if (!e.dot) G.sfx(e.crit ? 'crit' : 'hit');
     }
     function death(e) {
-      const a = get(e.id); if (!a) return; const c = view.chest(a); a.hp = 0; view.fall(a); view.shake(a.u.big > 1 ? 12 : 3); G.sfx(a.u.big > 1 ? 'boom' : 'death');
-      if (!view.still) { fx.burst(c.x, c.y, { n: a.u.big > 1 ? 46 : 18, colors: ['#8d84a6', '#5a5074', '#f4ead6'], speed: a.u.big > 1 ? 120 : 65, life: 0.8, spread: view.size(a) * 0.2, grav: 60 }); fx.dust(a.x, a.y, 8); }
+      const a = get(e.id); if (!a) return; const c = view.chest(a); a.hp = 0; view.fall(a); view.shake(a.u.big > 1.5 ? 12 : 3); G.sfx(a.u.big > 1.5 ? 'boom' : 'death');
+      if (!view.still) { fx.burst(c.x, c.y, { n: a.u.big > 1.5 ? 46 : 18, colors: ['#8d84a6', '#5a5074', '#f4ead6'], speed: a.u.big > 1.5 ? 120 : 65, life: 0.8, spread: view.size(a) * 0.2, grav: 60 }); fx.dust(a.x, a.y, 8); }
     }
     function skill(e) {
-      const a = get(e.id); if (!a) return; if (e.kind === 'leap') view.blink(a); G.sfx(e.kind === 'taunt' ? 'shield' : 'skill'); const c = view.chest(a);
+      const a = get(e.id); if (!a) return; if (e.kind === 'leap' || e.kind === 'finish') view.blink(a); G.sfx(e.kind === 'taunt' ? 'shield' : 'skill'); const c = view.chest(a);
       fx.text(a.x, a.y - view.size(a) * 0.8, e.name, a.u.side === 'ally' ? '#9af0d4' : '#ffb0ae', true);
-      if (['taunt', 'buff', 'heal', 'healAll', 'summon', 'call'].includes(e.kind)) {
-        view.act(a, 'cast', 0.35); fx.ring(a.x, a.y, view.size(a) * (e.kind === 'heal' ? 0.5 : 0.95), { taunt: '#bfe0ff', buff: '#ffb35c', summon: '#c08cff', call: '#8ff0e8' }[e.kind] || '#9af0a4', 0.5);
+      if (['taunt', 'buff', 'heal', 'healAll', 'summon', 'call', 'ward', 'mirror', 'toll'].includes(e.kind)) {
+        view.act(a, 'cast', 0.35); fx.ring(a.x, a.y, view.size(a) * (e.kind === 'heal' ? 0.5 : 0.95), { taunt: '#bfe0ff', buff: '#ffb35c', summon: '#c08cff', call: '#8ff0e8', ward: '#ffe9a0', mirror: '#d8e8ff', toll: '#ffe08c' }[e.kind] || '#9af0a4', 0.5);
         if (!view.still) fx.burst(c.x, c.y, { n: 12, up: true, grav: -30, colors: e.kind.startsWith('heal') ? ['#eaffd8', '#8ee89a'] : ['#ffe9a0', '#ffb35c'], speed: 50, life: 0.7, spread: view.size(a) * 0.25 });
+        if (e.kind === 'toll') { view.shake(6); G.sfx('crack'); for (let i = 1; i < 4; i++) later(i * 0.1, () => fx.ring(a.x, a.y - view.size(a) * 0.4, view.tile() * i * 1.5, '#ffe08c', 0.5)); }
       }
     }
     function heal(e) {
@@ -94,6 +96,7 @@
         else if (e.type === 'zone') { const a = get(e.id); if (a) { view.act(a, 'cast', 0.4); fx.text(a.x, a.y - view.size(a) * 0.8, e.name, '#ffb0ae', true); } G.sfx('charge'); }
         else if (e.type === 'burst') zoneBurst(e);
         else if (e.type === 'phase') phase(e);
+        else if (e.type === 'rise') later((delay.get(e.src) || 0) + 0.05, () => { const a = get(e.id); if (a) a.hp = e.hp; phase(e); });
         else if (e.type === 'event') regional(e);
         else if (e.type === 'dodge') { const a = get(e.id); if (a) fx.dust(a.x, a.y, 7); }
         else if (e.type === 'break') later(delay.get(e.src) || 0, () => broken(e));

@@ -1,0 +1,63 @@
+// Kazan Dairesi düşmanları: iki yumrukla ezen kazan golemi, boru yılanı, körüklü ateşçi.
+(function () {
+  const G = globalThis.G, { foe, INKY, flat, in_ } = G.towerKit, { blend, GOLD } = G.pix;
+
+  // Kazan golemi: gövdesi soba; iki dev kolunu başının üstünden yere indirir
+  foe('boiler', 'golem', (S, { b, st, w, hurt }, act, fr) => {
+    const A = act({ idle: { dx: 0, deg: 0, el: [25, -30], hand: [25, -10], el2: [-20, -30], hand2: [-21, -11], heat: 1 }, wind: { dx: -4, deg: -12, el: [21, -50], hand: [6, -64], el2: [-19, -50], hand2: [-8, -63], heat: 1.35 }, atk: { dx: 7, deg: 20, el: [31, -32], hand: [35, -9], el2: [21, -36], hand2: [29, -15], heat: 0.8 }, cast: { deg: -4, el: [27, -38], hand: [32, -54], el2: [-24, -38], hand2: [-29, -54], heat: 1.6 }, hurt: { dx: -4, deg: -10, heat: 0.6 } });
+    const F = fr(S, 34 + A.dx, 69), B = F.sub(0, -12 + b * 0.6, A.deg), iron = '#4f4a62', copper = '#c4703c', brass = '#dba344', fire = '#ff7a2c', core = '#ffe890', loc = (x, y) => { const [X, Y] = B.at(x, y); return [X - 34 - A.dx, Y - 69]; };
+    for (const [x, s, c] of [[9, -st, blend(iron, INKY, 0.3)], [-9, st, iron]]) { F.put(F.seg([x, -14], [x + s, -5], 9), c); F.put(F.poly([x - 7 + s, -6], [x + 7 + s, -6], [x + 9 + s, 0], [x - 8 + s, 0]), copper); }
+    const fist = (h, el, sh, c, l) => { F.limb([sh, el, h], [7, 9], c, { cuff: brass }); F.put(F.or(F.el(...h, 9.4, 9)), INKY, flat); F.put(F.el(...h, 8.2, 7.8), l); for (const k of [-4, 0, 4]) F.put(F.seg([h[0] + k, h[1] + 1], [h[0] + k, h[1] + 6], 1.4), blend(l, INKY, 0.5), flat); };
+    fist(A.hand2, A.el2, loc(-12, -26), blend(copper, INKY, 0.35), blend(iron, '#ffffff', 0.05));
+    // bacalar ve buhar
+    for (const [x, h] of [[-13, 43], [-6, 48]]) { B.put(B.poly([x - 3, -30], [x + 3, -30], [x + 3, -h], [x - 3, -h]), iron); B.put(B.seg([x - 4, -h], [x + 4, -h], 3), brass); for (const [k, r] of [[4, 3.4], [9, 4.4]]) B.put(B.el(x - k * 0.7 - w, -h - k * A.heat, r * A.heat * 0.9), '#cfc8da', in_); }
+    B.put(B.poly([-15, -34], [12, -34], [18, -22], [18, -6], [11, 3], [-12, 3], [-18, -6], [-18, -22]), iron); for (const y of [-30, -2]) { B.put(B.seg([-16, y], [15, y], 4), brass); for (const k of [-12, -4, 4, 11]) B.dot(k, y - 1, '#6b4326', 2, 2); }
+    B.put(B.el(3, -14, 13, 12), copper); B.put(B.el(3, -14, 10, 9.4), '#3a1420', flat); B.put(B.poly([-6, -10], [-5, -17 * A.heat + 1], [-1, -13], [2, -21 * Math.min(1.1, A.heat) + w * 0.4], [6, -14], [10, -18 * Math.min(1.1, A.heat)], [12, -10], [8, -6], [-2, -6]), fire, flat); B.put(B.poly([-2, -8], [0, -13], [3, -15 - w * 0.4], [6, -12], [8, -8]), core, flat); for (const k of [-4, 0.4, 5, 9.6]) B.put(B.seg([k, -23], [k, -6], 1.6), INKY, flat); // ızgara
+    const H = B.sub(8, -35, -A.deg * 0.5 + (hurt ? -10 : 0)); H.put(H.poly([-11, 4], [-10, -7], [-4, -12], [7, -11], [12, -5], [12, 4]), copper); H.put(H.seg([-11, 3], [13, 3], 4), brass); H.put(H.poly([-3, -6], [12, -6], [12, 0], [-3, 0]), INKY, flat); if (!hurt) { H.dot(0, -5, core, 4, 3); H.dot(7, -5, core, 4, 3); } H.put(H.seg([0, -11], [0, -15], 3), brass); H.put(H.seg([-4, -15], [4, -15], 2.6), '#d8453a');
+    B.put(B.el(-9, -24, 5.4), brass); B.put(B.el(-9, -24, 3.8), '#fffbe8', flat); B.put(B.line(1.4, [-9, -24], [-9 + A.heat * 2.4 - 1.4, -26.6]), '#d8453a', flat);
+    fist(A.hand, A.el, loc(12, -26), copper, blend(iron, '#ffffff', 0.2));
+  });
+
+  // Boru yılanı: flanşlı bakır borulardan gövde, başı vana; kasılıp buhar püskürtür
+  foe('pipeSnake', 'serpent', (S, { b, st, w, hurt }, act, fr) => {
+    const A = act({ idle: { p: [[-23, -5], [-9, -5], [5, -5], [14, -14], [7, -25], [-3, -33], [2, -45]], head: [11, -49], deg: 4, jaw: 8, jet: 0.05 }, wind: { p: [[-20, -5], [-7, -5], [8, -5], [14, -15], [4, -24], [-10, -30], [-13, -43]], head: [-6, -51], deg: -16, jaw: 4, jet: 0.05 }, atk: { p: [[-24, -5], [-12, -5], [0, -7], [6, -17], [2, -29], [7, -38], [16, -37]], head: [25, -32], deg: 14, jaw: 30, jet: 1 }, cast: { p: [[-22, -5], [-8, -5], [7, -5], [14, -15], [6, -26], [-4, -36], [0, -49]], head: [10, -55], deg: -26, jaw: 30, jet: 0.4 }, hurt: { p: [[-24, -5], [-9, -5], [6, -5], [12, -14], [3, -24], [-8, -31], [-6, -42]], head: [2, -48], deg: -20, jaw: 16 } });
+    const F = fr(S, 37, 69), pipe = '#c4703c', dark = '#7d4030', brass = '#e0b050', teal = '#3f9a94', core = '#e8fbff', p = A.p.map(([x, y], i) => [x + st * (i < 3 ? 0.7 - i * 0.3 : 0), y - (i > 3 ? b * (i - 3) * 0.4 : 0) - (i < 3 && i % 2 ? Math.abs(st) * 0.5 : 0)]), all = [...p, A.head];
+    F.put(F.or(F.seg([p[0][0], p[0][1]], [p[0][0] - 5, p[0][1] - 9 - w], 5)), dark); F.put(F.cut(F.el(p[0][0] - 6, p[0][1] - 13 - w, 6), F.el(p[0][0] - 6, p[0][1] - 13 - w, 3)), '#d8453a'); // kuyruk vanası
+    for (let i = 0; i < all.length - 1; i++) { const [a, q] = [all[i], all[i + 1]]; F.put(F.seg(a, q, 13.4 - i * 0.5), INKY, flat); F.put(F.seg(a, q, 10.6 - i * 0.4), i % 2 ? teal : pipe); }
+    for (let i = 1; i < p.length; i++) { const [x, y] = p[i], q = all[i + 1], o = p[i - 1], a = Math.atan2(q[1] - o[1], q[0] - o[0]), nx = -Math.sin(a) * 6.6, ny = Math.cos(a) * 6.6; F.put(F.seg([x - nx, y - ny], [x + nx, y + ny], 5), brass); F.dot(x - nx * 0.6 - 0.5, y - ny * 0.6 - 0.5, dark, 1, 1); F.dot(x + nx * 0.6 - 0.5, y + ny * 0.6 - 0.5, dark, 1, 1); }
+    F.put(F.el((p[2][0] + p[3][0]) / 2 - 1, (p[2][1] + p[3][1]) / 2, 5.6), brass); F.put(F.el((p[2][0] + p[3][0]) / 2 - 1, (p[2][1] + p[3][1]) / 2, 3.8), '#fffbe8', flat); F.put(F.line(1.4, [(p[2][0] + p[3][0]) / 2 - 1, (p[2][1] + p[3][1]) / 2], [(p[2][0] + p[3][0]) / 2 + 1 + w * 0.5, (p[2][1] + p[3][1]) / 2 - 2.6]), '#d8453a', flat);
+    const H = F.sub(...A.head, A.deg), J = H.sub(1, 4, A.jaw), q = A.jet; J.put(J.poly([-4, -2], [16, -1], [17, 4], [-1, 6]), dark); for (const k of [7, 11, 15]) J.put(J.poly([k - 1.6, 0], [k, -5], [k + 1.6, 0]), '#dfe4f0');
+    { const x = 16, l = 26 * q; H.put(H.poly([x, 2], [x + l * 0.5, -5 * q], [x + l * 0.7, -10 * q], [x + l, -7 * q + 2], [x + l * 1.05, 4], [x + l, 11 * q + 2], [x + l * 0.6, 12 * q + 2], [x + l * 0.4, 8 * q + 2], [x, 6]), '#a8d8e8', in_); H.put(H.poly([x, 3], [x + l * 0.6, -3 * q + 2], [x + l * 0.8, 4], [x + l * 0.5, 7 * q + 2], [x, 5]), core, flat); }
+    H.put(H.poly([-10, -8], [4, -11], [17, -7], [20, -2], [19, 3], [-6, 5], [-11, 0]), pipe); H.put(H.poly([14, -8], [20, -7], [21, 4], [15, 4]), brass); for (const k of [9, 13]) H.put(H.poly([k - 1.6, 3], [k, 9], [k + 1.6, 3]), '#dfe4f0'); H.put(H.line(3, [-10, -8], [-9, 5]), brass);
+    H.put(H.seg([-2, -10], [-2, -15], 3), brass); H.put(H.cut(H.el(-2, -17, 9, 4), H.el(-2, -17, 6, 1.8)), '#d8453a'); H.put(H.seg([-9, -17], [5, -17], 1.6), '#d8453a', in_); if (hurt) H.put(H.line(2, [3, -5], [9, -2]), INKY, flat); else { H.eye(6, -3.4, '#ffe03a', 5, 4); H.put(H.line(1.6, [6.4, -5.4], [6.4, -1.4]), INKY, flat); H.put(H.line(2.4, [1, -8], [11, -5]), dark, in_); }
+  });
+
+  // Ateşçi: kısa ve tombul; dev körüğü iki yana açıp bastırınca alev fışkırır
+  foe('stoker', 'goblin', (S, { b, st, w, hurt }, act, fr) => {
+    const A = act({ idle: { dx: 0, deg: 0, gap: 8, aim: 0, fire: 0.05, bx: 12, by: -20 }, wind: { dx: -4, deg: -12, gap: 17, aim: -10, fire: 0.05, bx: 10, by: -24 }, atk: { dx: 2, deg: 14, gap: 2.6, aim: 4, fire: 1, bx: 12, by: -21 }, cast: { deg: -4, gap: 15, aim: -34, fire: 0.5, bx: 11, by: -26 }, hurt: { dx: -4, deg: -14, gap: 5 } });
+    const F = fr(S, 28 + A.dx, 69), B = F.sub(0, -9 + b, A.deg), coat = '#3f7a8a', apron = '#8a5434', sack = '#a88a58', mask = '#d8b878', glow = '#ff9a2c', loc = (x, y) => { const [X, Y] = B.at(x, y); return [X - 28 - A.dx, Y - 69]; };
+    for (const [x, s, c] of [[6, -st, '#33445c'], [-6, st, '#435a74']]) { F.put(F.seg([x, -12], [x + s, -4], 8), c); F.put(F.poly([x - 6 + s, -6], [x + 5 + s, -6], [x + 10 + s, 0], [x - 7 + s, 0]), '#5b3a30'); }
+    B.put(B.el(-13, -19, 12, 14), sack); for (const [x, y, r] of [[-19, -32, 4], [-13, -35, 5], [-7, -32, 4]]) B.put(B.el(x, y, r), '#38324a', { tex: 'rock' }); B.dot(-14, -36, glow, 3, 2); B.dot(-19, -32, glow, 2, 1); B.put(B.seg([-22, -28], [-4, -28], 3), '#6b4a34'); B.put(B.line(1.4, [-18, -20], [-13, -14], [-17, -10]), '#7a5c38', flat);
+    B.put(B.poly([-10, -20], [9, -20], [13, 1], [-12, 1]), coat); B.put(B.poly([1, -18], [10, -18], [13, 0], [1, 0]), apron); B.put(B.seg([-12, -4], [13, -4], 3.4), '#4b3222'); B.put(B.el(5, -4, 2.6), GOLD);
+    // baş: camlı maske ve hortum
+    const H = B.sub(3, -30, -A.deg * 0.6); H.put(H.el(0, 0, 12, 11.6), mask); H.put(H.poly([-13, -3], [-10, -11], [0, -16], [10, -11], [12, -3]), coat); H.put(H.seg([-14, -3], [14, -4], 4), '#5b3a30'); for (const [k, r] of [[-1, 5], [8.6, 4.4]]) { H.put(H.el(k, 3, r), '#5b3a30'); H.put(H.el(k, 3, r - 1.4), hurt ? INKY : glow, flat); if (!hurt) { H.put(H.el(k + 0.6, 3.4, 1.4), '#ffe890', flat); H.dot(k - 2, 0, '#ffffff', 2, 1); } } H.put(H.seg([4, 8], [11, 10], 6), '#7a5c38'); H.put(H.el(12, 10.4, 3, 3.6), '#38324a');
+    // körük: iki kanadın açıklığı gap
+    const K = F.sub(A.bx, A.by, A.aim), g = A.gap; K.put(K.poly([-9, -g], [2, -g * 0.7], [16, -2], [16, 2], [2, g * 0.7], [-9, g], [-12, 0]), '#d8503a'); for (const k of [-6, 0, 6]) K.put(K.line(1.4, [k, -g * (16 - k) / 25], [k - 2, 0], [k, g * (16 - k) / 25]), '#8a2a30', flat);
+    for (const d of [1, -1]) { const p = [-11, d * (g + 1.4)]; K.put(K.or(K.seg([16, d * 1.6], p, 4.6)), INKY, flat); K.put(K.seg([16, d * 1.6], p, 3.6), '#9a6a3c'); K.put(K.seg(p, [p[0] - 7, p[1] + d * 1.6], 3), '#6b4a34'); }
+    K.put(K.poly([14, -4], [22, -2.6], [30, -2.2], [30, 2.2], [22, 2.6], [14, 4]), '#8d95ad'); K.put(K.seg([30, -3], [30, 3], 3), GOLD);
+    { const f = A.fire, x = 31, l = 27 * f; K.put(K.poly([x, -2 * f], [x + l * 0.4, -8 * f], [x + l * 0.5, -4 * f], [x + l * 0.8, -9 * f], [x + l * 0.8, -3 * f], [x + l * 1.1, w * 0.4], [x + l * 0.8, 4 * f], [x + l * 0.75, 9 * f], [x + l * 0.45, 5 * f], [x + l * 0.35, 8 * f], [x, 2 * f]), '#ff7a2c', in_); K.put(K.poly([x, -f], [x + l * 0.45, -3 * f], [x + l * 0.8, 0], [x + l * 0.45, 3 * f], [x, f]), '#ffe890', flat); }
+    const kp = (x, y) => { const [X, Y] = K.at(x, y); return [X - 28 - A.dx, Y - 69]; }, up = kp(-15, -g - 2), dn = kp(-15, g + 2), s1 = loc(7, -17); F.limb([loc(-3, -14), [(loc(-3, -14)[0] + dn[0]) / 2 - 3, (loc(-3, -14)[1] + dn[1]) / 2 + 4], dn], [6, 5.4], blend(coat, INKY, 0.25), { hand: '#c86a4a', size: 3.6 }); F.limb([s1, [(s1[0] + up[0]) / 2 + 6, (s1[1] + up[1]) / 2 + 2], up], [6.6, 5.6], blend(coat, '#ffffff', 0.15), { hand: '#e88a5a', size: 4 });
+  });
+
+  // Testere çark: ortasında tek göz; geri çekilip dönerek üstüne yuvarlanır
+  foe('sawGear', 'bat', (S, { b, st, w, hurt }, act, fr) => {
+    const A = act({ idle: { dx: 0, y: 0, rot: 0, sp: 0.05, lid: 0, look: 2 }, wind: { dx: -9, y: 0, rot: -22, sp: 0.05, lid: 3, look: 3 }, atk: { dx: 13, y: -3, rot: 30, sp: 1, lid: 2, look: 4 }, rec: { dx: 10, y: 0, rot: 44, sp: 0.2 }, cast: { y: -6, rot: 18, sp: 0.5, lid: -1, look: 0 }, hurt: { dx: -5, rot: -14, lid: 5, look: -1 } });
+    const F = fr(S, 33 + A.dx, 69), C = F.sub(0, -29 + A.y - Math.abs(b) * 0.6, 0), R = C.sub(0, 0, A.rot + st * 3 + b), steel = '#8f9ab4', dark = '#4c5270', brass = '#d8983c', hot = '#ff7a2c', q = A.sp;
+    for (const [x, y, l] of [[-22, 18, 22], [-26, 6, 16], [-18, 26, 17]]) C.put(C.poly([x + 4, y - 3], [x + 4, y + 3], [x - l * q, y + 4 * q], [x - l * 0.6 * q, y + 1]), hot, in_); // kıvılcım izi
+    for (let i = 0; i < 10; i++) { const T = R.sub(0, 0, i * 36); T.put(T.poly([-6, -20], [-3, -28.4], [7, -25], [6, -19]), i % 2 ? steel : blend(steel, '#ffffff', 0.16)); T.put(T.line(1.4, [-3, -28], [6.6, -25]), i % 2 ? hot : '#ffd08a', flat); }
+    R.put(R.el(0, 0, 22), dark); R.put(R.cut(R.el(0, 0, 20.4), R.el(0, 0, 15.4)), steel); for (let i = 0; i < 5; i++) { const T = R.sub(0, 0, i * 72 + 18); T.put(T.poly([-3, -9], [3, -9], [2.4, -17], [-2.4, -17]), steel); T.put(T.el(0, -18, 1.7), brass, in_); }
+    C.put(C.el(0, 0, 13), brass); C.put(C.el(0, 0, 10.6), '#3a1a24', flat); C.put(C.el(0.6, 0, 9), hot, flat); C.put(C.el(0.8, 0, 7), '#ffd94a', flat); C.put(C.el(A.look, 0, 2.6, 5), INKY, flat); C.dot(-3, -5, '#ffffff', 3, 2); C.put(C.poly([-12, -11], [12, -11], [12, -7 + A.lid], [0, -5 + A.lid * 1.2], [-12, -8 + A.lid]), brass); C.put(C.poly([-11, 9], [11, 9], [9, 7 - A.lid * 0.6], [0, 6 - A.lid * 0.6], [-9, 7 - A.lid * 0.6]), blend(brass, INKY, 0.25), in_);
+    // alt dişler: çarkın altından sarkan çene ve iki kısa bacak
+    for (const [x, s, c] of [[9, -st, dark], [-9, st, steel]]) { F.limb([[x * 0.7, -10 + A.y * 0.4], [x + 3 + s * 0.4, -7], [x + s, -2]], [4, 3.6], c); F.put(F.poly([x - 4 + s, -4], [x + 3 + s, -4], [x + 8 + s, 0], [x - 5 + s, 0]), brass); }
+  });
+})();

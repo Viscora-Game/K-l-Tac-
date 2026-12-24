@@ -29,7 +29,7 @@
     return out;
   }
   function render(look, name) {
-    G.tween.scale(G.art.unit(look) / 48);
+    const u = G.art.unit(look); G.tween.scale(u / 48, G.towerFoes && G.towerFoes[look.kind] ? (u > 100 ? 26 : 20) : 0);
     const kind = name.slice(0, -1), i = +name.slice(-1), ops = {}, at = (pose) => ops[pose] || (ops[pose] = record(look, pose));
     if (kind === 'death') return G.death.play(at('hurt'), look.kind ? G.art.BODY[look.kind] : look.race, i);
     const [, a, b, k, extra] = LINES[kind][i], list = k === 1 ? at(b) : mix(at(a), at(b), k), gun = list.find((op) => op.t === 'weapon');

@@ -17,7 +17,7 @@
   }
   function go(n, a) {
     const from = TABS.indexOf(name), to = TABS.indexOf(n), d = from >= 0 && to >= 0 ? to - from : 0;
-    const was = name; name = n; arg = a; render(); if (was !== n) G.cloud.settle(); main().scrollTop = 0; G.ui.slide(current.el, d, d ? 200 : 260); if (waiting || current.hold) G.coach.close(); else G.coach.enter(n); // hold: ekran öğreticiyi kendi çağırır
+    const was = name; name = n; arg = a; G.tower.follow(n, a); render(); if (was !== n) G.cloud.settle(); main().scrollTop = 0; G.ui.slide(current.el, d, d ? 200 : 260); if (waiting || current.hold) G.coach.close(); else G.coach.enter(n); // hold: ekran öğreticiyi kendi çağırır
   }
   function resize() {
     if (!current || !main().clientWidth) return;

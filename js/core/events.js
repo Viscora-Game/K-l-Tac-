@@ -1,15 +1,29 @@
-// Bölge olayı kuralları (data/events.js). Olay hasarını önce kalkan emer; kimseyi öldürmez, en az 1 can bırakır; boss'lar payın çeyreğini alır.
+// Bölge olayı ve kule katı kuralları (data/events.js, data/tower.js). Olay hasarını önce kalkan emer; kimseyi öldürmez, en az 1 can bırakır; boss'lar payın çeyreğini alır.
 (function () {
   const G = globalThis.G, D = G.data, BOSS = 0.25;
-  const start = (stage) => { const e = D.events[stage.theme]; return e ? { ...e, left: e.first || 0, told: false } : null; };
+  const start = (stage) => { const e = stage.rule || D.events[stage.theme]; return e ? { ...e, left: e.first || 0, told: false } : null; };
   // Sürekli özelliğin katı; bölgede yoksa 1
   const factor = (b, k) => (b.event && b.event[k]) || 1;
   // Vuruşun gücü: ağaçlar uzaktan vuruşu keser, canı azalan son gücüyle vurur
-  function force(b, src) { const l = b.event && b.event.last; return (src.style === 'ranged' ? factor(b, 'cover') : 1) * (l && src.hp / src.maxHp < l[0] ? l[1] : 1); }
+  function force(b, src) { const l = b.event && b.event.last; return factor(b, src.style === 'ranged' ? 'cover' : 'reach') * (src.struck ? 1 : factor(b, 'opening')) * (l && src.hp / src.maxHp < l[0] ? l[1] : 1); }
   const pace = (b, u) => u.buffs.reduce((v, f) => (f.stat === 'pace' ? v * f.mult : v), factor(b, 'pace'));
+  // Kule: savaş kurulurken düşmanın boyu ve kalkanı, susan büyük yetenekler
+  function open(b) {
+    const e = b.event; if (!e) return;
+    for (const u of b.units) { if (e.silent) u.ult = u.wrath = null; if (u.side === 'enemy' && e.foe) { u.maxHp = u.hp = Math.round(u.maxHp * e.foe.hp); u.atk *= e.foe.atk; u.big *= e.foe.big; u.noStun = u.noStun || !!e.foe.noStun; } if (u.side === 'enemy' && e.ward) { u.shield = Math.round(u.maxHp * e.ward); G.battle.rules.emit(b, 'shield', { id: u.id, shield: u.shield }); } }
+  }
+  // Kimseyi öldürmeyen kural hasarı; önce kalkan emer
+  function sting(b, u, n) { const soak = Math.min(u.shield, Math.round(n)), loss = Math.min(u.hp - 1, Math.round(n) - soak); if (soak + loss <= 0) return; u.shield -= soak; u.hp -= loss; G.battle.rules.emit(b, 'hit', { id: u.id, src: null, n: soak + loss, crit: false, dot: true, color: b.event.color, hp: u.hp, shield: u.shield }); }
+  // Vuruş indi: diken vuranı yakar, kan taşı iyileştirir
+  function struck(b, src, t, n) {
+    const e = b.event; src.struck = true; if (!e || src.dead) return;
+    if (e.thorns && src.style === 'melee') sting(b, src, n * e.thorns); if (e.leech) G.battle.rules.mend(b, null, src, n * e.leech);
+  }
   // Biri düştü: ruhu takımına güç verir. Üst üste binmez, süre yenilenir
   function fell(b, t) {
-    const e = b.event, R = G.battle.rules; if (!e || e.kind !== 'spirit' || t.owner) return; const list = R.mates(b, t); if (!list.length) return;
+    const e = b.event, R = G.battle.rules; if (!e || t.owner) return;
+    if (e.burst) { const near = b.units.filter((u) => !u.dead && R.dist(u, t) <= 1); tell(b, e, near); for (const u of near) sting(b, u, u.maxHp * e.burst * (u.boss ? BOSS : 1)); }
+    if (e.kind !== 'spirit') return; const list = R.mates(b, t); if (!list.length) return;
     for (const u of list) { u.buffs = u.buffs.filter((f) => !f.spirit); u.buffs.push({ stat: 'atk', mult: 1 + e.share, left: e.dur, spirit: true }); } tell(b, e, list);
   }
   const tell = (b, e, list, lane = null) => { G.battle.rules.emit(b, 'event', { name: e.quiet && e.told ? '' : e.name, kind: e.kind, color: e.color, lane, targets: list.map((u) => u.id) }); e.told = true; };
@@ -38,9 +52,9 @@
       else if (e.kind === 'rage') u.buffs.push({ stat: 'atk', mult: 1 + e.share, left: e.dur });
       else if (e.kind === 'slow') u.buffs.push({ stat: 'pace', mult: 1 - e.share, left: e.dur });
       else if (e.kind === 'stun' || e.kind === 'sleep') { if (!u.noStun) { u.stun = Math.max(u.stun, e.share); R.emit(b, 'stun', { id: u.id }); } }
-      else { const soak = Math.min(u.shield, Math.round(n)), loss = Math.min(u.hp - 1, Math.round(n) - soak); if (soak + loss > 0) { u.shield -= soak; u.hp -= loss; R.emit(b, 'hit', { id: u.id, src: null, n: soak + loss, crit: false, dot: true, color: e.color, hp: u.hp, shield: u.shield }); } }
+      else sting(b, u, n);
     }
     if (e.grow) e.share = Math.min(e.max, e.share + e.grow);
   }
-  G.events = { start, tick, factor, force, pace, fell };
+  G.events = { start, open, struck, tick, factor, force, pace, fell };
 })();

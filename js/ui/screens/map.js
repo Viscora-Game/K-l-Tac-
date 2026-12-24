@@ -18,7 +18,7 @@
     }
     return {
       hold: won != null, // öğretici zafer animasyonundan sonra başlar
-      el: h('section.map', null, h('div.map-view', null, world.el, title, chest.el), foot), resize: () => { world.fit(); },
+      el: h('section.map', null, h('div.map-view', null, world.el, title, chest.el, G.towerGate(() => go('tower'))), foot), resize: () => { world.fit(); },
       mount() {
         foot.replaceChildren(G.mapPanel(start, () => G.app.enterStage(start))); // alt kart ölçümden önce yerinde olmalı ki harita yüksekliği doğru çıksın
         world.fit(); world.select(start); world.showStage(start); world.start();

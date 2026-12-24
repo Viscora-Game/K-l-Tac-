@@ -1,23 +1,24 @@
-// Savaş öncesi dizilim: karakterler sürüklenerek ya da seç-dokun ile yerleştirilir.
+// Savaş öncesi dizilim (index: bölüm sırası, Kül Kulesi'nde 'kule'): karakterler sürüklenerek ya da seç-dokun ile yerleştirilir.
 (function () {
   const G = globalThis.G, D = G.data, S = G.state, F = G.field, { h, fill, calm, loop } = G.ui, { screens, go } = G.app;
   const homeX = G.battle.homeX, B = D.board;
 
   screens.prep = (index) => {
-    const st = D.stages[index], still = calm(), size = () => Object.keys(S.get().team).length, char = (id) => S.get().chars[id];
+    const kule = index === 'kule'; if (kule) G.tower.enter(); const st = G.tower.stageAt(index), max = kule ? G.tower.limitOf(st) : B.maxTeam, still = calm(), size = () => Object.keys(S.get().team).length, char = (id) => S.get().chars[id];
     const canvas = h('canvas', { 'aria-hidden': 'true' }), cells = h('div'), ties = G.ties(), field = h('div.field', null, canvas, cells, ties.el), side = h('aside.side.panel'), ghost = h('div.ghost', { hidden: true });
     const el = h('section.prep', null, field, side, ghost), actors = {}; // actors: ekrandaki konum ve iniş animasyonu
     let L = null, g = null, sel = null, held = null, note = '', tab = 'stage', clock = 0, stop = null; // held: { id, px, py, cell, inside }
-    const dark = new Set(st.enemies.map(([e]) => e).filter((e) => !G.bestiary.met(e))), fx = G.fx.create(() => (L ? L.p : 1)), warm = G.sprites.warmer([...st.enemies.map(([e]) => D.enemies[e].look), ...Object.keys(S.get().team).map((id) => S.lookOf(char(id)))]); // savaşın hareket kareleri oyuncu dizilim yaparken hazırlanır, savaşta takılma olmaz
+    const dark = new Set(st.enemies.map(([e]) => e).filter((e) => !D.enemies[e].note && !G.bestiary.met(e))), fx = G.fx.create(() => (L ? L.p : 1)), warm = G.sprites.warmer([...st.enemies.map(([e]) => D.enemies[e].look), ...Object.keys(S.get().team).map((id) => S.lookOf(char(id)))]); // savaşın hareket kareleri oyuncu dizilim yaparken hazırlanır, savaşta takılma olmaz
 
     const spot = (id) => { const t = S.get().team[id]; return t && L.foot(homeX('ally', t.depth), t.lane); };
     const toCell = (c) => (c && c.x < B.sideDepth ? { depth: B.sideDepth - 1 - c.x, lane: c.lane } : null);
     const land = (id) => { const p = spot(id); if (!p) return; const a = actors[id] = actors[id] || { ...p }; a.land = 0.28; if (!still) fx.dust(p.x, p.y, 9); };
     function put(id, c) {
-      const other = S.at(c.depth, c.lane);
-      if (!S.place(id, c.depth, c.lane)) { note = T`Takım dolu (${B.maxTeam}). Önce birini yedeğe al.`; return false; }
+      const other = S.at(c.depth, c.lane); if (refuse(id)) return false;
+      if ((!S.get().team[id] && !other && size() >= max) || !S.place(id, c.depth, c.lane)) { note = T`Takım dolu (${max}). Önce birini yedeğe al.`; return false; }
       land(id); if (other && other !== id) land(other); G.sfx('drop'); return true;
     }
+    const refuse = (id) => { const n = kule ? G.tower.rest(id) : 0, no = n > 0; if (no) note = T`${char(id).name} dinleniyor, ${n} kat sonra dönebilir.`; return no; };
     function bench(id) { if (size() < 2) { note = T`Sahada en az bir karakter kalmalı.`; return; } S.unplace(id); delete actors[id]; }
 
     const drag = G.drag({
@@ -32,7 +33,7 @@
       },
       onEnd(e, cancelled) {
         const { id, cell, inside, px, py } = held, was = S.get().team[id]; held = null; ghost.hidden = true; el.classList.remove('dragging');
-        if (!cancelled) { if (cell) { if (was || size() < B.maxTeam || S.at(cell.depth, cell.lane)) actors[id] = { x: px, y: py + L.size * 0.45 }; put(id, cell); } else if (was && !inside && side.contains(document.elementFromPoint(e.clientX, e.clientY))) bench(id); else if (was) actors[id] = { x: px, y: py + L.size * 0.45 }; }
+        if (!cancelled) { if (cell) { if (was || size() < max || S.at(cell.depth, cell.lane)) actors[id] = { x: px, y: py + L.size * 0.45 }; put(id, cell); } else if (was && !inside && side.contains(document.elementFromPoint(e.clientX, e.clientY))) bench(id); else if (was) actors[id] = { x: px, y: py + L.size * 0.45 }; }
         sel = null; paint();
       },
     });
@@ -56,24 +57,25 @@
     const idle = () => { const a = G.odds.weak(st) && G.advice.best(); return a ? T`İpucu: ${a.text}` : T`Karakterini tutup istediğin karoya sürükle.`; }; // güç yetmiyorsa nasıl güçlenileceği
     function hint() { // sürüklerken parmağın altındaki sıranın etkisi, yoksa ne yapılacağı
       const row = held && held.cell ? held.cell.depth : sel && S.get().team[sel] ? S.get().team[sel].depth : null;
-      hintEl.textContent = note || (sel && row != null ? `${D.rows[row].name}: ${D.rows[row].hint}.` : sel ? T`${char(sel).name} için bir karo seç.` : idle());
+      hintEl.textContent = note || stuck() || (sel && row != null ? `${D.rows[row].name}: ${D.rows[row].hint}.` : sel ? T`${char(sel).name} için bir karo seç.` : idle());
     }
-    const tags = G.regionTags(st.theme), reserves = G.reserves(st.theme, { onGrab: (e, id, scrolls) => drag.grab(e, id, scrolls), onPick(id) { note = ''; sel = sel === id ? null : id; paint(); } });
+    const tags = G.regionTags(st.theme, st.rule, st.tower ? G.foeKinds(st) : []), reserves = G.reserves(st.theme, { kule, onGrab: (e, id, scrolls) => drag.grab(e, id, scrolls), onPick(id) { note = ''; sel = sel === id ? null : id; paint(); } });
     // Seçileni sahaya alır; takım doluysa yerini alacağı karaktere dokunulması beklenir
     function enter(id) {
-      if (size() >= B.maxTeam) { note = T`Takım dolu. ${char(id).name} kimin yerine geçecekse ona dokun.`; return paint(); }
+      if (refuse(id)) { sel = null; return paint(); } if (size() >= max) { note = T`Takım dolu. ${char(id).name} kimin yerine geçecekse ona dokun.`; return paint(); }
       if (S.autoPlace(id)) { land(id); G.sfx('drop'); } sel = null; paint();
     }
     const card = () => G.pickCard(sel, { theme: st.theme, onGrow: () => go('roster', { id: sel, back: index }), onField: !S.get().team[sel] ? () => enter(sel) : size() > 1 ? () => { bench(sel); sel = null; paint(); } : null });
     // Kısa ekranda (telefon) bölüm bilgisi ve yedekler iki sekmeye ayrılır; düzeni css/prep.css kurar
     const tabs = () => h('div.side-tabs', { role: 'group' }, [['stage', T`Bölüm`], ['bench', `${T`Yedekler`} ${reserves.count()}`]].map(([id, name]) => h('button', { 'data-k': 'tab-' + id, 'aria-pressed': String(tab === id), onclick: () => { tab = id; panel(); } }, name)));
+    const leave = () => (kule ? go('tower') : go('map', { focus: index })), stuck = () => kule && G.tower.block();
     function panel() {
       for (const id in S.get().team) warm.add(S.lookOf(char(id))); if (!reserves.count()) tab = 'stage';
       hint(); tags.paint(); ties.paint(); side.dataset.tab = tab;
-      fill(side, h('div.side-head', null, h('small.dim', null, T`Bölüm ${index + 1}`), h('h2', null, st.name)), reserves.count() ? tabs() : '',
+      fill(side, h('div.side-head', null, h('small.dim', null, kule ? T`Kat ${st.tower}` : T`Bölüm ${index + 1}`), h('h2', null, st.name)), reserves.count() ? tabs() : '',
         h('div.stage-info', null, G.odds.meter(st), tags.el),
         reserves.el, h('div.slot', null, sel && !held && !note ? card() : hintEl), // seçilenin kartı listenin altında: açılınca dokunulan yüz yerinden oynamaz
-        h('div.go', null, h('button', { onclick: () => go('map', { focus: index }) }, T`Harita`), h('button.primary', { disabled: !size(), onclick: () => go('fight', index) }, T`Savaş`)));
+        h('div.go', null, h('button', { onclick: leave }, kule ? T`Kule` : T`Harita`), h('button.primary', { disabled: !size() || !!stuck(), onclick: () => go('fight', index) }, T`Savaş`)));
       reserves.paint(sel); // panele yerleştikten sonra: kaydırma yeri ölçüyle korunur
     }
     function paint() { if (L) buildCells(); panel(); }
@@ -85,7 +87,7 @@
       if (held && held.cell) F.mark(g, L, homeX('ally', held.cell.depth), held.cell.lane, '#ffd98a', 0.4);
       else if (sel && !held && s.team[sel]) F.mark(g, L, homeX('ally', s.team[sel].depth), s.team[sel].lane, '#ffd98a', 0.32);
       const list = st.enemies.map(([e, depth, lane], i) => { // karşılaşılmamış düşman silüet durur
-        const look = D.enemies[e].look, z = L.size * (D.enemies[e].big || 1); return { look, ...F.stand(L, L.foot(homeX('enemy', depth), lane), look, z), z, flip: true, shade: dark.has(e), i: i + 3 }; });
+        const look = D.enemies[e].look, z = L.size * (D.enemies[e].big || 1) * (st.rule && st.rule.foe ? st.rule.foe.big : 1); const p = L.foot(homeX('enemy', depth), lane), half = z > L.size * 1.1 ? z * 0.48 : 0; if (half) p.x = Math.min(L.width - half, p.x); return { look, ...F.stand(L, p, look, z), z, flip: true, shade: dark.has(e), i: i + 3 }; });
       Object.keys(s.team).forEach((id, i) => {
         if (held && held.id === id) return;
         const to = spot(id), a = actors[id] = actors[id] || { ...to }, q = still ? 1 : Math.min(1, dt * 16); a.x += (to.x - a.x) * q; a.y += (to.y - a.y) * q;
@@ -97,6 +99,6 @@
       if (held && held.inside) { const y = held.py + L.size * 0.45; F.shadow(g, held.px, y + L.p * 5, L.size, 0.8); G.sprites.draw(g, S.lookOf(char(held.id)), held.px, y - L.p * 4, L.size * 1.08, { tilt: still ? 0 : Math.sin(clock * 9) * 0.05 }); }
     }
     function fit() { if (!field.clientWidth) return; L = F.layout(field.clientWidth, field.clientHeight); g = F.canvas(L.width, L.height, canvas, L.p); for (const id in actors) delete actors[id]; paint(); }
-    return { bare: true, music: [st.theme, 0], el, back: () => go('map', { focus: index }), resize: fit, mount() { panel(); fit(); stop = loop(frame); }, destroy() { drag.dispose(); if (stop) stop(); } };
+    return { bare: true, music: [st.music || st.theme, 0], el, back: leave, resize: fit, mount() { panel(); fit(); stop = loop(frame); }, destroy() { drag.dispose(); if (stop) stop(); } };
   };
 })();

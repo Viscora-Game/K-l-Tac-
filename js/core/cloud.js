@@ -11,7 +11,7 @@
   const who = () => { try { return (app() && JSON.parse(app().hesap() || 'null')) || null; } catch (e) { return null; } };
   const tell = (s) => { state = s; if (G.cloud.onChange) G.cloud.onChange(s); };
   const safe = () => !(G.ads && G.ads.busy()) && !(G.iap && G.iap.busy()) && (!G.cloud.canSwap || G.cloud.canSwap()); // savaşın, reklamın ya da ödemenin ortasında kayıt değiştirilmez
-  const plain = (v) => JSON.stringify({ ...v, settings: 0, campAt: 0, quest: 0, wave: { ...v.wave, at: 0 } });
+  const plain = (v) => JSON.stringify({ ...v, settings: 0, campAt: 0, quest: 0, tower: 0, wave: { ...v.wave, at: 0 } });
 
   S.onSave = () => {
     if (!meta) return; changes++; if (!meta.dirty) { meta.dirty = true; keep(); }

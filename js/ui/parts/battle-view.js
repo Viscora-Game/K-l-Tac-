@@ -34,6 +34,7 @@
         if (o) { const q = L.foot(o.x, o.lane).x, d = p.x >= q ? 1 : -1, gap = half * 0.8 + L.tw * 0.3; if (Math.abs(p.x - q) < gap) p.x = q + d * gap; }
         p.x = Math.max(half * 0.7, Math.min(L.width - half * 0.7, p.x));
       }
+      else if (u.big > 1.1) { const half = L.size * u.big * 0.48; p.x = Math.max(half, Math.min(L.width - half, p.x)); } // iri düşman kenardan taşmaz
       return F.stand(L, p, u.look, L.size * u.big);
     }
     // Saldırı yönü: gövdeden gövdeye birim vektör
@@ -83,6 +84,7 @@
       } else if (a.born < 1) { o.alpha = a.born; o.white = 1 - a.born; }
       F.shadow(g, a.x, a.y, z, a.fall >= 0 ? 1 - Math.min(1, a.fall / FALL) : 1); if (a.fall < 0) F.team(g, a.x, a.y, z, u.side);
       if (u.taunt > 0 && a.fall < 0) { g.globalAlpha = 0.35; F.shadow(g, a.x, a.y, z, 1.35); g.globalAlpha = 1; }
+      if (u.mirror && a.fall < 0 && b.time < u.mirror.till) o.white = Math.max(o.white || 0, still ? 0.25 : 0.22 + Math.sin(clock * 14) * 0.16); // aynası parlıyor
       if (u.charge > 0 && a.fall < 0) charge(a, z, o);
       G.sprites.draw(g, u.look, x, y, z, o);
       if (a.fall < 0 && u.stun > 0) for (let i = 0; i < 3; i++) { const t = (still ? 0 : clock * 5) + i * 2.1; g.fillStyle = '#ffe08c'; g.fillRect(a.x + Math.cos(t) * z * 0.2, a.y - z * 0.86 + Math.sin(t) * p * 2, p * 2, p * 2); }

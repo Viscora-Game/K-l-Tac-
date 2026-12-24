@@ -1,0 +1,56 @@
+// Çan Katı düşmanları: savrulan çan, pike yapan baykuş, yıldız küresi, demir rüzgâr horozu.
+(function () {
+  const G = globalThis.G, { foe, INKY, flat, in_ } = G.towerKit, { blend, GOLD } = G.pix;
+
+  // Çan gulyabanisi: çanın içinde yaşar; bütün çanı arkaya alıp tokmak gibi öne savurur
+  foe('bellGhoul', 'golem', (S, { b, st, w, hurt }, act, fr) => {
+    const A = act({ idle: { dx: 0, deg: 0, y: 0, clap: 0, el: [21, -24], hand: [26, -8], el2: [-20, -24], hand2: [-24, -9], ring: 0.05 }, wind: { dx: -4, deg: 30, y: -2, clap: -14, el: [15, -18], hand: [23, -7], el2: [-26, -30], hand2: [-32, -19], ring: 0.05 }, atk: { dx: 5, deg: -56, y: -5, clap: 24, el: [26, -44], hand: [38, -47], el2: [-4, -13], hand2: [-13, -3], ring: 1 }, rec: { dx: 5, deg: -14, clap: -16 }, cast: { y: -7, deg: 0, clap: -14, el: [24, -34], hand: [28, -50], el2: [-22, -34], hand2: [-27, -50], ring: 0.7 }, hurt: { dx: -4, deg: -16, clap: 14 } });
+    const F = fr(S, 32 + A.dx, 69), B = F.sub(0, -31 + A.y + b, A.deg + st * 0.8), bronze = '#c8923a', dark = '#7a5230', skin = '#6fc0a8', sd = '#3f7f78', loc = (x, y) => { const [X, Y] = B.at(x, y); return [X - 32 - A.dx, Y - 69]; };
+    F.limb([loc(-9, 10), A.el2, A.hand2], [6, 5], sd, { hand: sd, size: 3.6 }); F.claws(A.hand2, A.hand2[1] < -30 ? -120 : 90, 3, 9, '#f3e8cf', 1.5);
+    for (const [x, s, c] of [[6, -st, sd], [-6, st, skin]]) { const h = loc(x * 0.8, 13); F.limb([h, [(h[0] + x + s) / 2 + 4, (h[1] - 2) / 2], [x + s, -2]], [6, 4.6], c); F.claws([x + 1 + s, -2], 8, 3, 8, '#f3e8cf', 1.4); }
+    B.put(B.el(0, 17, 17, 5.4), INKY, flat); { const T = B.sub(0, 12, A.clap); T.put(T.seg([0, 0], [0, 12], 3), '#8d95ad'); T.put(T.el(0, 14, 5, 4.6), '#aab2c8'); } if (!hurt) for (const k of [-7, 6]) { B.put(B.el(k, 17, 3, 2), '#c8fff0', flat); B.dot(k + 0.6, 16, INKY, 1, 2); }
+    B.put(B.cut(B.el(0, -26, 6.6, 5), B.el(0, -26, 3.4, 2.2)), dark); B.put(B.poly([-7, -22], [7, -22], [11, -15], [12, -3], [15, 8], [22, 15], [22, 20], [-22, 20], [-22, 15], [-15, 8], [-12, -3], [-11, -15]), INKY, flat); B.put(B.poly([-6, -21], [6, -21], [10, -15], [11, -3], [14, 8], [20, 14], [20, 18], [-20, 18], [-20, 14], [-14, 8], [-11, -3], [-10, -15]), bronze); B.put(B.poly([-7, -18], [-3, -20], [-6, 12], [-12, 12], [-9, -3]), blend(bronze, '#fff2cc', 0.45), in_);
+    B.put(B.seg([-11, -10], [11, -10], 2.6), '#f0c860'); B.put(B.seg([-15, 9], [15, 9], 2.6), '#f0c860'); B.put(B.seg([-20, 16.4], [20, 16.4], 4), blend(bronze, '#ffffff', 0.15)); B.put(B.line(1.8, [5, -8], [8, -3], [4, 2], [9, 7]), INKY, flat); B.put(B.poly([-1, -6], [4, -2], [2, 4], [-4, 4], [-6, -2]), dark); B.put(B.el(-1, -0.6, 1.8), '#c8fff0', flat);
+    F.limb([loc(10, 10), A.el, A.hand], [6.6, 5.4], skin, { hand: skin, size: 4 }); F.claws(A.hand, A.hand[1] < -30 ? -60 : 80, 3, 10, '#f3e8cf', 1.7);
+    for (const r of [9, 15, 21]) { const q = A.ring, W = B.sub(0, 20, 0); W.put(W.line(1 + q * 1.6, [-r * q, 3 + r * 0.5 * q], [-r * 0.5 * q, 4 + r * 0.8 * q], [r * 0.5 * q, 4 + r * 0.8 * q], [r * q, 3 + r * 0.5 * q]), '#fff0a8', flat); }
+  });
+
+  // Gece baykuşu: kanatlarını dikip pençeleri önde pike yapar
+  foe('nightOwl', 'bat', (S, { b, st, w, hurt }, act, fr) => {
+    const A = act({ idle: { dx: 0, y: 0, deg: 0, w1: [18, -44, 32, -32], w2: [-18, -44, -32, -32], leg: [2, -9], head: 0 }, wind: { dx: -6, y: -7, deg: 10, w1: [16, -60, 25, -72], w2: [-18, -60, -28, -72], leg: [3, -14], head: -8 }, atk: { dx: 8, y: 3, deg: -34, w1: [3, -62, -4, -78], w2: [-22, -53, -37, -62], leg: [27, -10], head: 30 }, rec: { dx: 6, y: 0, deg: -8, w1: [20, -40, 32, -22], w2: [-20, -40, -34, -22], leg: [8, -6], head: 8 }, cast: { y: -5, w1: [22, -48, 38, -52], w2: [-22, -48, -38, -52], leg: [2, -12], head: 0 }, hurt: { dx: -5, deg: -14, head: -16 } });
+    const flap = b * 4 + st * 1.6, F = fr(S, 35 + A.dx, 69), Y = -34 + A.y - b * 1.2, B = F.sub(0, Y, A.deg), feather = '#5f58a8', dark = '#393468', lite = '#8f88d8', moon = '#fff0cc', eye = '#ffb52a', loc = (x, y) => { const [X, Z] = B.at(x, y); return [X - 35 - A.dx, Z - 69]; };
+    const wing = (d, [mx, my, tx, ty], c, l) => { const s = loc(d * 7, -7), M = [mx, my + A.y - flap], T = [tx, ty + A.y - flap * 2], k = loc(d * 5, 9), mid = (a, q, u) => [a[0] + (q[0] - a[0]) * u, a[1] + (q[1] - a[1]) * u]; F.put(F.poly(s, M, T, [T[0] - d * 1.5, T[1] + 10], mid(T, k, 0.28), [mid(T, k, 0.36)[0] - d, mid(T, k, 0.36)[1] + 9], mid(T, k, 0.56), [mid(T, k, 0.62)[0] - d, mid(T, k, 0.62)[1] + 7], k), c); F.put(F.line(4, s, M, T), l); for (const u of [0.35, 0.6, 0.8]) { const p = mid(mid(s, T, u), k, 0.35); F.dot(p[0], p[1], moon, 2, 1); } };
+    wing(1, A.w1, dark, blend(dark, '#ffffff', 0.12)); B.put(B.poly([-6, 12], [5, 12], [3, 23], [-1, 21], [-4, 25], [-9, 20]), dark);
+    for (const [k, c] of [[5, blend(GOLD, INKY, 0.25)], [-3, GOLD]]) { const h = loc(k * 0.7, 12), f = [A.leg[0] + k, A.leg[1] + A.y + (k > 0 ? -2 : 0) - b]; F.limb([h, [(h[0] + f[0]) / 2 + 1, (h[1] + f[1]) / 2 + 1], f], [4, 3], c); F.claws(f, A.deg < -20 ? 20 : 80, 3, 9, '#f3e8cf', 1.5); }
+    B.put(B.el(0, 1, 13, 15), feather); B.put(B.el(2, 4, 9, 11), lite, in_); for (let j = 0; j < 3; j++) for (let i = 0; i < 3 - (j === 2 ? 1 : 0); i++) { const x = -4 + i * 5.4 + (j % 2) * 1.6, y = -2 + j * 5; B.put(B.poly([x - 2, y], [x + 2, y], [x, y + 3.4]), dark, flat); }
+    const H = B.sub(1, -15, A.head); for (const d of [-1, 1]) H.put(H.poly([d * 4, -7], [d * 15, -18 - (hurt ? -4 : 0)], [d * 13, -2]), d < 0 ? feather : dark); H.put(H.el(0, 0, 15, 11.6), feather); H.put(H.or(H.el(-5, 1, 7.4, 7.6), H.el(6, 1, 7.2, 7.6)), moon);
+    for (const k of [-4.4, 6]) if (hurt) H.put(H.line(2, [k - 3, 0], [k + 3, 2]), INKY, flat); else { H.put(H.el(k, 1, 4.8, 5), eye, in_); H.put(H.el(k + 0.8, 1.2, 2.5, 3.2), INKY, flat); H.dot(k - 2, -2, '#ffffff', 2, 2); } H.put(H.poly([-1, 2], [3, 2], [1.4, 9]), '#ff8a3a'); H.put(H.or(H.seg([-14, -8], [-1, -3], 3.4), H.seg([2, -3], [14, -8], 3.4)), dark, in_); H.put(H.poly([-3, -9], [0, -13], [3, -9], [0, -6]), moon, flat); // alnında ay
+    wing(-1, A.w2, feather, lite);
+  });
+
+  // Yıldız küresi: iç içe altın halkalar, ortada göz olan bir yıldız; gezegenlerini taş gibi fırlatır
+  foe('orrery', 'spirit', (S, { b, st, w, hurt }, act, fr) => {
+    const A = act({ idle: { dx: 0, y: 0, r1: -18, r2: 26, k: 1, p: [[25, -28], [-24, -44], [4, -9]], star: 1 }, wind: { dx: -5, y: -3, r1: 8, r2: 52, k: 0.9, p: [[-22, -54], [-30, -38], [-23, -21]], star: 1.18 }, atk: { dx: 4, y: 1, r1: -40, r2: 4, k: 1.08, p: [[39, -41], [32, -25], [41, -13]], star: 0.9 }, cast: { y: -5, r1: -34, r2: 40, k: 1.12, p: [[30, -34], [-30, -34], [0, -4]], star: 1.4 }, hurt: { dx: -5, r1: -4, r2: 10, star: 0.72 } });
+    const F = fr(S, 34 + A.dx, 69 + A.y + b - Math.abs(st) * 0.4), C = F.sub(0, -35, 0), star = '#ffd94a', hot = '#ff8a3a', ring = (deg, rx, ry, c, front) => { const R = C.sub(0, 0, deg + w * 0.6, A.k), m = R.cut(R.el(0, 0, rx, ry), R.el(0, 0, rx - 3, ry - 3)); R.put(R.cut(m, front ? R.poly([-40, -20], [40, -20], [40, 0], [-40, 0]) : R.poly([-40, 0], [40, 0], [40, 20], [-40, 20])), c); if (front) for (const x of [-0.7, 0, 0.7]) R.put(R.el(x * rx, Math.sqrt(1 - x * x) * (ry - 1.5), 1.8), '#fff2c0'); };
+    const planet = (i, c, r, extra) => { const [x, y] = A.p[i], P = F.sub(x, y + (i % 2 ? w : -w) * 0.6, 0); if (extra === 'ring') P.put(P.cut(P.el(0, 0, r + 5, 3), P.el(0, 0, r + 2.4, 1.2)), GOLD); P.put(P.el(0, 0, r), c); P.put(P.el(-r * 0.3, -r * 0.3, r * 0.35), blend(c, '#ffffff', 0.5), flat); if (extra === 'ring') P.put(P.poly([-r - 5, 0], [r + 5, 0], [r + 2, 2.6], [-r - 2, 2.6]), GOLD); if (extra === 'spot') { P.dot(1, 1, blend(c, INKY, 0.4), 3, 2); P.dot(-2, 3, blend(c, INKY, 0.4), 2, 1); } };
+    planet(1, '#5fb0e8', 5, 'spot'); ring(A.r1, 27, 11, '#a8702c', false); ring(A.r2, 25, 9, '#8a5a34', false);
+    for (let i = 0; i < 8; i++) { const T = C.sub(0, 0, i * 45 + w * 3, A.star); T.put(T.poly([-4.4, -9], [0, i % 2 ? -16 : -21], [4.4, -9]), i % 2 ? star : hot); }
+    C.put(C.el(0, 0, 11.6), star); C.put(C.el(-3, -4, 4, 3), '#fff6c8', in_); if (hurt) C.put(C.line(2.4, [-6, -2], [0, 1], [7, -2]), INKY, flat); else { C.put(C.el(1.4, 0, 7, 5.4), INKY, flat); C.put(C.el(1.4, 0, 5.6, 4.2), '#ffffff', flat); C.put(C.el(3, 0.2, 3, 3.6), '#5a3ad8', flat); C.put(C.el(3.4, 0.4, 1.3, 2), INKY, flat); C.put(C.line(2.6, [-6, -6], [8, -4.4]), hot, in_); }
+    ring(A.r2, 25, 9, '#d8983c', true); ring(A.r1, 27, 11, GOLD, true);
+    planet(0, '#e0654a', 6, 'ring'); planet(2, '#6fd08a', 4.4, 'spot'); C.put(C.poly([-3, 19], [3, 19], [1.6, 25], [0, 31 + w * 0.4], [-1.6, 25]), GOLD); C.put(C.el(0, 19, 4, 2.4), '#8a5a34');
+  });
+
+  // Rüzgâr horozu: çatı direğinde demir horoz; altındaki ok mızrağıdır, dönüp saplar
+  foe('weathercock', 'timber', (S, { b, st, w, hurt }, act, fr) => {
+    const A = act({ idle: { dx: 0, y: 0, deg: 0, neck: 0, beak: 4, tail: 0, sp: 0 }, wind: { dx: -7, y: 0, deg: -24, neck: -14, beak: 4, tail: -14, sp: -7 }, atk: { dx: 8, y: -7, deg: 20, neck: 20, beak: 34, tail: 18, sp: 11 }, rec: { dx: 8, y: 0, deg: 6, neck: 8, beak: 10, tail: 4, sp: 3 }, cast: { y: -4, deg: -6, neck: -40, beak: 38, tail: -8 }, hurt: { dx: -4, deg: -16, neck: -20, beak: 20 } });
+    const F = fr(S, 34 + A.dx, 69 + A.y - Math.abs(st) * 0.8), iron = '#4a7f86', lite = '#7fc0b4', dark = '#2d4a5c', rust = '#c06a3a', red = '#d8404e', tilt = A.deg + st;
+    for (const x of [-13, 13]) F.put(F.line(3.6, [0, -16], [x, -4], [x + Math.sign(x) * 2, -1]), dark); F.put(F.seg([0, -2], [0, -14], 4), dark);
+    const P = F.sub(0, -10, tilt * 0.7); P.put(P.seg([0, 0], [0, -17], 4), rust); P.put(P.el(0, -7, 4), GOLD); // direk
+    { const L = P.sub(A.sp + 1, -14, 0); L.put(L.seg([-26, 0], [28, 0], 5.4), INKY, flat); L.put(L.seg([-26, 0], [28, 0], 3), GOLD); L.put(L.poly([25, -7], [38, 0], [25, 7], [28, 0]), '#e8ecf6'); L.put(L.poly([-20, 0], [-25, -6], [-32, -6], [-28, 0], [-32, 6], [-25, 6]), red); }
+    const B = P.sub(0, -22, tilt * 0.3 + b); // kuyruk: orak gibi kıvrılan beş sac tüy
+    [[-60, dark, 20], [-42, rust, 23], [-24, iron, 25], [-6, lite, 24], [12, red, 20]].forEach(([d, c, l], i) => { const T = B.sub(-8, -3, d + A.tail + w * (i - 2) * 0.7); T.put(T.poly([-3, 0], [-6, -l * 0.6], [-13, -l], [-5, -l * 0.95], [1, -l * 0.6], [3.6, 0]), c); });
+    B.put(B.poly([-14, -4], [-9, -11], [4, -11], [14, -14], [17, -4], [12, 7], [2, 13], [-8, 9]), iron); B.put(B.poly([-9, -6], [4, -7], [8, 0], [1, 7], [-3, 3], [-7, 5], [-8, 0], [-13, 1]), lite); for (const k of [-5, 0]) B.put(B.line(1.4, [k, -4], [k - 2, 3]), dark, flat); for (const [x, y] of [[-10, -8], [11, 3], [2, 10]]) B.dot(x, y, GOLD, 2, 2);
+    const N = B.sub(11, -7, A.neck); N.put(N.poly([-7, 3], [-5, -9], [1, -18], [9, -16], [9, -6], [6, 4]), lite); for (const [y, x] of [[1, -1], [-5, 0], [-11, 2]]) N.put(N.poly([-6 + x, y], [-9 + x, y + 6], [0 + x, y + 4]), rust); const H = N.sub(5, -17, 0), J = H.sub(5, 2, A.beak); H.put(H.poly([-6, -4], [-8, -13], [-3, -9], [-1, -16], [3, -9], [7, -13], [7, -4]), red); J.put(J.poly([-1, -1], [10, 0], [0, 4]), rust); J.put(J.or(J.el(0, 6, 2.6, 4), J.el(3, 5, 2, 3)), red);
+    H.put(H.el(0, -1, 7.6, 6.8), lite); H.put(H.poly([5, -5], [18, 0.4], [5, 3]), GOLD); if (hurt) H.put(H.line(2, [-1, -3], [4, 0]), INKY, flat); else { H.eye(2, -2, '#ffe03a', 4, 3.6); H.dot(2.4, -2, INKY, 1, 2); }
+  });
+})();

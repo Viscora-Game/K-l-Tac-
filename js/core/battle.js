@@ -18,6 +18,7 @@
       skills: src.skills.map((id) => ({ id, ...D.skills[id], left: D.skills[id].first })),
       attackLeft: 0.4 + b.rand() * 0.4, moveLeft: 0.3, stun: 0, taunt: 0, shield: 0, buffs: [], dots: [], targetId: null, dead: false, dealt: 0, healed: 0,
       flow: G.events.factor(b, 'energy'), ult: src.ult || null, energy: D.ultRules.start, full: 0, order: false, charge: 0, wrath: src.wrath ? { name: src.wrath, left: D.ultRules.wrath.first } : null, // büyük yetenek: core/ults.js
+      trait: src.trait || null, mirror: null, // kule düşmanları: core/foe-skills.js
       boss: src.moves || null, phase: 1, zoneLeft: D.bossRules.first, // işaretli alan ve evre: core/bosses.js
     };
     b.units.push(u); return u;
@@ -35,10 +36,10 @@
   // auto: büyük yetenekleri bilgisayar kullanır
   function create(stage, seed, auto = true) {
     const s = G.state.get();
-    const b = { units: [], nextId: 1, time: 0, over: false, win: false, timeout: false, events: [], log: [], rand: rng(seed), zone: null, level: stage.level, hard: stage.hard, kind: stage.kind, auto, event: G.events.start(stage) };
+    const b = { units: [], nextId: 1, time: 0, over: false, win: false, timeout: false, events: [], log: [], rand: rng(seed), zone: null, level: stage.level, hard: stage.hard, kind: stage.kind, limit: (stage.rule && stage.rule.limit) || D.timeLimit, auto, event: G.events.start(stage) };
     const bond = G.bonds.mood().mult; for (const id in s.team) makeUnit(b, 'ally', charSource(s.chars[id], stage.theme, bond), s.team[id].depth, s.team[id].lane);
     for (const [id, depth, lane] of stage.enemies) makeUnit(b, 'enemy', enemySource(id, stage.level, b.hard, b.kind), depth, lane);
-    say(b, 'Savaş başladı.');
+    G.events.open(b); say(b, 'Savaş başladı.');
     return b;
   }
 
@@ -99,14 +100,15 @@
   function hurt(b, src, t, raw, o = {}) {
     if (t.dead) return;
     const crit = !o.dot && b.rand() < src.crit;
-    let n = raw * (o.dot ? 1 : (60 / (60 + t.def)) * (0.9 + b.rand() * 0.2)) * (crit ? 1.6 * G.events.factor(b, 'crit') : 1) * G.events.force(b, src);
+    let n = raw * (o.dot ? 1 : (60 / (60 + t.def * (t.bare || 1))) * (0.9 + b.rand() * 0.2)) * (crit ? 1.6 * G.events.factor(b, 'crit') : 1) * G.events.force(b, src);
     n = Math.max(1, Math.round(n));
     const soak = Math.min(t.shield, n);
     t.shield -= soak;
     const loss = Math.min(t.hp, n - soak);
     t.hp -= loss; (src.owner || src).dealt += loss + soak; G.ults.onHurt(t, loss + soak);
-    emit(b, 'hit', { id: t.id, src: src.id, n, crit, dot: !!o.dot, hp: t.hp, shield: t.shield });
-    if (t.hp <= 0) { t.dead = true; emit(b, 'death', { id: t.id, src: src.id, dot: !!o.dot }); say(b, `${t.name} düştü.`, t.side); G.events.fell(b, t); }
+    emit(b, 'hit', { id: t.id, src: src.id, n, crit, dot: !!o.dot, hp: t.hp, shield: t.shield }); if (!o.dot) { G.events.struck(b, src, t, loss + soak); if (t.mirror) G.foeSkills.struck(b, src, t, loss + soak); }
+    if (t.hp <= 0 && t.trait && G.foeSkills.rise(b, src, t)) return;
+    if (t.hp <= 0) { t.dead = true; emit(b, 'death', { id: t.id, src: src.id, dot: !!o.dot }); say(b, `${t.name} düştü.`, t.side); G.events.fell(b, t); if (t.trait) G.foeSkills.fell(b, t); }
   }
   // src null ise şifa kimsenin hanesine yazılmaz (bölge olayı, dalga arası dinlenme)
   function mend(b, src, t, n) {
@@ -184,7 +186,7 @@
       }
       case 'call': if (!call(b, u, k)) return false; announce(); return true;
     }
-    return false;
+    return G.foeSkills.cast(b, u, k, target);
   }
 
   function act(b, u) {
@@ -227,7 +229,7 @@
     G.bosses.tick(b, DT); if (b.event) G.events.tick(b, DT);
     const ally = b.units.some((u) => !u.dead && u.side === 'ally'), enemy = b.units.some((u) => !u.dead && u.side === 'enemy');
     if (b.endless && ally) { if (!enemy) b.endless(b); return; } // sonsuz dalga: core/endless.js
-    if (!ally || !enemy || b.time >= D.timeLimit) {
+    if (!ally || !enemy || b.time >= b.limit) {
       b.over = true; b.win = ally && !enemy; b.timeout = ally && enemy;
       say(b, b.win ? 'Zafer!' : b.timeout ? 'Süre doldu, ekip geri çekildi.' : 'Ekip yenildi.');
     }
@@ -237,5 +239,5 @@
   // Savaş sürerken yeni düşmanlar: aynı takım, yeni dalga
   const addWave = (b, list, level) => { b.level = level; b.units = b.units.filter((u) => !u.dead || u.side === 'ally'); return list.map(([id, depth, lane]) => makeUnit(b, 'enemy', enemySource(id, level, b.hard), depth, lane)); };
 
-  G.battle = { DT, create, step, runToEnd, addWave, homeX, dist, rules: { hurt, mend, foes, mates, emit, say, atkOf, dist, freeNear, summon } };
+  G.battle = { DT, rng, create, step, runToEnd, addWave, homeX, dist, rules: { hurt, mend, foes, mates, emit, say, atkOf, dist, freeNear, summon } };
 })();

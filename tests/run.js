@@ -58,6 +58,7 @@ require('./allies.js')(globalThis.G, assert);
 require('./bonds.js')(globalThis.G, assert);
 require('./bench.js')(globalThis.G, assert);
 require('./quests.js')(globalThis.G, assert);
+require('./tower.js')(globalThis.G, assert);
 require('./setback.js')(globalThis.G, assert);
 require('./feats.js')(globalThis.G, assert);
 require('./away.js')(globalThis.G, assert);
