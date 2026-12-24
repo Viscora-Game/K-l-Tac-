@@ -2,9 +2,9 @@
 (function () {
   const G = globalThis.G, D = G.data, S = G.state;
   const ARROW = new Set(['gobArcher', 'skelArcher', 'sandArcher', 'clockArcher', 'mirrorArcher']);
-  const SPELL = { frostbreath: '#9fe4ff', firebreath: '#ff9a4a', firewave: '#ff9a4a', sandwave: '#ffe08c', bonewave: '#ded6ba', firebolt: '#ff9a4a', icebolt: '#9fe4ff', darkbolt: '#c08cff', fang: '#b6e05a', spark: '#fff27a', chainbolt: '#fff27a', petals: '#ff9ac0', lull: '#a8c8f0', lullaby: '#c8a8ff', roots: '#a8e05a', dust: '#ffe08c', tidewave: '#7fd8ff', venomwave: '#a8e05a' };
+  const SPELL = { frostbreath: '#9fe4ff', firebreath: '#ff9a4a', firewave: '#ff9a4a', sandwave: '#ffe08c', bonewave: '#ded6ba', firebolt: '#ff9a4a', icebolt: '#9fe4ff', darkbolt: '#c08cff', fang: '#b6e05a', spark: '#fff27a', chainbolt: '#fff27a', petals: '#ff9ac0', lull: '#a8c8f0', lullaby: '#c8a8ff', roots: '#a8e05a', dust: '#ffe08c', tidewave: '#7fd8ff', venomwave: '#a8e05a', soulfire: '#8ff0d0', tongue: '#f08a9c' };
   const COLOR = { lancer: '#ffe0a0', wraith: '#8fe0d0', bard: '#ffd27a', shaman: '#8ff0d0', wildFae: '#ffe08c', sandShaman: '#5fe0d0', capShaman: '#9af0d8', rosePiper: '#ffb0c8', springMage: '#7fe8ff', mirrorArcher: '#e6f0ff', sunSinger: '#ffe066', usurer: '#ffe066', mage: '#ff9a4a', cleric: '#ffe9a0', archer: '#c8443c', imp: '#ff9a4a', frostMage: '#9fe4ff', cultist: '#ff8a4a', sporeling: '#b6e05a', gobArcher: '#8fbf4f', skelArcher: '#8f86a8', sandArcher: '#d8a84a', clockArcher: '#e0b050',
-    tideSpirit: '#7fd8ff', siren: '#a8c8f0', petalMage: '#ff9ac0', stormHawk: '#fff27a', stormSpirit: '#fff27a', stormLord: '#fff27a', bogWitch: '#8fd06a', mirrorMage: '#e6d0ff', mirrorQueen: '#e6d0ff', bloodBat: '#ff5a6a', bloodMage: '#ff5a6a', sunPriest: '#ffe066', ashSeer: '#ff8a4a', ashBat: '#ffb04a', iceSpirit: '#9fe4ff', fireSpirit: '#ff9a4a' };
+    tideSpirit: '#7fd8ff', siren: '#a8c8f0', petalMage: '#ff9ac0', stormHawk: '#fff27a', stormSpirit: '#fff27a', stormLord: '#fff27a', bogWitch: '#8fd06a', mirrorMage: '#e6d0ff', mirrorQueen: '#e6d0ff', bloodBat: '#ff5a6a', bloodMage: '#ff5a6a', sunPriest: '#ffe066', ashSeer: '#ff8a4a', ashBat: '#ffb04a', iceSpirit: '#9fe4ff', fireSpirit: '#ff9a4a', toad: '#b6e05a', skull: '#8ff0d0', jelly: '#ffe9a0' };
   const tint = (u, skill) => SPELL[skill] || COLOR[u.look.cls || u.look.kind] || '#c08cff';
 
   G.battleEvents = function (view, { onUlt }) {

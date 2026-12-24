@@ -2,7 +2,8 @@
 (function () {
   const G = globalThis.G = globalThis.G || {};
   const { warp, raster } = G.tween, FLOOR = 46, rad = Math.PI / 180;
-  const STYLE = { bone: 'crumble', golem: 'timber', mimic: 'crumble', slime: 'melt', shroom: 'timber', serpent: 'lie', spider: 'flip', crab: 'flip', scorpion: 'flip', bat: 'drop', eye: 'drop', wyrm: 'slump', spirit: 'fade', wraith: 'fade', wolf: 'lie', treant: 'timber', ogre: 'timber' }; // kalanlar: fall
+  const STYLE = { bone: 'crumble', golem: 'timber', mimic: 'crumble', slime: 'melt', shroom: 'timber', serpent: 'lie', spider: 'flip', crab: 'flip', scorpion: 'flip', bat: 'drop', eye: 'drop', wyrm: 'slump', spirit: 'fade', wraith: 'fade', wolf: 'lie', treant: 'timber', ogre: 'timber',
+    crow: 'lie', boar: 'lie', toad: 'flip', skull: 'crumble', worm: 'melt', mammoth: 'lie', snail: 'lie', tortoise: 'lie', jelly: 'drop', armor: 'crumble' }; // kalanlar: fall
   const rnd = (i, k) => { const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v); };
   const turn = (cx, cy, deg) => { const c = Math.cos(deg * rad), s = Math.sin(deg * rad); return (x, y) => [cx + (x - cx) * c - (y - cy) * s, cy + (x - cx) * s + (y - cy) * c]; };
   // Şekli ait olduğu parçayla birlikte gruplar: göz ve süsler altlarındaki parçadan ayrılmaz

@@ -48,6 +48,15 @@
     sunSinger: human('human', 'bard', 'lute', { pal: ['#e8c878', '#b8503a', '#fff0b8'], skin: '#b97c50' }), usurer: human('dwarf', 'mage', 'staff', { pal: ['#5a3f7a', '#3a2850', '#ffe066'], orb: '#ffe066' }),
     emberLancer: human('drake', 'lancer', 'spear', { pal: ['#4a4450', '#8e2c30', '#ff8a4a'], skin: '#6a5058' }),
   });
+  // enemies-4.js: her biri kendi gövdesiyle çizilen düşmanlar
+  const { crow, boar, toad, skull, worm, mammoth, snail, tortoise, jelly, armor } = G.creatures;
+  Object.assign(KINDS, {
+    crow: of(crow, ['#4d4658', '#332d42', '#c4807a', '#ffb04a']), boar: of(boar, ['#7a5648', '#42303a', '#5f9a4c', '#ffd34d']),
+    toad: of(toad, ['#7c9a3e', '#e2dc9a', '#c08a4a', '#ffb83a']), skull: of(skull, ['#e2dac0', '#1f8f9a', '#8ff0d0', '#5ff0d8']),
+    worm: of(worm, ['#c47a5a', '#8e4a48', '#dcb06a', '#d8687a']), mammoth: of(mammoth, ['#b5835c', '#6b444a', '#a8e6ff', '#7fe0ff']),
+    snail: of(snail, ['#c9a8c8', '#6a4a9a', '#b07ad0', '#4fd8c8']), tortoise: of(tortoise, ['#a8604a', '#5a4a58', '#ff7a2c', '#ffe08c']),
+    jelly: of(jelly, ['#6a58c8', '#3c2f80', '#ffe9a0', '#ffffff']), armor: of(armor, ['#8f8aa6', '#575069', '#f0702c', '#ffe08c']),
+  });
   // Boss'lar büyük tuvalde çizilir; js/art/bosses/ içindeki süsler tabana eklenir
   for (const kind in G.regalia) { const f = KINDS[kind], deco = G.regalia[kind]; KINDS[kind] = Object.assign((p) => G.pix.pad.giant(() => (deco.draw ? deco.draw(p === 'passB' ? 'pass' : p) : f(p)), { back: deco.back && ((S) => deco.back(S, p)), front: deco.front && ((S) => deco.front(S, p)) }), { body: deco.body || f.body, giant: true }); }
   const POSES = ['idle0', 'idle1', 'walk0', 'pass', 'walk1', 'passB', 'windup', 'attack', 'recover', 'cast', 'hurt'];

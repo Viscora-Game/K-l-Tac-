@@ -9,6 +9,7 @@
     0:  { enemies: [['goblin', 0, 1], ['goblin', 0, 2]], first: { item: ['sword', 'common'], shards: 3 } },
     1:  { enemies: [['goblin', 0, 1], ['gobArcher', 2, 2]], first: { item: ['bow', 'common'], shards: 3 }, outro: 'ilyraJoins', recruit: 'ilyra' },
     4:  { outro: 'girlSeen' }, 44: { outro: 'campStories' }, 74: { outro: 'nightVisit' }, 94: { outro: 'eveForge' }, 114: { outro: 'roseGirl' }, 134: { outro: 'marenName' }, 154: { outro: 'mirrorGirl' }, 174: { outro: 'gateWhy' }, 194: { outro: 'lastCamp' },
+    7:  { enemies: [['crow', 0, 1], ['crow', 0, 2], ['ashBat', 1, 3], ['gobArcher', 2, 0]] }, // Leş Kargaları
     9:  { intro: 'ogreIntro', outro: 'eddaJoins', recruit: 'edda' },
     19: { intro: 'broodIntro', outro: 'broodEnd' },
     171: { enemies: [['sunScorpion', 0, 0], ['sunGuard', 0, 1], ['sunScorpion', 0, 2], ['sunGuard', 0, 3], ['sunPriest', 1, 2], ['sunPriest', 2, 0]] },
