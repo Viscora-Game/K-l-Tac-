@@ -61,12 +61,13 @@
   function raster(ops, o = {}) {
     const N = N0 * K, C = pad.canvas(N, K > 1), S = K > 1 ? pad.zoom(C, K) : C, build = (m) => (m.k && m.k[1] === under ? clipped(build(m.k[0])) : m.k ? S[m.t](...m.k.map(build)) : m.t === 'poly' ? S.poly(m.a.reduce((l, v, i) => (i % 2 ? l : [...l, [v + EDGE, m.a[i + 1] + EDGE]]), [])) : m.t === 'seg' ? S.seg(m.a[0] + EDGE, m.a[1] + EDGE, m.a[2] + EDGE, m.a[3] + EDGE, m.a[4]) : S[m.t](m.a[0] + EDGE, m.a[1] + EDGE, m.a[2], m.a[3]));
     const clipped = (m) => (m.b[3] < (48 + EDGE) * K ? m : S.cut(m, S.box(under.a[0] + EDGE, under.a[1] + EDGE, under.a[2], under.a[3])));
+    C.free.on = true;
     for (const op of ops) {
-      if (op.t === 'put') S.put(build(op.m), op.hex, op.o);
+      C.free(); if (op.t === 'put') S.put(build(op.m), op.hex, op.o);
       else if (op.t === 'dot') S.dot(op.a[0] + EDGE, op.a[1] + EDGE, op.hex, ...(K > 1 ? [op.a[2], op.a[3]] : [Math.max(1, Math.round(op.a[2])), Math.max(1, Math.round(op.a[3]))]));
       else weapon(S, op.type, op.a[0] + EDGE, op.a[1] + EDGE, op.a[2], op.o);
     }
-    let { px } = C.finish();
+    C.free(); let { px } = C.finish();
     if (o.ground) { const low = Math.floor(px.reduce((v, c, i) => (c ? i : v), 0) / N), d = Math.round((46 + EDGE) * K) - low; if (d) px = px.map((_, i) => px[i - d * N] || null); } // en alt piksel yere değer
     for (const [x, y, hex] of o.under || []) { const X = Math.round((x + EDGE) * K), Y = Math.round((y + EDGE) * K), w = Math.ceil(K); for (let j = Y; j < Y + w; j++) for (let i = X; i < X + w; i++) if (i >= 0 && i < N && j >= 0 && j < N && !px[j * N + i]) px[j * N + i] = G.pix.rgb(hex); }
     return { n: N, px };

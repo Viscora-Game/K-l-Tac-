@@ -19,7 +19,7 @@
   }
 
   // Her maske kendi sınır kutusunu (m.b) taşır: yalnız o kutu taranır, boş pikseller gezilmez
-  let recorder = null, giant = null;
+  let recorder = null, giant = null; const store = new Map(); // store: boyuta göre boş maskeler
   const GIANT = 120; // boss tuvali: 48'lik ölçüyle çizilen her şey 2,5 kat ayrıntıyla basılır
   function pad(N) {
     if (!giant) return recorder ? recorder() : canvas(N);
@@ -37,21 +37,32 @@
     const lit = vol && new Uint8Array(N * N), dim = vol && new Uint8Array(N * N);
     const px = new Array(N * N).fill(null), inside = (x, y) => x >= 0 && y >= 0 && x < N && y < N;
     const clip = (x0, y0, x1, y1) => [Math.max(0, Math.floor(x0) - 1), Math.max(0, Math.floor(y0) - 1), Math.min(N - 1, Math.ceil(x1) + 1), Math.min(N - 1, Math.ceil(y1) + 1)];
-    const make = (b, f) => { const m = new Uint8Array(N * N); m.b = b; for (let y = b[1]; y <= b[3]; y++) for (let x = b[0]; x <= b[2]; x++) if (f(x + 0.5, y + 0.5)) m[y * N + x] = 1; return m; };
-    const el = (cx, cy, rx, ry = rx) => { const w = Math.abs(rx), h = Math.abs(ry); return make(clip(cx - w, cy - h, cx + w, cy + h), (x, y) => ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1); };
-    const box = (x0, y0, w, h) => make(clip(x0, y0, x0 + w, y0 + h), (x, y) => x >= x0 && x < x0 + w && y >= y0 && y < y0 + h);
+    // Maskeler yeniden kullanılır: free() çağrılınca hepsi temizlenip depoya döner (yalnız tween.js çağırır, her şekilden sonra)
+    const used = [], blank = () => { const m = (free.on && store.get(N) || []).pop() || new Uint8Array(N * N); if (free.on) used.push(m); return m; };
+    const free = () => { let s = store.get(N); if (!s) store.set(N, s = []); for (const m of used) { for (let y = m.b[1]; y <= m.b[3]; y++) m.fill(0, y * N + m.b[0], y * N + m.b[2] + 1); s.push(m); } used.length = 0; };
+    const el = (cx, cy, rx, ry = rx) => {
+      const w = Math.abs(rx), h = Math.abs(ry), m = blank(), [x0, y0, x1, y1] = m.b = clip(cx - w, cy - h, cx + w, cy + h);
+      for (let y = y0; y <= y1; y++) { const v = ((y + 0.5 - cy) / ry) ** 2; if (v <= 1) for (let x = x0, i = y * N + x0; x <= x1; x++, i++) if (((x + 0.5 - cx) / rx) ** 2 + v <= 1) m[i] = 1; }
+      return m;
+    };
+    const box = (l, t, w, h) => {
+      const m = blank(), [x0, y0, x1, y1] = m.b = clip(l, t, l + w, t + h);
+      for (let y = y0; y <= y1; y++) if (y + 0.5 >= t && y + 0.5 < t + h) for (let x = x0, i = y * N + x0; x <= x1; x++, i++) if (x + 0.5 >= l && x + 0.5 < l + w) m[i] = 1;
+      return m;
+    };
     // Çokgen satır satır doldurulur: her kenarın satırı kestiği noktaya kadar olan pikseller ters çevrilir
     const poly = (pts) => {
-      const X = pts.map((p) => p[0]), Y = pts.map((p) => p[1]), n = pts.length, m = new Uint8Array(N * N), [x0, y0, x1, y1] = m.b = clip(Math.min(...X), Math.min(...Y), Math.max(...X), Math.max(...Y));
+      const X = pts.map((p) => p[0]), Y = pts.map((p) => p[1]), n = pts.length, m = blank(), [x0, y0, x1, y1] = m.b = clip(Math.min(...X), Math.min(...Y), Math.max(...X), Math.max(...Y));
       for (let r = y0; r <= y1; r++) { const y = r + 0.5; for (let i = 0, j = n - 1; i < n; j = i++) if (Y[i] > y !== Y[j] > y) { const e = Math.min(x1 + 1, Math.ceil(((X[j] - X[i]) * (y - Y[i])) / (Y[j] - Y[i]) + X[i] - 0.5)); for (let k = r * N + x0, z = r * N + e; k < z; k++) m[k] ^= 1; } }
       return m;
     };
-    const seg = (x0, y0, x1, y1, w) => { const dx = x1 - x0, dy = y1 - y0, r = w / 2, q = dx * dx + dy * dy || 1; return make(clip(Math.min(x0, x1) - r, Math.min(y0, y1) - r, Math.max(x0, x1) + r, Math.max(y0, y1) + r), (x, y) => {
-      const t = Math.max(0, Math.min(1, ((x - x0) * dx + (y - y0) * dy) / q)), a = x - x0 - dx * t, b = y - y0 - dy * t;
-      return a * a + b * b <= r * r;
-    }); };
-    const or = (...ms) => { const m = new Uint8Array(N * N), b = m.b = [N, N, -1, -1]; for (const { b: a } of ms) { b[0] = Math.min(b[0], a[0]); b[1] = Math.min(b[1], a[1]); b[2] = Math.max(b[2], a[2]); b[3] = Math.max(b[3], a[3]); } for (const a of ms) for (let y = a.b[1]; y <= a.b[3]; y++) for (let i = y * N + a.b[0]; i <= y * N + a.b[2]; i++) m[i] |= a[i]; return m; };
-    const cut = (a, b) => { const m = new Uint8Array(N * N); m.b = a.b; for (let y = a.b[1]; y <= a.b[3]; y++) for (let i = y * N + a.b[0]; i <= y * N + a.b[2]; i++) m[i] = a[i] && !b[i] ? 1 : 0; return m; };
+    const seg = (x0, y0, x1, y1, w) => {
+      const dx = x1 - x0, dy = y1 - y0, r = w / 2, rr = r * r, q = dx * dx + dy * dy || 1, m = blank(), b = m.b = clip(Math.min(x0, x1) - r, Math.min(y0, y1) - r, Math.max(x0, x1) + r, Math.max(y0, y1) + r);
+      for (let y = b[1]; y <= b[3]; y++) for (let x = b[0], i = y * N + x; x <= b[2]; x++, i++) { const X = x + 0.5 - x0, Y = y + 0.5 - y0, t = Math.max(0, Math.min(1, (X * dx + Y * dy) / q)), u = X - dx * t, v = Y - dy * t; if (u * u + v * v <= rr) m[i] = 1; }
+      return m;
+    };
+    const or = (...ms) => { const m = blank(), b = m.b = [N, N, -1, -1]; for (const { b: a } of ms) { b[0] = Math.min(b[0], a[0]); b[1] = Math.min(b[1], a[1]); b[2] = Math.max(b[2], a[2]); b[3] = Math.max(b[3], a[3]); } for (const a of ms) for (let y = a.b[1]; y <= a.b[3]; y++) for (let i = y * N + a.b[0]; i <= y * N + a.b[2]; i++) m[i] |= a[i]; return m; };
+    const cut = (a, b) => { const m = blank(); m.b = a.b; for (let y = a.b[1]; y <= a.b[3]; y++) for (let i = y * N + a.b[0]; i <= y * N + a.b[2]; i++) m[i] = a[i] && !b[i] ? 1 : 0; return m; };
     // Parçayı gölgeleyip boyar. o.flat: gölgesiz, o.line=false: altındaki parçaya kenar çizgisi çekmez, o.skin: küçük parça ve ten için tek piksellik yumuşak gölge
     function put(m, hex, o = {}) {
       if (vol && !o.flat) return volume(m, hex, o);
@@ -87,7 +98,7 @@
       for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (!px[y * N + x] && (f(x - 1, y) || f(x + 1, y) || f(x, y - 1) || f(x, y + 1))) out[y * N + x] = INK;
       return { n: N, px: out };
     }
-    return { el, box, poly, seg, or, cut, put, dot, finish };
+    return { el, box, poly, seg, or, cut, put, dot, finish, free };
   }
 
   pad.canvas = canvas; pad.zoom = zoom; pad.K = GIANT / 48;
